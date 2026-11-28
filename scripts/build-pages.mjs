@@ -1,45 +1,41 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { publicDemoFiles } from './public-pages-files.mjs';
 
+// The Studio and the Embedded Studio live only on boopface.com. The old GitHub
+// Pages addresses stay as short pages that forward visitors there, with the
+// address's own settings (?lang=…, #skins …) kept.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, '.pages-site');
-const demo = path.join(root, 'demo');
 if (path.dirname(output) !== root || path.basename(output) !== '.pages-site') throw new Error('Invalid Pages output directory');
-await rm(output, {recursive:true, force:true});
-await mkdir(output, {recursive:true});
-await cp(path.join(root, 'boopface.js'), path.join(output, 'boopface.js'));
-await cp(path.join(root, 'src'), path.join(output, 'src'), {recursive:true});
-for (const file of publicDemoFiles) {
-  const destination = path.resolve(output, file);
-  if (!destination.startsWith(`${output}${path.sep}`)) throw new Error(`Invalid public path: ${file}`);
-  // Only code and pages need their paths moved; everything else, pictures and
-  // fonts above all, is copied byte for byte.
-  if (!/\.(?:js|mjs|css|html)$/.test(file)) {
-    await mkdir(path.dirname(destination), {recursive:true});
-    await cp(path.join(demo, file), destination);
-    continue;
-  }
-  let source = await readFile(path.join(demo, file), 'utf8');
-  // The deployed demo sits at the artifact root, one directory above local demo/.
-  // The demo moves up one level: demo/ becomes the root, next to src/.
-  if (file.startsWith('materials/')) source = source.replaceAll('../../boopface.js', '../boopface.js').replaceAll('../../src/', '../src/');
-  else source = source.replaceAll('../boopface.js', './boopface.js').replaceAll('../src/', './src/');
-  await mkdir(path.dirname(destination), {recursive:true});
-  await writeFile(destination, source);
-}
-// The embedded simulator now lives at boopface.com/hardware/ (the Embedded Studio). The old address
-// here keeps working: it forwards visitors, language included, to the new page.
-await mkdir(path.join(output, 'hardware'), {recursive:true});
-await writeFile(path.join(output, 'hardware/index.html'), `<!doctype html>
+
+export const redirects = {
+  'index.html': ['https://boopface.com/demo/', ''],
+  '404.html': ['https://boopface.com/demo/', ''],
+  'skins.html': ['https://boopface.com/demo/', '#skins'],
+  'agent.html': ['https://boopface.com/demo/', '#agent'],
+  'materials/index.html': ['https://boopface.com/demo/', '#skins'],
+  'hardware/index.html': ['https://boopface.com/hardware/', ''],
+};
+
+function page(target, hash) {
+  const fallback = target + hash;
+  return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BoopFace Embedded Studio</title>
-<link rel="canonical" href="https://boopface.com/hardware/">
-<meta http-equiv="refresh" content="0;url=https://boopface.com/hardware/">
-<script>location.replace('https://boopface.com/hardware/' + location.search + location.hash);</script>
+<title>BoopFace</title>
+<link rel="canonical" href="${target}">
+<meta http-equiv="refresh" content="0;url=${fallback}">
+<script>location.replace(${JSON.stringify(target)} + location.search + (location.hash || ${JSON.stringify(hash)}));</script>
 </head><body style="font:16px system-ui;padding:2rem">
-<p>The BoopFace Embedded Studio has moved: <a href="https://boopface.com/hardware/">boopface.com/hardware</a>. The offline file is on the <a href="https://github.com/CX-ArtLab/BoopFace/releases/tag/embedded-v0.2.1">embedded release page</a>.</p>
+<p>BoopFace has moved to <a href="${fallback}">${target.replace('https://', '')}</a>.</p>
 </body></html>
-`);
-console.log(`Public demo built at ${output} (${publicDemoFiles.length} demo files; private editors excluded)`);
+`;
+}
+
+await rm(output, {recursive:true, force:true});
+for (const [file, [target, hash]] of Object.entries(redirects)) {
+  const destination = path.join(output, file);
+  await mkdir(path.dirname(destination), {recursive:true});
+  await writeFile(destination, page(target, hash));
+}
+console.log(`GitHub Pages redirects built at ${output} (${Object.keys(redirects).length} pages)`);

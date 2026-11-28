@@ -31,7 +31,7 @@ test('embedded releases use embedded-v tags and can never start the npm publish'
 
 test('no old names in release setup and docs', () => {
   const scanned = ['.github/workflows', 'embedded/tools', 'scripts'].flatMap(files)
-    .concat(['README.md', 'RELEASING.md', 'embedded/preview/README.md'], files('docs'), readdirSync(path.join(root, 'embedded')).filter(n => /^README.*\.md$/.test(n)).map(n => path.join('embedded', n)))
+    .concat(['README.md', 'RELEASING.md'], files('docs'), readdirSync(path.join(root, 'embedded')).filter(n => /^README.*\.md$/.test(n)).map(n => path.join('embedded', n)))
     .filter(file => /\.(md|mjs|js|yml|sh)$/.test(file) && !/CHANGELOG/.test(file));
   for (const file of scanned) {
     const text = read(file).replace(/0\.1\.0 and 0\.2\.0 were eyes-v0\.1\.0 and eyes-v0\.2\.0|eyes-v\* up to 0\.2\.0/g, '');

@@ -41,9 +41,8 @@ jobs:
           gh release view "$RELEASE_TAG" --json isDraft --jq '.isDraft == false' | grep -qx true
       - name: Check the portable core
         run: bash embedded/tools/test-native.sh
-      - name: Package the Arduino library and offline simulator
+      - name: Package the Arduino library
         run: |
           node embedded/tools/package-release.mjs "$RELEASE_TAG"
-          # The old file name keeps working: it downloads the same current offline simulator.
-          cp embedded/studio/boopface-embedded-studio.html boopface-embedded-preview.html
-          gh release upload "$RELEASE_TAG" BoopFace-Embedded-*.zip embedded/studio/boopface-embedded-studio.html boopface-embedded-preview.html --clobber
+          # The simulator is online only, at https://boopface.com/hardware/.
+          gh release upload "$RELEASE_TAG" BoopFace-Embedded-*.zip --clobber
