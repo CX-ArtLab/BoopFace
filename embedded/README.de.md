@@ -146,4 +146,8 @@ Die Augenfläche mit 240×160 braucht 4.800 Byte, das TFT-Beispiel weitere 480 B
 
 Die Ausgabe ist eine 1-Bit-Bitmap zeilenweise, höchstwertiges Bit zuerst in jedem Byte, jede Zeile auf ganze Bytes aufgerundet. Das ist nicht das native Seitenformat des SSD1306; das Beispiel wandelt mit `drawBitmap()` des Treibers um. Die Farbe vergibt das Hostprogramm, daher passt es für einfarbige OLEDs ebenso wie für andere Augenfarben auf Farbbildschirmen.
 
+Im laufenden Betrieb ändert `setTiming(maxFps, autoBlink, transitionMs)` Bildrate, automatisches Blinzeln und Übergangszeit, ohne die laufende Aktion neu zu starten; es gelten dieselben Bereiche wie bei `begin()`. `stopWaiting(nowMs)` beendet nur das Warten und lässt andere Aktionen unberührt; eine neue Aktion ersetzt die vorige sofort. Die vollständige API steht in der [englischen Anleitung](README.md#actions-and-lifecycle).
+
+Den Kern am Rechner prüfen: `bash embedded/tools/test-native.sh` (mit den Address- und Undefined-Behavior-Sanitizern von GCC/Clang). Die CI kompiliert zusätzlich alle 28 Referenzkonfigurationen; das ist nur ein Kompiliertest, kein Test auf echter Hardware.
+
 **Ein Produkt auf vielen Plattformen: Die Ausdrücke gehören zum Projekt, und der ESP32 ist nur einer der Zugänge.**

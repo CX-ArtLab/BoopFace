@@ -835,7 +835,15 @@ proto.input = function(active = true) {
 proto.startWaiting = async function(options = {}) {
   ensureRuntime(this);
   clearAutoSleep(this);
-  const result = await baseStartWaiting.call(this, options);
+  let result;
+  try {
+    result = await baseStartWaiting.call(this, options);
+  } catch (error) {
+    // A call that fails (an unknown variant, say) leaves the sleep timer as it
+    // was: it still counts from the last real activity.
+    scheduleAutoSleep(this);
+    throw error;
+  }
   const bloom = this._voiceFx?.mode === 'thinking' && this._voiceFx.continuous;
   if ((this._waitingRequested && this._waitingFx) || (bloom && this._activeActionState?.action !== 'waiting')) {
     beginAction(this, 'waiting', 'api', true);

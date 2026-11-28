@@ -146,4 +146,8 @@ El lienzo de ojos de 240×160 ocupa 4.800 bytes, y el ejemplo TFT necesita 480 b
 
 La salida es un mapa de bits de 1 bit por filas, con el bit más significativo primero en cada byte, y cada fila redondeada a bytes completos. No es el formato de páginas nativo de la SSD1306; el ejemplo lo convierte con `drawBitmap()` del controlador. El color lo asigna el programa anfitrión, así que sirve para OLED monocromas y para cambiar el color de los ojos en pantallas a color.
 
+Mientras funciona, `setTiming(maxFps, autoBlink, transitionMs)` cambia la tasa de fotogramas, el parpadeo automático y el tiempo de transición sin reiniciar la acción actual; acepta los mismos rangos que `begin()`. `stopWaiting(nowMs)` solo termina la espera y no toca otras acciones; una acción nueva sustituye directamente a la anterior. La API completa está en la [guía en inglés](README.md#actions-and-lifecycle).
+
+Para comprobar el núcleo en el ordenador: `bash embedded/tools/test-native.sh` (con los sanitizadores de direcciones y de comportamiento indefinido de GCC/Clang). Además, la CI compila las 28 configuraciones de referencia; solo compila, no es una prueba en hardware real.
+
 **Un mismo producto en distintas plataformas: las expresiones son del proyecto, y ESP32 es solo una de sus puertas.**

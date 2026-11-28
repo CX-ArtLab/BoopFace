@@ -198,7 +198,7 @@ The names match the Web avatar and describe what the eyes do. `waiting` also sta
 bash embedded/tools/test-native.sh
 ```
 
-The host test uses GCC/Clang address and undefined-behavior sanitizers. CI separately compiles all three reference environments. Hardware-specific acceptance still requires checking boot, screen orientation, reset/backlight behavior, every expression, actual FPS and coexistence with the host application's other work.
+The host test uses GCC/Clang address and undefined-behavior sanitizers. CI separately compiles all 28 reference configurations (the `firmware` matrix in `.github/workflows/embedded.yml`); that is a compile check, not a hardware test. Hardware-specific acceptance still requires checking boot, screen orientation, reset/backlight behavior, every expression, actual FPS and coexistence with the host application's other work.
 
 For a host-rendered frame:
 

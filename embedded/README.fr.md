@@ -146,4 +146,8 @@ Le canevas des yeux en 240×160 occupe 4 800 octets, et l’exemple TFT demande 
 
 La sortie est une image 1 bit par lignes, bit de poids fort en premier dans chaque octet, chaque ligne arrondie à l’octet. Ce n’est pas le format natif en pages du SSD1306 ; l’exemple le convertit avec `drawBitmap()` du pilote. La couleur est choisie par le programme hôte : ça marche pour les OLED monochromes comme pour changer la couleur des yeux sur un écran couleur.
 
+Pendant l’exécution, `setTiming(maxFps, autoBlink, transitionMs)` change la fréquence d’images, le clignement automatique et la durée des transitions sans relancer l’action en cours ; il accepte les mêmes plages que `begin()`. `stopWaiting(nowMs)` arrête seulement l’attente et ne touche pas aux autres actions ; une nouvelle action remplace directement la précédente. L’API complète se trouve dans le [guide en anglais](README.md#actions-and-lifecycle).
+
+Pour vérifier le cœur sur l’ordinateur : `bash embedded/tools/test-native.sh` (avec les sanitizers d’adresses et de comportement indéfini de GCC/Clang). La CI compile en plus les 28 configurations de référence ; c’est une compilation seulement, pas un test sur du vrai matériel.
+
 **Un même produit sur plusieurs plateformes : les expressions appartiennent au projet, et l’ESP32 n’en est qu’une porte d’entrée.**
