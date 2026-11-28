@@ -32,10 +32,13 @@ const DEFAULT_ACTIONS = Object.freeze({
   cancelled: 'idle',
 });
 
+// Every public, non-deprecated action (BoopFaceAction in index.d.ts). A test
+// keeps this list equal to the component's own action names.
 const ACTION_NAMES = new Set([
-  'idle', 'bored', 'waiting', 'waiting-spin', 'waiting-wrap', 'waiting-wave', 'input', 'affirm', 'success',
-  'failure', 'wary', 'inspect', 'angry', 'refuse', 'surprise', 'love', 'random', 'sleep', 'wake',
-  'waiting-bloom', 'listening', 'speaking',
+  'idle', 'bored', 'waiting', 'waiting-spin', 'waiting-wrap', 'waiting-wave', 'waiting-bloom', 'waiting-cross',
+  'input', 'listening', 'speaking', 'affirm', 'success', 'failure', 'wary', 'inspect', 'angry', 'refuse',
+  'surprise', 'love', 'random', 'sleep', 'wake',
+  'bow', 'shake', 'observe', 'think', 'ponder', 'shape-wait', 'bounce', 'smug-bounce', 'dizzy', 'wink', 'smug',
 ]);
 
 // Plain words: our own state names, useChat status values and common synonyms.
@@ -337,16 +340,35 @@ async function* readItems(source) {
 
 const clamp01 = value => Math.max(0, Math.min(1, value));
 
+// An <audio> / <video> element can be routed into Web Audio only once in its
+// life, and from then on it sounds only through that audio context. Each
+// element keeps its source and context here, so it can be connected again
+// after a disconnect and keeps playing in between.
+const mediaSources = new WeakMap();
+
+function isMediaStream(source) {
+  return typeof MediaStream !== 'undefined' && source instanceof MediaStream;
+}
+
 // Loudness of a MediaStream (a microphone, a WebRTC reply) or an <audio> /
 // <video> element, read with a Web Audio analyser.
 function audioMeter(context, source) {
   let node;
-  if (typeof MediaStream !== 'undefined' && source instanceof MediaStream) {
+  if (isMediaStream(source)) {
     node = context.createMediaStreamSource(source);
   } else if (source && typeof source.play === 'function') {
-    node = context.createMediaElementSource(source);
-    // Web Audio takes over the element's sound; send it on to the speakers.
-    node.connect(context.destination);
+    let entry = mediaSources.get(source);
+    if (entry && entry.context !== context) {
+      throw new TypeError('connectAudio: these two elements already play through different audio contexts; connect them in separate calls.');
+    }
+    if (!entry) {
+      const elementNode = context.createMediaElementSource(source);
+      // Web Audio takes over the element's sound; send it on to the speakers.
+      elementNode.connect(context.destination);
+      entry = { context, node: elementNode };
+      mediaSources.set(source, entry);
+    }
+    node = entry.node;
   } else {
     throw new TypeError('connectAudio: pass a MediaStream or an <audio> / <video> element.');
   }
@@ -381,6 +403,10 @@ function connectAgent(target, options = {}) {
   const warned = new Set();
   const memo = { stopReason: '', ended: false, voice: false, playback: false, pendingDone: false, outputMeter: false };
   let state = 'idle';
+  // Audio meters waiting for a state with sound to follow (see connectAudio).
+  const audioWakes = new Set();
+  // Each track() call is a run; only the latest one drives the avatar.
+  let latestRun = 0;
   let looping = null; // the loop this adapter started, while it may still run
   let timer = 0;
   // In a voice conversation, thinking waits with the bloom, which morphs out
@@ -478,6 +504,7 @@ function connectAgent(target, options = {}) {
     if (next === 'error' || next === 'refused' || next === 'cancelled') memo.ended = true;
     if (next === 'idle' || next === 'typing' || next === 'listening') memo.ended = false;
     state = next;
+    for (const wake of audioWakes) wake();
     if (previous === 'typing' && next !== 'typing' && actions.typing === 'input' && typeof avatar.input === 'function') {
       // Only matters when the next state leaves the cursor eyes on screen.
       if (actionFor(next) === null || actionFor(next) === false) avatar.input(false);
@@ -506,24 +533,30 @@ function connectAgent(target, options = {}) {
 
   async function* track(source) {
     let finished = false;
+    // A newer request on the same avatar takes over: an older stream still
+    // passes its items through, but no longer changes the face.
+    const run = ++latestRun;
+    const current = () => run === latestRun;
     // Reading a stream means a request is under way, even before its first item.
     if (!BUSY.has(state)) set('thinking');
     try {
       for await (const item of readItems(source)) {
-        handle(item);
+        if (current()) handle(item);
         yield item;
       }
       finished = true;
     } catch (error) {
       finished = true;
-      set(isAbort(error) ? 'cancelled' : 'error');
+      if (current()) set(isAbort(error) ? 'cancelled' : 'error');
       throw error;
     } finally {
       // The stream ended without saying how: a clean end is a finished reply,
       // a consumer that stopped reading early cancelled it. A stream that ends
       // on a tool call hands the tool to the page, so the avatar keeps working.
-      if (!finished && BUSY.has(state)) set('cancelled');
-      else if (finished && (state === 'thinking' || state === 'replying')) set('done');
+      if (current()) {
+        if (!finished && BUSY.has(state)) set('cancelled');
+        else if (finished && (state === 'thinking' || state === 'replying')) set('done');
+      }
     }
   }
 
@@ -533,24 +566,36 @@ function connectAgent(target, options = {}) {
   function connectAudio({ input, output } = {}) {
     const Context = globalThis.AudioContext || globalThis.webkitAudioContext;
     if (!Context) throw new TypeError('connectAudio: this browser has no Web Audio.');
-    const context = new Context();
+    // An element connected before keeps its own context; reuse it.
+    const reused = [input, output].map(source => source && mediaSources.get(source)?.context).find(Boolean);
+    const context = reused || new Context();
+    // The context stays open while an element plays through it.
+    const release = () => {
+      const holdsElement = [input, output].some(source => source && mediaSources.get(source)?.context === context);
+      if (!holdsElement) context.close?.().catch?.(() => {});
+    };
     const meters = {};
     try {
       if (input) meters.input = audioMeter(context, input);
       if (output) meters.output = audioMeter(context, output);
     } catch (error) {
       for (const meter of Object.values(meters)) meter.disconnect();
-      context.close?.().catch?.(() => {});
+      release();
       throw error;
     }
     memo.outputMeter = Boolean(meters.output);
     context.resume?.().catch?.(() => {});
     let frame = 0;
     let quietSince = 0;
+    let connected = true;
+    const meterNow = () => (state === 'listening' ? meters.input : state === 'speaking' ? meters.output : null);
+    // The loop runs only while the current state has a sound to follow; a
+    // state change starts it again (see set()).
     const tick = now => {
+      frame = 0;
+      const meter = meterNow();
+      if (!meter || !connected) return;
       frame = requestAnimationFrame(tick);
-      const meter = state === 'listening' ? meters.input : state === 'speaking' ? meters.output : null;
-      if (!meter) return;
       const pair = meter.read();
       avatar.setVoiceLevel?.(pair);
       const level = Math.max(...pair);
@@ -565,15 +610,20 @@ function connectAgent(target, options = {}) {
         set('listening');
       }
     };
-    frame = requestAnimationFrame(tick);
-    let connected = true;
+    const wake = () => {
+      if (connected && !frame && meterNow()) frame = requestAnimationFrame(tick);
+    };
+    audioWakes.add(wake);
+    wake();
     return function disconnectAudio() {
       if (!connected) return;
       connected = false;
+      audioWakes.delete(wake);
       cancelAnimationFrame(frame);
+      frame = 0;
       for (const meter of Object.values(meters)) meter.disconnect();
       if (meters.output) memo.outputMeter = false;
-      context.close?.().catch?.(() => {});
+      release();
     };
   }
 

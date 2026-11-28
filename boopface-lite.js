@@ -28,7 +28,7 @@ let warned = false;
 function explain() {
   if (warned) return;
   warned = true;
-  console.warn('boopface: skins are not part of the lite build; import "boopface" instead of "boop-face/lite" to use them.');
+  console.warn('boopface: skins are not part of the lite build; import "boopface" instead of "boopface/lite" to use them.');
 }
 if (!proto.setSkin) {
   proto._applySkinAttribute = function() { if (this.getAttribute('skin')) explain(); };

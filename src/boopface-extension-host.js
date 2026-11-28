@@ -22,14 +22,15 @@ function registerAvatarExtension({
   if (!name || extensionNames.has(name)) {
     throw new Error(`BoopFace extension already registered: ${name || '(unnamed)'}`);
   }
-  extensionNames.add(name);
-
-  for (const [action, handler] of Object.entries(actions)) {
+  // Check everything first, so a failed call registers nothing.
+  const entries = Object.entries(actions);
+  for (const [action] of entries) {
     if (actionHandlers.has(action)) {
       throw new Error(`BoopFace action already registered: ${action}`);
     }
-    actionHandlers.set(action, handler);
   }
+  extensionNames.add(name);
+  for (const [action, handler] of entries) actionHandlers.set(action, handler);
 
   if (beforePlay) beforePlayHooks.push(beforePlay);
   if (afterPlay) afterPlayHooks.push(afterPlay);

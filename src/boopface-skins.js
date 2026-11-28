@@ -5,15 +5,34 @@ import { SKIN_CATALOG, SKIN_SERIES } from './skins/catalog.js';
 // that never uses a skin never downloads them.
 const painters = {};
 const loading = {};
+// Browsers remember a module that failed to download and fail it again at the
+// same address, so a retry asks for the file under a new one (?retry=n).
+// The first try keeps a plain import() that bundlers can follow.
+const retries = {};
+function importModule(path, first) {
+  const attempt = retries[path] || 0;
+  const loaded = attempt ? import(/* @vite-ignore */ new URL(`${path}?retry=${attempt}`, import.meta.url).href) : first();
+  return loaded.catch(error => {
+    retries[path] = attempt + 1;
+    throw error;
+  });
+}
 function loadPainter(kind) {
   loading[kind] ??= Promise.all([
-    import('./skins/paints.js'),
-    kind === 'native' ? import('./skins/native.js') : import('./skins/material-library.js'),
-    import('./skins/eyelids.js'),
+    importModule('./skins/paints.js', () => import('./skins/paints.js')),
+    kind === 'native'
+      ? importModule('./skins/native.js', () => import('./skins/native.js'))
+      : importModule('./skins/material-library.js', () => import('./skins/material-library.js')),
+    importModule('./skins/eyelids.js', () => import('./skins/eyelids.js')),
   ]).then(([paints, painter, eyelids]) => {
     painters.paints = paints.SKIN_PAINTS;
     painters.maskEyelids = eyelids.maskEyelids;
     painters[kind] = painter;
+  }, error => {
+    // A failed download (offline, say) is not kept: the next loadSkins() or
+    // skin change tries again. Until then the avatar keeps its plain look.
+    delete loading[kind];
+    throw error;
   });
   return loading[kind];
 }
@@ -131,11 +150,16 @@ function render(instance) {
   const kind = entry ? (entry.native ? 'native' : 'material') : null;
   if (kind && !painters[kind]) {
     // Draw it once the painter arrives, unless another skin was chosen meanwhile.
-    if (instance._skinPending !== name) {
+    // After a failed download, only setSkin() or loadSkins() tries again, not every frame.
+    if (instance._skinPending !== name && instance._skinFailed !== name) {
       instance._skinPending = name;
       loadPainter(kind).then(() => {
         instance._skinPending = undefined;
         if ((instance._skinName ?? null) === name) render(instance);
+      }, error => {
+        instance._skinPending = undefined;
+        instance._skinFailed = name;
+        console.warn('boopface: the skin painter could not be loaded.', error);
       });
     }
     return;
@@ -227,6 +251,7 @@ proto.setSkin = function(value = null) {
   const name = normalizeSkin(value);
   if (name === undefined) throw new Error(`Unknown BoopFace skin: ${value}`);
   this._skinName = name;
+  this._skinFailed = undefined;
   render(this);
   this._resumeFrames?.();
   return this;
