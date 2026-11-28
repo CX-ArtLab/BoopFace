@@ -146,4 +146,8 @@ A tela dos olhos de 240×160 ocupa 4.800 bytes, e o exemplo TFT precisa de mais 
 
 A saída é um bitmap de 1 bit por linhas, com o bit mais significativo primeiro em cada byte, e cada linha arredondada para bytes inteiros. Não é o formato nativo em páginas do SSD1306; o exemplo converte com o `drawBitmap()` do driver. A cor é definida pelo programa hospedeiro, então serve para OLEDs monocromáticos e para trocar a cor dos olhos em telas coloridas.
 
+Durante a execução, `setTiming(maxFps, autoBlink, transitionMs)` muda a taxa de quadros, a piscada automática e o tempo de transição sem reiniciar a ação atual; aceita os mesmos intervalos que `begin()`. `stopWaiting(nowMs)` só encerra a espera e não mexe em outras ações; uma ação nova substitui diretamente a anterior. A API completa está no [guia em inglês](README.md#actions-and-lifecycle).
+
+Para verificar o núcleo no computador: `bash embedded/tools/test-native.sh` (com os sanitizadores de endereço e de comportamento indefinido do GCC/Clang). Além disso, a CI compila as 28 configurações de referência; só compila, não é um teste em hardware real.
+
 **Um mesmo produto em várias plataformas: as expressões pertencem ao projeto, e o ESP32 é só uma das portas de entrada.**

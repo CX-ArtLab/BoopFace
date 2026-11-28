@@ -146,5 +146,9 @@ lib_deps = cxlab/BoopFace@^0.2.1
 
 輸出是按行、每位元組高位優先的 1 位點陣圖，每行向上補齊到整位元組。它不是 SSD1306 原生分頁格式；例程透過驅動的 `drawBitmap()` 轉換。顏色由宿主程式對映，因此可以用於黑白 OLED，也可以在彩屏上設定不同眼睛顏色。
 
+執行中可以呼叫 `setTiming(maxFps, autoBlink, transitionMs)` 修改影格率、自動眨眼和過渡時間，目前動作不會重新開始，取值範圍與 `begin()` 相同。`stopWaiting(nowMs)` 只結束等待，不影響其他動作；新動作會直接取代上一個動作。完整介面見[英文說明](README.md#actions-and-lifecycle)。
+
+在電腦上檢查核心：`bash embedded/tools/test-native.sh`（GCC/Clang 位址與未定義行為檢查）。CI 另外編譯全部 28 個參考設定；這只是編譯，不代表實機測試。
+
 **同一個產品、不同平臺適配：表情屬於專案本身，ESP32 只是其中一個入口。**
 
