@@ -3,7 +3,7 @@
 #pragma once
 #include <stdint.h>
 namespace boopface { namespace web_reference {
-static const char SOURCE_SHA256[] = "c50e6bdaf75a7364764d33d3955128274558f763f244b091c46e6282afda3276";
+static const char SOURCE_SHA256[] = "a878b2f2e99d8fc8b17bd11a64b60506952afa76f190ceeba855fc9d3b2a4a0c";
 struct Clip { const int16_t* values; uint16_t count; };
 static const int16_t ACTION_0[] = {
   4603,5000,2697,2899,0,-3600,3600,0,0,-100,11397,5000,2697,2899,0,-3600,3600,0,0,-100,
