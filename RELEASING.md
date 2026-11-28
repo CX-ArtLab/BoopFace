@@ -35,7 +35,7 @@ aligned with `@playwright/test` in `package-lock.json` when upgrading Playwright
 
 ### New release
 
-1. Update the package, lockfile, runtime version, demo references, and changelog. Merge the release PR.
+1. Update the package, lockfile, runtime version and changelog. Merge the release PR.
 2. Create the matching `v<package-version>` tag and publish its GitHub Release. Mark versions containing `-` as prereleases; stable versions must not be marked as prereleases.
 3. Watch **Actions → Publish to npm**. The workflow checks the Release metadata and version, installs the three Playwright browsers, runs the existing full test suite and publish-tag guard, reviews the package through a dry run, then publishes the checked source.
 4. Verify the exact version with `npm view boopface@<version> version` and check `npm view boopface dist-tags --json`.

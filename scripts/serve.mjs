@@ -47,5 +47,5 @@ createServer(async (request, response) => {
     response.end('Not found');
   }
 }).listen(port, '127.0.0.1', () => {
-  console.log(`BoopFace demo: http://127.0.0.1:${port}/demo/`);
+  console.log(`BoopFace examples: http://127.0.0.1:${port}/examples/basic.html`);
 });

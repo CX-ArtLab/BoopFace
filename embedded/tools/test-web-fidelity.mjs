@@ -21,7 +21,7 @@ const temp=await mkdtemp(join(tmpdir(),'web-eye-fidelity-'));
 try {
   const binary=join(temp,'oracle');
   execFileSync(process.env.CXX||'g++',['-std=c++11','-O2','-I',join(root,'lib/BoopFace/src'),
-    join(root,'lib/BoopFace/src/BoopFace.cpp'),join(root,'preview/bridge.cpp'),
+    join(root,'lib/BoopFace/src/BoopFace.cpp'),join(root,'tests/bridge.cpp'),
     join(root,'tests/preview-oracle.cpp'),'-o',binary],{stdio:'inherit'});
   let worst=0;const stats=[],comparisons=[];
   const selected={waiting:900,'waiting-wrap':900,inspect:2200,warning:1500,love:1200,random:1500};

@@ -6,7 +6,7 @@
 
 Una **implementación experimental para hardware** del mismo proyecto. Solo dibuja los ojos: expresiones, parpadeo, mirada, espera, dormir y despertar; tu programa decide qué acción reproducir y cuándo. Arrastrar, apretar, la forma de la cabeza, la antena y la escucha del ratón no forman parte de esta versión. La carpeta embebida es independiente del componente SVG y de su demo, para mantenerlos por separado.
 
-El [simulador en línea](https://boopface.com/hardware/?lang=es) está en 10 idiomas, y los comentarios de los ajustes exportados siguen el idioma elegido. La página de la versión también ofrece un HTML de un solo archivo que funciona sin conexión.
+El [simulador en línea](https://boopface.com/hardware/?lang=es) está en 10 idiomas, y los comentarios de los ajustes exportados siguen el idioma elegido.
 
 ## Para muchas plataformas
 
@@ -44,9 +44,9 @@ El controlador de pantalla de cada configuración ocupa un pequeño bloque en `e
 
 ## Míralo primero en el ordenador, sin hardware
 
-Descarga [`studio/boopface-embedded-studio.html`](studio/boopface-embedded-studio.html) y ábrelo en el navegador. Es un archivo completo que funciona sin conexión: no necesita servidor, placa, Python, Node.js ni compilador. Descarga el HTML original, no guardes la página de vista de archivo de GitHub. En un clon del proyecto también puedes abrirlo con doble clic.
+Abre el [simulador en línea](https://boopface.com/hardware/?lang=es) en el navegador. No necesita placa, Python, Node.js ni compilador.
 
-Es **el mismo código C++ embebido compilado a WebAssembly**, no la demo web ni otra animación en JavaScript. Ofrece 33 acciones (las 18 de la 0.1, más 13 que la 0.2 trae de la web 0.9, como reverencia, observar, pensar, guiño, presumido, mareo y rebote, y escuchar y hablar del kit de voz), ciclo automático, pausa y avance por fotogramas, dirección de la mirada, 32 pantallas predefinidas en cinco grupos (redondas, cuadradas, alargadas, kits de desarrollo y OLED) y resoluciones personalizadas de 16 a 512 por eje. Los ojos son redondeados por defecto; `setRoundEyes(false)` recupera los cortes rectos. Se puede ajustar mostrar entero o recortar para llenar, zoom, desplazamientos y recorte circular. La salida del navegador no sustituye las pruebas de cableado, controlador, frecuencia de refresco ni rendimiento en hardware real. Para recompilar y verificar, consulta [las notas del simulador](preview/README.md).
+Es **el mismo código C++ embebido compilado a WebAssembly**, no la demo web ni otra animación en JavaScript. Ofrece 33 acciones (las 18 de la 0.1, más 13 que la 0.2 trae de la web 0.9, como reverencia, observar, pensar, guiño, presumido, mareo y rebote, y escuchar y hablar del kit de voz), ciclo automático, pausa y avance por fotogramas, dirección de la mirada, 32 pantallas predefinidas en cinco grupos (redondas, cuadradas, alargadas, kits de desarrollo y OLED) y resoluciones personalizadas de 16 a 512 por eje. Los ojos son redondeados por defecto; `setRoundEyes(false)` recupera los cortes rectos. Se puede ajustar mostrar entero o recortar para llenar, zoom, desplazamientos y recorte circular. La salida del navegador no sustituye las pruebas de cableado, controlador, frecuencia de refresco ni rendimiento en hardware real.
 
 ## Ajusta en el simulador y pásalo a la placa
 

@@ -6,7 +6,7 @@
 
 Eine **experimentelle Hardware-Umsetzung** desselben Projekts. Sie zeichnet nur die Augen: Ausdrücke, Blinzeln, Blick, Warten, Schlafen und Aufwachen; welche Aktion wann läuft, entscheidet dein Programm. Ziehen, Quetschen, die Kopfform, die Antenne und das Verfolgen der Maus gehören nicht zu dieser Version. Der Embedded-Ordner ist unabhängig von der SVG-Komponente und ihrer Demo, damit beides getrennt gepflegt werden kann.
 
-Der [Online-Simulator](https://boopface.com/hardware/?lang=de) gibt es in 10 Sprachen, und die Kommentare in den exportierten Einstellungen folgen der gewählten Sprache. Auf der Release-Seite gibt es außerdem eine einzelne HTML-Datei, die offline läuft.
+Der [Online-Simulator](https://boopface.com/hardware/?lang=de) gibt es in 10 Sprachen, und die Kommentare in den exportierten Einstellungen folgen der gewählten Sprache.
 
 ## Für viele Plattformen
 
@@ -44,9 +44,9 @@ Der Bildschirmtreiber jeder Konfiguration ist ein kleiner Block in `examples/ard
 
 ## Erst am Rechner ansehen, ohne Hardware
 
-Lade [`studio/boopface-embedded-studio.html`](studio/boopface-embedded-studio.html) herunter und öffne sie im Browser. Es ist eine vollständige Offline-Datei: kein Server, kein Board, kein Python, kein Node.js und kein Compiler nötig. Lade das rohe HTML herunter, nicht die GitHub-Dateiansicht. In einem geklonten Projekt genügt ein Doppelklick.
+Öffne den [Online-Simulator](https://boopface.com/hardware/?lang=de) im Browser. Kein Board, kein Python, kein Node.js und kein Compiler nötig.
 
-Es ist **derselbe Embedded-C++-Code, nach WebAssembly kompiliert**, nicht die Web-Demo oder eine andere JavaScript-Animation. Es gibt 33 Aktionen (die 18 aus 0.1 plus 13, die 0.2 aus der Web-Version 0.9 übernimmt, etwa Verbeugen, Beobachten, Nachdenken, Zwinkern, selbstzufrieden, schwindelig und Hüpfen, dazu Zuhören und Sprechen aus dem Sprach-Kit), automatischen Durchlauf, Pause und Einzelbild, Blickrichtung, 32 vorgefertigte Bildschirme in fünf Gruppen (rund, quadratisch, Leiste, Entwicklungskits und OLED) und eigene Auflösungen von 16 bis 512 pro Achse. Die Augen sind standardmäßig abgerundet; `setRoundEyes(false)` bringt die geraden Schnitte zurück. Einstellbar sind ganz anzeigen oder zuschneiden zum Füllen, Zoom, Versatz und runder Zuschnitt. Die Ausgabe im Browser ersetzt keine Tests von Verdrahtung, Treiber, Bildwiederholrate und Leistung auf echter Hardware. Neu bauen und prüfen: siehe [Hinweise zum Simulator](preview/README.md).
+Es ist **derselbe Embedded-C++-Code, nach WebAssembly kompiliert**, nicht die Web-Demo oder eine andere JavaScript-Animation. Es gibt 33 Aktionen (die 18 aus 0.1 plus 13, die 0.2 aus der Web-Version 0.9 übernimmt, etwa Verbeugen, Beobachten, Nachdenken, Zwinkern, selbstzufrieden, schwindelig und Hüpfen, dazu Zuhören und Sprechen aus dem Sprach-Kit), automatischen Durchlauf, Pause und Einzelbild, Blickrichtung, 32 vorgefertigte Bildschirme in fünf Gruppen (rund, quadratisch, Leiste, Entwicklungskits und OLED) und eigene Auflösungen von 16 bis 512 pro Achse. Die Augen sind standardmäßig abgerundet; `setRoundEyes(false)` bringt die geraden Schnitte zurück. Einstellbar sind ganz anzeigen oder zuschneiden zum Füllen, Zoom, Versatz und runder Zuschnitt. Die Ausgabe im Browser ersetzt keine Tests von Verdrahtung, Treiber, Bildwiederholrate und Leistung auf echter Hardware.
 
 ## Im Simulator einstellen, direkt aufs Board
 
