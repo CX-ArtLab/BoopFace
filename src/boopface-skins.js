@@ -7,7 +7,9 @@ const painters = {};
 const loading = {};
 // Browsers remember a module that failed to download and fail it again at the
 // same address, so a retry asks for the file under a new one (?retry=n).
-// The first try keeps a plain import() that bundlers can follow.
+// The first try keeps a plain import() that bundlers can follow. A file that
+// one of these modules imports itself (material-data.js, say) cannot be asked
+// for again this way: if that one failed, only a page reload loads skins.
 const retries = {};
 function importModule(path, first) {
   const attempt = retries[path] || 0;
@@ -159,7 +161,7 @@ function render(instance) {
       }, error => {
         instance._skinPending = undefined;
         instance._skinFailed = name;
-        console.warn('boopface: the skin painter could not be loaded.', error);
+        console.warn('boopface: the skin painter could not be loaded; setSkin() or loadSkins() tries again, and if that keeps failing, reload the page.', error);
       });
     }
     return;
