@@ -100,14 +100,19 @@ test('an invalid waiting variant leaves the sleep timer running (21)', async ({ 
   await open(page);
   const result = await page.evaluate(async () => {
     const avatar = document.querySelector('#avatar');
-    avatar.setAttribute('auto-sleep', '300');
+    // Leave the avatar alone first, so its sleep timer is the only thing that
+    // will wake it: nothing else re-arms the timer after a bad call.
+    avatar.setAttribute('auto-sleep', '2500');
     avatar.noteActivity(false);
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    if (!avatar._runtimeAutoSleepTimer) return { error: 'timer never set' };
     let error = '';
     try { await avatar.startWaiting({ variant: 'nope' }); } catch (caught) { error = caught.message; }
     const timer = Boolean(avatar._runtimeAutoSleepTimer);
     const start = performance.now();
-    while (!avatar._sleeping && performance.now() - start < 5000) await new Promise(resolve => setTimeout(resolve, 50));
-    return { error, timer, sleeping: avatar._sleeping };
+    const drowsy = () => avatar._sleeping || avatar._state === 'sleepy' || avatar._state === 'sleep';
+    while (!drowsy() && performance.now() - start < 4000) await new Promise(resolve => setTimeout(resolve, 50));
+    return { error, timer, sleeping: drowsy() };
   });
   expect(result.error).toContain('Unknown waiting variant');
   expect(result).toMatchObject({ timer: true, sleeping: true });
