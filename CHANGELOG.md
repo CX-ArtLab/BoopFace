@@ -4,6 +4,21 @@ All notable user-facing changes to BoopFace (called Agent Robot Avatar before 0.
 
 The project follows Semantic Versioning for public releases. Internal development build numbers are not part of the public version history.
 
+## [0.9.1] - 2026-11-29
+
+### Fixed
+- `connectAgent()` accepts every public action in `actions` (12 actions, such as `bow`, `think` and `wink`, were rejected).
+- With two requests on one avatar, the older stream finishing (or failing) no longer ends the newer one; it still passes its items through.
+- `connectAudio()` can connect the same `<audio>` / `<video>` element again after a disconnect, and the element keeps playing in between.
+- The audio meter runs only while listening or speaking, not on every frame while idle.
+- A `startWaiting()` call that fails (an unknown variant) leaves the auto-sleep timer as it was.
+- A skin painter that failed to download is fetched again on the next `setSkin()` or `loadSkins()`, never on every frame.
+- A failed extension registration registers nothing, so it can be retried.
+- The lite build's warning names the package correctly (`boopface/lite`).
+
+### Changed
+- The Studio and the Embedded Studio are online only, at [boopface.com/demo](https://boopface.com/demo/) and [boopface.com/hardware](https://boopface.com/hardware/); their source is no longer in this repository.
+
 ## [0.9.0] - 2026-11-25
 
 This release brings the 3D head, a new demo, and everything planned for 0.8.1 (Connect AI and the Voice Interaction Kit), which was never published on its own.
