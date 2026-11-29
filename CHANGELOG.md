@@ -12,7 +12,7 @@ The project follows Semantic Versioning for public releases. Internal developmen
 - `connectAudio()` can connect the same `<audio>` / `<video>` element again after a disconnect, and the element keeps playing in between.
 - The audio meter runs only while listening or speaking, not on every frame while idle.
 - A `startWaiting()` call that fails (an unknown variant) leaves the auto-sleep timer as it was.
-- A skin painter that failed to download is fetched again on the next `setSkin()` or `loadSkins()`, never on every frame.
+- A skin painter that failed to download is fetched again on the next `setSkin()` or `loadSkins()`, never on every frame. If a file the painter imports itself (such as `material-data.js`) failed, browsers do not fetch it again on the same page: reload the page.
 - A failed extension registration registers nothing, so it can be retried.
 - The lite build's warning names the package correctly (`boopface/lite`).
 
