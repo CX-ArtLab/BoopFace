@@ -128,7 +128,7 @@ pio device monitor -b 115200
 
 ## 接入自己的设备
 
-库在 `embedded/lib/BoopFace`。Arduino 用户可将这个目录复制到自己的 `libraries` 目录；也可以从[嵌入式发布页](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1)下载 `BoopFace-Embedded-0.2.1.zip`，用“项目 → 导入库 → 添加 .ZIP 库”安装。Arduino 库管理器索引仍在更新，目前请使用 ZIP 或源码。其他 C++11 平台可编译库的整个 `src` 目录。
+库在 `embedded/lib/BoopFace`。Arduino 用户可将这个目录复制到自己的 `libraries` 目录；也可以从[嵌入式发布页](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1)下载 `BoopFace-Embedded-0.2.1.zip`，用“项目 → 导入库 → 添加 .ZIP 库”安装。也可以直接在 Arduino 库管理器里搜索 **BoopFace Embedded** 安装。其他 C++11 平台可编译库的整个 `src` 目录。
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) 已收录 `cxlab/BoopFace`，在 `platformio.ini` 的环境配置中添加：
 

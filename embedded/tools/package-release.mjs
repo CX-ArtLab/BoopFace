@@ -29,6 +29,10 @@ try {
   await cp(path.join(root, 'CHANGELOG.md'), path.join(destination, 'CHANGELOG.md'));
   await writeFile(path.join(destination, 'README.md'), `# BoopFace Embedded ${version}
 
+This is the packaged Arduino copy of BoopFace Embedded. The project lives at
+https://github.com/CX-ArtLab/boopface : full guide, online simulator, issues,
+and the place to leave a star.
+
 Experimental C++11 robot eyes. Import this ZIP with Arduino IDE's
 Sketch → Include Library → Add .ZIP Library. Examples appear under
 File → Examples → BoopFace Embedded. SerialEyes needs no screen;
@@ -47,8 +51,8 @@ Use #include <BoopFace.h> and boopface::Eyes. The caller supplies the
 framebuffer, clock and display driver. No Arduino dependency in the core.
 
 PlatformIO: add cxlab/BoopFace@^${version} to lib_deps in platformio.ini.
-Arduino Library Manager indexing is pending; install from ZIP or source
-until it is available. License: MIT (see LICENSE).
+Arduino Library Manager: search for BoopFace Embedded.
+License: MIT (see LICENSE).
 `);
   execFileSync('python3', ['-c', `
 from pathlib import Path

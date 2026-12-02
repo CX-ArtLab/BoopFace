@@ -128,7 +128,7 @@ pio device monitor -b 115200
 
 ## 自分のデバイスに組み込む
 
-ライブラリは `embedded/lib/BoopFace` にあります。Arduino ではこのディレクトリを自分の `libraries` にコピーするか、[組み込み版のリリースページ](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1)から `BoopFace-Embedded-0.2.1.zip` をダウンロードし、「スケッチ → ライブラリをインクルード → .ZIP 形式のライブラリをインストール」で追加します。Arduino ライブラリマネージャーへの登録は手続き中なので、それまでは ZIP かソースを使ってください。そのほかの C++11 環境ではライブラリの `src` ディレクトリをそのままコンパイルします。
+ライブラリは `embedded/lib/BoopFace` にあります。Arduino ではこのディレクトリを自分の `libraries` にコピーするか、[組み込み版のリリースページ](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1)から `BoopFace-Embedded-0.2.1.zip` をダウンロードし、「スケッチ → ライブラリをインクルード → .ZIP 形式のライブラリをインストール」で追加します。Arduino ライブラリマネージャーで **BoopFace Embedded** を検索してインストールすることもできます。そのほかの C++11 環境ではライブラリの `src` ディレクトリをそのままコンパイルします。
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) には `cxlab/BoopFace` が登録されています。`platformio.ini` の環境に追加します：
 
