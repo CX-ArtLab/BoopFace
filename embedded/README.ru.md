@@ -128,7 +128,7 @@ pio device monitor -b 115200
 
 ## Встроить в своё устройство
 
-Библиотека лежит в `embedded/lib/BoopFace`. В Arduino скопируйте эту папку в свою папку `libraries` или скачайте `BoopFace-Embedded-0.2.1.zip` со [страницы релиза для устройств](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) и установите через «Скетч → Подключить библиотеку → Добавить .ZIP библиотеку». Индексация в менеджере библиотек Arduino ещё идёт; пока используйте ZIP или исходники. На других платформах C++11 скомпилируйте папку `src` целиком.
+Библиотека лежит в `embedded/lib/BoopFace`. В Arduino скопируйте эту папку в свою папку `libraries` или скачайте `BoopFace-Embedded-0.2.1.zip` со [страницы релиза для устройств](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) и установите через «Скетч → Подключить библиотеку → Добавить .ZIP библиотеку». Библиотека есть и в менеджере библиотек Arduino: найдите **BoopFace Embedded**. На других платформах C++11 скомпилируйте папку `src` целиком.
 
 В [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) уже есть `cxlab/BoopFace`; добавьте в окружение в `platformio.ini`:
 

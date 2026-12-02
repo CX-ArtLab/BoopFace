@@ -141,7 +141,7 @@ Install [BoopFace from PlatformIO](https://registry.platformio.org/libraries/cxl
 lib_deps = cxlab/BoopFace@^0.2.1
 ```
 
-For Arduino IDE, download `BoopFace-Embedded-0.2.1.zip` from the [embedded release](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) and import it with *Sketch → Include Library → Add .ZIP Library*, or copy `lib/BoopFace` into an Arduino `libraries` folder. Arduino Library Manager indexing is pending; use the ZIP or source until then. For non-Arduino projects, compile the source directory into your C++11 application; no Arduino library is needed.
+For Arduino IDE, download `BoopFace-Embedded-0.2.1.zip` from the [embedded release](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) and import it with *Sketch → Include Library → Add .ZIP Library*, or copy `lib/BoopFace` into an Arduino `libraries` folder. It is also in the Arduino Library Manager: search for **BoopFace Embedded**. For non-Arduino projects, compile the source directory into your C++11 application; no Arduino library is needed.
 
 The library ships two Arduino IDE examples under *File → Examples → BoopFace Embedded*: **SerialEyes** draws the eyes as text in the Serial Monitor and needs no screen, and **OledSSD1306** runs them on a 0.96″ 128×64 I²C OLED (install *Adafruit SSD1306* first). Both take action names typed in the Serial Monitor. CI compiles them for ESP32 and RP2040.
 

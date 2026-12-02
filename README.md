@@ -365,7 +365,7 @@ The same eye expressions on robot and board screens. A small C++11 engine with 3
 
 1. **Preview**: the [online simulator](https://boopface.com/hardware/?lang=en) runs the same engine and simulates 32 screens, so you can see it without a board.
 2. **Export**: set the layout, colours and frame rate, open the **Firmware** tab and press **Download file**, then put `eyes_settings.h` in `embedded/examples/arduino/` of the full project (next to `main.cpp`) and build. The Arduino library ZIP does not contain these files; see the [Steps](embedded/README.md#from-the-preview-to-your-board).
-3. **Install**: in the Arduino IDE add `BoopFace-Embedded-0.2.1.zip` from the [release page](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1); in PlatformIO use `lib_deps = cxlab/BoopFace@^0.2.1`.
+3. **Install**: in the Arduino IDE search for **BoopFace Embedded** in the Library Manager, or add `BoopFace-Embedded-0.2.1.zip` from the [release page](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1); in PlatformIO use `lib_deps = cxlab/BoopFace@^0.2.1`.
 
 ```cpp
 #include <BoopFace.h>

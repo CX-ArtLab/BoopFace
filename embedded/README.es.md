@@ -128,7 +128,7 @@ También están `idle`, `bored`, `input`, `affirm`, `surprise`, `random` y, desd
 
 ## Integrarlo en tu dispositivo
 
-La biblioteca está en `embedded/lib/BoopFace`. En Arduino, copia esa carpeta a tu carpeta `libraries`, o descarga `BoopFace-Embedded-0.2.1.zip` desde la [página de la versión embebida](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) e instálalo con *Programa → Incluir biblioteca → Añadir biblioteca .ZIP*. La indexación en el Gestor de bibliotecas de Arduino sigue en curso; hasta entonces usa el ZIP o el código fuente. En otras plataformas C++11, compila la carpeta `src` completa.
+La biblioteca está en `embedded/lib/BoopFace`. En Arduino, copia esa carpeta a tu carpeta `libraries`, o descarga `BoopFace-Embedded-0.2.1.zip` desde la [página de la versión embebida](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) e instálalo con *Programa → Incluir biblioteca → Añadir biblioteca .ZIP*. También está en el Gestor de bibliotecas de Arduino: busca **BoopFace Embedded**. En otras plataformas C++11, compila la carpeta `src` completa.
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) ya incluye `cxlab/BoopFace`; añádelo a tu entorno en `platformio.ini`:
 
