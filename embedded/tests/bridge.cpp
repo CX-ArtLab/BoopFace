@@ -73,6 +73,8 @@ void eyes_gaze(float x, float y) { eyes.lookAt(x, y); eyes.redraw(); }
 void eyes_voice_level(float low, float high, uint32_t now) { eyes.setVoiceLevel(low, high, now); }
 // Rounded lid corners on (1, the default) or off (0).
 void eyes_round(int on) { eyes.setRoundEyes(on != 0); }
+// Idle look-around on (1, the default) or off (0).
+void eyes_idle_gaze(int on) { eyes.setIdleGaze(on != 0); }
 int eyes_timing(int fps, int blink, int transition) {
   if (fps < 1 || fps > 60 || transition < 0 || transition > 2000) return 0;
   if (!eyes.setTiming(static_cast<uint8_t>(fps), blink != 0, static_cast<uint16_t>(transition))) return 0;
@@ -87,6 +89,8 @@ int eyes_update(uint32_t now) {
   if (tracking && now-lastTracking >= trackingInterval) {
     gaze.update(now); lastTracking=now;
     const auto action=eyes.action();
+    // No object: the tracker eases back to the centre, which hands the eyes
+    // to the idle look-around.
     if (action == boopface::Action::Idle) eyes.lookAt(gaze.x(),gaze.y());
   }
   return eyes.update(now);

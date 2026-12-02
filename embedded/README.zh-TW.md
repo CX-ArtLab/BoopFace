@@ -62,7 +62,7 @@
 
 | `eyes_settings.h` 裡的設定 | 對應模擬器裡的 |
 | --- | --- |
-| `EYES_MAX_FPS`、`EYES_AUTO_BLINK`、`EYES_TRANSITION_MS` | 幀率上限、眨眼、打斷過渡 |
+| `EYES_MAX_FPS`、`EYES_AUTO_BLINK`、`EYES_IDLE_GAZE`、`EYES_TRANSITION_MS` | 幀率上限、眨眼、四處張望、打斷過渡 |
 | `EYES_FIT_COVER`、`EYES_ZOOM`、`EYES_OFFSET_X`、`EYES_OFFSET_Y` | 佈局：完整顯示或填滿、大小、位置 |
 | `EYES_INK_RGB`、`EYES_BACKGROUND_RGB` | 眼睛和底色，或選的配色（只用於彩色屏） |
 | `EYES_TURN` | 螢幕旋轉 90°；如果眼睛上下顛倒，把 `3` 改成 `1` |
@@ -120,6 +120,7 @@ pio device monitor -b 115200
 - `wary` / `inspect` / `angry` / `refuse`：警惕、審視、生氣、拒絕。
 - `sleep` / `wake`：睡眠、喚醒。
 - `gaze -0.5 0.2`：由程式明確指定注視方向，座標範圍 `[-1,1]`。注視幅度由 `EyesConfig::gazeRange`（或執行時 `setGazeRange()`）決定：`Small` 為原來的 8 × 6，`Medium`（預設）為 20 × 18，眼睛最遠到表情區域邊緣；`Large` 為 30 × 21，會稍微越過邊緣。眼睛靠近邊緣時按 Web 版公式變窄並向內收，看起來像在轉向側面；眼睛居中時三檔畫面完全相同。
+- `look off` / `look on`：閒著時眼睛會隔一會兒自己看看四周（預設開啟，對應 `EyesConfig::idleGaze` 或執行時 `setIdleGaze()`）；`look off` 讓它一直看正前方。`gaze` 指定了非正中的方向後，由程式接管並保持；`gaze 0 0` 交還給它自己東張西望。
 - `demo`：輪流播放全部動作；有效的手動動作會退出輪播。
 - `reset`：回到待機。
 - `help`：列出命令。
@@ -128,12 +129,12 @@ pio device monitor -b 115200
 
 ## 接入自己的裝置
 
-庫在 `embedded/lib/BoopFace`。Arduino 使用者可將這個目錄複製到自己的 `libraries` 目錄；也可以從[嵌入式釋出頁](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1)下載 `BoopFace-Embedded-0.2.1.zip`，用“專案 → 匯入庫 → 新增 .ZIP 庫”安裝。也可以直接在 Arduino 庫管理器裡搜尋 **BoopFace Embedded** 安裝。其他 C++11 平臺可編譯庫的整個 `src` 目錄。
+庫在 `embedded/lib/BoopFace`。Arduino 使用者可將這個目錄複製到自己的 `libraries` 目錄；也可以從[嵌入式釋出頁](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)下載 `BoopFace-Embedded-0.2.2.zip`，用“專案 → 匯入庫 → 新增 .ZIP 庫”安裝。也可以直接在 Arduino 庫管理器裡搜尋 **BoopFace Embedded** 安裝。其他 C++11 平臺可編譯庫的整個 `src` 目錄。
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) 已收錄 `cxlab/BoopFace`，在 `platformio.ini` 的環境配置中新增：
 
 ```ini
-lib_deps = cxlab/BoopFace@^0.2.1
+lib_deps = cxlab/BoopFace@^0.2.2
 ```
 
 庫裡帶兩個 Arduino IDE 示例，在“檔案 → 示例 → BoopFace Embedded”下：**SerialEyes** 在串列埠監視器裡用字元畫出眼睛，不需要螢幕；**OledSSD1306** 執行在 0.96 寸 128×64 I²C OLED 上（需先安裝 Adafruit SSD1306 庫）。兩個示例都可以在串列埠監視器裡輸入動作名來播放。CI 會為 ESP32 和 RP2040 編譯它們。

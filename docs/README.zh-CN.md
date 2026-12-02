@@ -71,7 +71,7 @@ https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
 - 新增摸头反应：在额头上来回晃晃鼠标。[详细](#立体头像与眼睛)
 - AI 对话接入更新。[详细](#接入-ai)
 - 全新重做在线演示页：[BoopFace Studio](https://boopface.com/demo/?lang=zh-CN)
-- 嵌入式设备版 0.2：同步更新新表情。[详细](#boopface-embedded)
+- 嵌入式设备版 0.2：同步更新新表情；0.2.2 起闲着时眼睛会自己东张西望。[详细](#boopface-embedded)
 
 完整记录见 [CHANGELOG](../CHANGELOG.md)。
 
@@ -364,7 +364,7 @@ vue({ template: { compilerOptions: { isCustomElement: tag => tag === 'boop-face'
 
 1. **预览**：[在线模拟器](https://boopface.com/hardware/?lang=zh-CN)运行同一套引擎，模拟 32 种屏幕，没有板子也能看效果。
 2. **导出**：调好布局、颜色和帧率，在「固件」标签里点「下载文件」，把 `eyes_settings.h` 放进完整项目的 `embedded/examples/arduino/`（和 `main.cpp` 在一起）再编译。Arduino 库的 ZIP 里没有这些文件，见[操作步骤](../embedded/README.zh-CN.md#在模拟器里调好直接用到板子上)。
-3. **安装**：Arduino IDE 导入[发布页](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1)的 `BoopFace-Embedded-0.2.1.zip`；PlatformIO 用 `lib_deps = cxlab/BoopFace@^0.2.1`。
+3. **安装**：Arduino IDE 导入[发布页](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)的 `BoopFace-Embedded-0.2.2.zip`；PlatformIO 用 `lib_deps = cxlab/BoopFace@^0.2.2`。
 
 ```cpp
 #include <BoopFace.h>
@@ -388,7 +388,7 @@ void loop()  { if (eyes.update(millis())) { /* 把 eyes.data() 发到屏幕 */ }
 
 - **从 Agent Robot Avatar 升级**：0.8 起改名，用法不变。`npm uninstall agent-robot-avatar && npm install boopface` 即可，旧标签 `<agent-robot-avatar>` 在 1.0 前仍可用。
 - **兼容性**：支持 ES Modules、Custom Elements 和 Web Animations 的现代浏览器；自动测试覆盖 Chromium、Firefox、WebKit。
-- **版本**：**网页版 v0.9.2**，嵌入式设备版 v0.2.1（实验版）。1.0 前 API 会谨慎演进。
+- **版本**：**网页版 v0.9.2**，嵌入式设备版 v0.2.2（实验版）。1.0 前 API 会谨慎演进。
 - **作品展示**：[社区作品](../SHOWCASE.md)，[提交你的作品](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml)。
 - **参与贡献**：欢迎 Issue 和 PR，请先读 [`CONTRIBUTING.md`](../CONTRIBUTING.md)。
 

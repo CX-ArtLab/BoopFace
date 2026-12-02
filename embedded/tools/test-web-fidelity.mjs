@@ -29,7 +29,8 @@ try {
     const index=names.indexOf(frame.action),start=index===16?3500:0;
     // The visual reference is the Web drawing with straight lid cuts; the
     // rounded corners are checked on their own (the oracle turns them off here).
-    const input=['init 240 160 60 0 0 0','round 0'];
+    // The Web reference frames are still: the idle look-around is off here.
+    const input=['init 240 160 60 0 0 0','round 0','wander 0'];
     if(index===16)input.push('play 15 0','update 3400');
     input.push(`play ${index} ${start}`,`update ${start+frame.elapsed}`);
     const output=execFileSync(binary,{input:input.join('\n')+'\n',encoding:'utf8'}).trim().split('\n').at(-1).split(' ');

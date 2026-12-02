@@ -38,7 +38,7 @@ static void bufferContract() {
   assert(Eyes::requiredBytes(41,23) == 138);
   assert(!Eyes::requiredBytes(0,240));
   assert(!Eyes::requiredBytes(513,240));
-  EyesConfig config;
+  EyesConfig config; config.idleGaze=false;
   uint8_t tiny[8] = {};
   assert(!eyes.begin(config,tiny,sizeof tiny,0));
   assert(!eyes.begin(config,nullptr,5000,0));
@@ -56,7 +56,7 @@ static void bufferContract() {
 }
 
 static void namesAndCancellation() {
-  EyesConfig config; config.autoBlink = false;
+  EyesConfig config; config.idleGaze=false; config.autoBlink = false;
   std::vector<uint8_t> pixels(Eyes::requiredBytes(config.width,config.height));
   Eyes eyes; assert(eyes.begin(config,pixels.data(),pixels.size(),0));
   for (unsigned i=0;i<static_cast<unsigned>(Action::Count);++i) {
@@ -99,7 +99,7 @@ static void namesAndCancellation() {
 }
 
 static void timingAndSleep() {
-  EyesConfig config; config.autoBlink=false;
+  EyesConfig config; config.idleGaze=false; config.autoBlink=false;
   std::vector<uint8_t> pixels(Eyes::requiredBytes(config.width,config.height));
   Eyes eyes; assert(eyes.begin(config,pixels.data(),pixels.size(),0));
   assert(eyes.update(0));
@@ -143,7 +143,7 @@ static void renderSafetyAndIdentity() {
   const uint16_t sizes[][2]={{16,16},{41,23},{128,64},{240,160},{240,240},{320,240},{512,512}};
   std::set<uint32_t> expressionFrames;
   for (const auto& size:sizes) {
-    EyesConfig config;
+    EyesConfig config; config.idleGaze=false;
     config.width=size[0]; config.height=size[1]; config.autoBlink=false;
     const size_t bytes=Eyes::requiredBytes(config.width,config.height);
     std::vector<uint8_t> storage(bytes+32,0xA5);
@@ -179,7 +179,7 @@ static void renderSafetyAndIdentity() {
 
 static void independentInstances() {
   uint8_t a[1024],b[1024];
-  EyesConfig config; config.width=128;config.height=64;config.autoBlink=false;
+  EyesConfig config; config.idleGaze=false; config.width=128;config.height=64;config.autoBlink=false;
   Eyes first,second;
   assert(first.begin(config,a,sizeof a,0));
   assert(second.begin(config,b,sizeof b,0));
@@ -201,7 +201,7 @@ static unsigned changedPixels(const std::vector<uint8_t>& before, const Eyes& ey
 }
 
 static void inputExitContinuity() {
-  EyesConfig config;
+  EyesConfig config; config.idleGaze=false;
   config.width=480; config.height=300; config.maxFps=60; config.autoBlink=false;
   std::vector<uint8_t> pixels(Eyes::requiredBytes(config.width,config.height));
   Eyes eyes; assert(eyes.begin(config,pixels.data(),pixels.size(),0));
@@ -247,7 +247,7 @@ static void inputExitContinuity() {
 }
 
 static void restoredWaitingWave() {
-  EyesConfig config; config.autoBlink=false; config.transitionMs=0; config.maxFps=60;
+  EyesConfig config; config.idleGaze=false; config.autoBlink=false; config.transitionMs=0; config.maxFps=60;
   std::vector<uint8_t> pixels(Eyes::requiredBytes(config.width,config.height));
   Eyes eyes; assert(eyes.begin(config,pixels.data(),pixels.size(),0));
   assert(eyes.play("waiting-wave",0));
@@ -281,7 +281,7 @@ static void restoredWaitingWave() {
 
 static void layoutsAndProximity() {
   uint8_t pixels[7200];
-  Eyes eyes;EyesConfig config;config.width=config.height=240;config.autoBlink=false;
+  Eyes eyes;EyesConfig config; config.idleGaze=false;config.width=config.height=240;config.autoBlink=false;
   assert(eyes.begin(config,pixels,sizeof pixels,0));
   boopface::EyesLayout layout;
   layout.y=40;layout.width=240;layout.height=160;
@@ -351,7 +351,7 @@ static Bounds leftEye(const Eyes& eyes) {
 
 // Idle gaze reach per range, and the Web avatar's narrowing near the edge.
 static void gazeRanges() {
-  EyesConfig config; config.width = 160; config.height = 100; config.autoBlink = false; config.maxFps = 60;
+  EyesConfig config; config.idleGaze=false; config.width = 160; config.height = 100; config.autoBlink = false; config.maxFps = 60;
   std::vector<uint8_t> pixels(Eyes::requiredBytes(config.width,config.height));
   Eyes eyes; assert(eyes.begin(config,pixels.data(),pixels.size(),0));
   assert(!eyes.setGazeRange(static_cast<boopface::GazeRange>(3)));
@@ -384,7 +384,7 @@ static void gazeRanges() {
 
 // Changing timing keeps the running action and its elapsed time.
 static void timingWithoutRestart() {
-  EyesConfig config; config.autoBlink = false;
+  EyesConfig config; config.idleGaze=false; config.autoBlink = false;
   std::vector<uint8_t> pixels(Eyes::requiredBytes(config.width,config.height));
   Eyes eyes; assert(!eyes.setTiming(30,true,240));
   assert(eyes.begin(config,pixels.data(),pixels.size(),0));
@@ -401,7 +401,7 @@ static void timingWithoutRestart() {
 // A sensor can feed lookAt() on every loop: the gaze waits for the next frame
 // and leaves a sleeping face alone.
 static void gazeKeepsFrameLimit() {
-  EyesConfig config; config.width = 160; config.height = 100; config.autoBlink = false; config.maxFps = 20;
+  EyesConfig config; config.idleGaze=false; config.width = 160; config.height = 100; config.autoBlink = false; config.maxFps = 20;
   std::vector<uint8_t> pixels(Eyes::requiredBytes(config.width,config.height));
   Eyes eyes; assert(eyes.begin(config,pixels.data(),pixels.size(),0));
   assert(eyes.update(1000));
@@ -425,7 +425,7 @@ static void gazeKeepsFrameLimit() {
 // An action that took over from another one ends on open eyes, even when its
 // length falls in the idle blink's window.
 static void actionEndsWithoutBlink() {
-  EyesConfig config; config.width = 160; config.height = 100;
+  EyesConfig config; config.idleGaze=false; config.width = 160; config.height = 100;
   std::vector<uint8_t> restPixels(Eyes::requiredBytes(config.width,config.height));
   std::vector<uint8_t> pixels(restPixels.size());
   Eyes rest; assert(rest.begin(config,restPixels.data(),restPixels.size(),0));
@@ -436,6 +436,52 @@ static void actionEndsWithoutBlink() {
   assert(eyes.update(100 + 3900));
   assert(eyes.action() == Action::Idle);
   assert(hash(eyes) == hash(rest));
+}
+
+// 0.2.2 idle look-around: on by default, the same for the same start time,
+// within reach, handed to lookAt() while it points somewhere, and centred
+// again by expressions and by turning it off.
+static float centreX(const Eyes& eyes) {
+  double sum = 0; unsigned count = 0;
+  for (unsigned y = 0; y < eyes.height(); ++y)
+    for (unsigned x = 0; x < eyes.width(); ++x)
+      if (eyes.data()[y * eyes.stride() + (x >> 3)] & (0x80u >> (x & 7))) { sum += x; ++count; }
+  return count ? static_cast<float>(sum / count) : 0;
+}
+static void idleLookAround() {
+  assert(EyesConfig().idleGaze);
+  EyesConfig config; config.width = 160; config.height = 100; config.autoBlink = false; config.maxFps = 30;
+  std::vector<uint8_t> a(Eyes::requiredBytes(config.width,config.height)), b(a.size()), c(a.size());
+  Eyes eyes, twin; assert(eyes.begin(config,a.data(),a.size(),0) && twin.begin(config,b.data(),b.size(),0));
+  EyesConfig stillConfig = config; stillConfig.idleGaze = false;
+  Eyes still; assert(still.begin(stillConfig,c.data(),c.size(),0));
+  assert(eyes.update(400) && still.update(400) && hash(eyes) == hash(still)); // starts centred
+  const float rest = centreX(still);
+  float widest = 0; bool moved = false;
+  for (uint32_t t = 440; t <= 12000; t += 40) {
+    assert(eyes.update(t) && twin.update(t));
+    assert(hash(eyes) == hash(twin)); // deterministic for the same start time
+    const float shift = std::fabs(centreX(eyes) - rest);
+    widest = std::max(widest, shift);
+    moved = moved || hash(eyes) != hash(still);
+  }
+  assert(moved && widest > 1 && widest < 14); // looks around, up to about half the reach
+  // The host's direction replaces it and holds; the centre hands it back.
+  eyes.lookAt(1,0); still.lookAt(1,0);
+  for (uint32_t t = 12040; t <= 16000; t += 40) { eyes.update(t); still.update(t); assert(hash(eyes) == hash(still)); }
+  eyes.lookAt(0,0); still.lookAt(0,0);
+  bool resumed = false;
+  for (uint32_t t = 16040; t <= 22000; t += 40) { eyes.update(t); still.update(t); resumed = resumed || hash(eyes) != hash(still); }
+  assert(resumed);
+  // An expression starts by easing back and returns to a centred idle face.
+  assert(eyes.play("success",22040) && still.play("success",22040));
+  assert(eyes.update(22040 + 2100) && still.update(22040 + 2100));
+  assert(eyes.action() == Action::Idle && hash(eyes) == hash(still));
+  // Turned off, the eyes ease back to the middle and stay there.
+  for (uint32_t t = 24200; t <= 30000; t += 40) eyes.update(t);
+  eyes.setIdleGaze(false); assert(!eyes.idleGaze());
+  for (uint32_t t = 30040; t <= 33000; t += 40) { eyes.update(t); still.update(t); }
+  assert(hash(eyes) == hash(still));
 }
 
 int main() {
@@ -451,6 +497,7 @@ int main() {
   gazeKeepsFrameLimit();
   actionEndsWithoutBlink();
   timingWithoutRestart();
+  idleLookAround();
   puts("Eyes core: buffer guards, all actions, cancellation, frame limits, rollover, sleep and isolation passed.");
 }
 

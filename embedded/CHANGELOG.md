@@ -2,6 +2,18 @@
 
 Changes to the embedded eyes library for robot and dev-board screens. It is versioned and released separately from the Web component (`embedded-v*` tags from 0.2.1, `eyes-v*` before; not published to npm).
 
+## [0.2.2] - 2026-12-02
+
+### Added
+
+- Idle eyes look around on their own, as on the Web avatar: every 1.15 to 3.05 s they pick a new spot, up to about half the gaze reach, and ease there. On by default; `EyesConfig::idleGaze = false` or `Eyes::setIdleGaze(false)` keeps them looking ahead. In the example firmware: `EYES_IDLE_GAZE` in `eyes_settings.h` and the serial commands `look on` / `look off`. The Embedded Studio has a **Look around** switch and exports the setting.
+- `lookAt()` with any direction other than the centre takes over from the look-around and holds, as before; `lookAt(0, 0)` hands the eyes back. Expressions ease back from where the eyes were looking.
+
+### Changed
+
+- The example firmware's `help` lists all 33 expressions and shows the library version (it still said 0.1.0).
+- The Arduino library page text and the README of the Arduino copy (`CX-ArtLab/boopface-embedded`) are rewritten for people choosing a library: pictures, the simulator first, install, a one-minute try, the expression list. Both point to the main project.
+
 ## [0.2.1] - 2026-11-28
 
 ### Fixed

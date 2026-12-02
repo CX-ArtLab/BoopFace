@@ -40,7 +40,7 @@ Tune the eyes in the simulator, then build the firmware with exactly those setti
 
 | Setting in `eyes_settings.h` | Preview control |
 | --- | --- |
-| `EYES_MAX_FPS`, `EYES_AUTO_BLINK`, `EYES_TRANSITION_MS` | Frame-rate cap, blinking, transitions |
+| `EYES_MAX_FPS`, `EYES_AUTO_BLINK`, `EYES_IDLE_GAZE`, `EYES_TRANSITION_MS` | Frame-rate cap, blinking, looking around, transitions |
 | `EYES_FIT_COVER`, `EYES_ZOOM`, `EYES_OFFSET_X`, `EYES_OFFSET_Y` | Layout: fit or fill, size, position |
 | `EYES_INK_RGB`, `EYES_BACKGROUND_RGB` | Eye and background colours, or a palette (colour panels only) |
 | `EYES_TURN` | Screen rotation 90°; if the eyes appear upside down, change `3` to `1` |
@@ -127,21 +127,22 @@ success
 sleep
 wake
 gaze -0.5 0.2
+look off
 demo
 reset
 ```
 
-`demo` cycles the expressions. A valid manual action stops the cycle. `reset` returns to idle. Commands are bounded to 47 bytes; an overlong line is discarded rather than interpreted partially. Gaze coordinates are normalized to `[-1,1]` and are explicit host input, not mouse following.
+`demo` cycles the expressions. A valid manual action stops the cycle. `reset` returns to idle. Commands are bounded to 47 bytes; an overlong line is discarded rather than interpreted partially. Gaze coordinates are normalized to `[-1,1]` and are explicit host input, not mouse following. A `gaze` away from the centre takes over and holds; `gaze 0 0` hands the eyes back to looking around by themselves. `look off` keeps idle eyes looking ahead, `look on` turns looking around back on.
 
 ## Embed the engine in another product
 
 Install [BoopFace from PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) by adding this dependency to your environment in `platformio.ini`:
 
 ```ini
-lib_deps = cxlab/BoopFace@^0.2.1
+lib_deps = cxlab/BoopFace@^0.2.2
 ```
 
-For Arduino IDE, download `BoopFace-Embedded-0.2.1.zip` from the [embedded release](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) and import it with *Sketch → Include Library → Add .ZIP Library*, or copy `lib/BoopFace` into an Arduino `libraries` folder. It is also in the Arduino Library Manager: search for **BoopFace Embedded**. For non-Arduino projects, compile the source directory into your C++11 application; no Arduino library is needed.
+For Arduino IDE, download `BoopFace-Embedded-0.2.2.zip` from the [embedded release](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) and import it with *Sketch → Include Library → Add .ZIP Library*, or copy `lib/BoopFace` into an Arduino `libraries` folder. It is also in the Arduino Library Manager: search for **BoopFace Embedded**. For non-Arduino projects, compile the source directory into your C++11 application; no Arduino library is needed.
 
 The library ships two Arduino IDE examples under *File → Examples → BoopFace Embedded*: **SerialEyes** draws the eyes as text in the Serial Monitor and needs no screen, and **OledSSD1306** runs them on a 0.96″ 128×64 I²C OLED (install *Adafruit SSD1306* first). Both take action names typed in the Serial Monitor. CI compiles them for ESP32 and RP2040.
 
@@ -188,6 +189,7 @@ The names match the Web avatar and describe what the eyes do. `waiting` also sta
 - `setVoiceLevel(level, nowMs)` or `setVoiceLevel(low, high, nowMs)` feeds the loudness while `listening` or `speaking` plays (0 to 1; while speaking the left eye takes low sounds, the right eye high ones). Without a value from the last 260 ms, listening holds still and speaking keeps a speech rhythm of its own, as on the Web.
 - Settled sleep stops drawing. `wake(nowMs)` only acts when sleeping.
 - `lookAt(x,y)` clamps finite coordinates, normalizes non-finite input to zero, and does not wake sleeping eyes. A new gaze shows on the next frame within `maxFps`, so a sensor can call it on every loop; `redraw()` makes the next `update()` draw at once. Gaze applies only to idle, preserving the original eye motion of active expressions.
+- Idle look-around (0.2.2): while idle, the eyes pick a new spot every 1.15 to 3.05 s, up to about half the gaze reach, and ease there, like the Web avatar. It is on by default; `EyesConfig::idleGaze = false` or `setIdleGaze(false)` keeps idle eyes looking ahead. Any `lookAt()` direction other than the centre takes over and holds; `lookAt(0, 0)` hands the eyes back. Expressions ease back from where the eyes were looking and return to a centred face. The random sequence is seeded from the `begin()` time, so the same timeline gives the same frames.
 - `setTiming(maxFps, autoBlink, transitionMs)` changes frame rate, blinking and transition time without restarting the current action; it accepts the same ranges as `begin()`.
 - `EyesConfig::gazeRange` (or `setGazeRange()` at runtime) sets how far `lookAt(±1, ±1)` moves the eyes in the 160 × 100 face area: `Small` 8 × 6 (the original reach), `Medium` 20 × 18 (default; reaches the edge of the face area) and `Large` 30 × 21 (slightly past it). Near the edge the eyes narrow and shift inward with the Web avatar's formula, so a sideways look reads as turning. A centred gaze draws exactly the same pose at every range.
 - Dragging, head deformation, antenna controls and Web DOM events are not part of this API.
