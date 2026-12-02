@@ -1,15 +1,22 @@
 # BoopFace Embedded
 
 <p align="center">
+  <b>Project home: <a href="https://github.com/CX-ArtLab/boopface">github.com/CX-ArtLab/boopface</a></b><br>
+  This repository is only the Arduino Library Manager copy. Guide, issues and stars live in the main project.
+</p>
+
+<p align="center">
+  <a href="https://github.com/CX-ArtLab/boopface"><img src="https://img.shields.io/github/stars/CX-ArtLab/boopface?style=for-the-badge&logo=github&label=Star%20the%20main%20project" alt="Star the main project on GitHub"></a>
+  <a href="https://boopface.com/hardware/"><img src="https://img.shields.io/badge/Try%20it-online%20simulator-111111?style=for-the-badge" alt="Try the online simulator"></a>
+</p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/CX-ArtLab/boopface/main/assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: the same eye expressions on ESP32, STM32 and Raspberry Pi Pico board screens">
 </p>
 
 **Expressive robot eyes for small screens.** 33 expressions with smooth transitions, on ESP32, ESP32-S3, STM32 and Raspberry Pi Pico. Round and square TFT, bar screens, AMOLED and monochrome OLED. MIT licensed.
 
 **See it before you wire anything: [online simulator](https://boopface.com/hardware/).** It runs this exact engine in your browser on 32 screens, no board needed.
-
-> This repository is the Arduino Library Manager copy of BoopFace Embedded, version {{VERSION}}.
-> The project lives at **[github.com/CX-ArtLab/boopface](https://github.com/CX-ArtLab/boopface)**: the full guide, issues, and the place to leave a star.
 
 <img src="https://raw.githubusercontent.com/CX-ArtLab/boopface/main/assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio: eyes on a board screen, expression buttons and the screen list" width="100%">
 
@@ -67,4 +74,4 @@ Experimental. All 28 board and screen configurations build in CI, but not every 
 
 Full guide, wiring and the firmware project for simulator settings: [Embedded docs](https://github.com/CX-ArtLab/boopface/tree/main/embedded).
 
-License: MIT (see LICENSE).
+Version {{VERSION}}. License: MIT (see LICENSE).
