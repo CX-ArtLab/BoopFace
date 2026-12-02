@@ -76,6 +76,23 @@ function uniqueIds(svg, prefix) {
   return svg;
 }
 
+// After uniqueIds: drawing parts that a <use> inside the clone points at (a
+// skin's eye highlight is cut to the shape of the eye it sits in) get their
+// own ids too. Otherwise the copy's highlight would follow another plate's
+// eye and stay open while this eye blinks.
+function uniqueUseTargets(svg, prefix) {
+  const ids = new Set();
+  for (const n of svg.querySelectorAll('use')) {
+    const id = (n.getAttribute('href') || n.getAttribute('xlink:href') || '').match(/^#(.+)$/)?.[1];
+    const target = id && svg.querySelector('#' + CSS.escape(id));
+    if (target && !target.closest('defs')) ids.add(id);
+  }
+  if (!ids.size) return;
+  for (const id of ids) svg.querySelector('#' + CSS.escape(id)).id = prefix + id;
+  const fix = v => v.replace(/url\(#([^)]+)\)/g, (m, id) => ids.has(id) ? `url(#${prefix}${id})` : m).replace(/^#(.+)$/, (m, id) => ids.has(id) ? '#' + prefix + id : m);
+  for (const n of svg.querySelectorAll('*')) for (const a of [...n.attributes]) if (/url\(#|^#/.test(a.value)) n.setAttribute(a.name, fix(a.value));
+}
+
 // Like uniqueIds, but for every id in the clone (eye groups included), so a
 // copy that shows both eyes never borrows another layer's eyes.
 function uniqueAllIds(svg, prefix) {
@@ -305,6 +322,7 @@ ${pairStyles}
       mask.append(lids); svg.querySelector('defs').append(mask);
       for (const n of [parts.base, parts.input]) n?.setAttribute('mask', `url(#${pre}lids)`);
     }
+    uniqueUseTargets(svg, pre);
     outlinePaths.push(...svg.querySelectorAll('path[id$="headShape"]'));
     // dx: the strip's centre, measured from the eye centre (eye units).
     // box/origin: where the plate sits, for the see-through cut.
