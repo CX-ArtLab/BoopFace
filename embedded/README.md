@@ -4,6 +4,68 @@
 
 [Main project](../README.md)
 
+<p align="center">
+  <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: the same eye expressions on ESP32, STM32 and Raspberry Pi Pico board screens">
+</p>
+
+**Expressive robot eyes for small screens.** 33 expressions with smooth transitions; while idle they blink and look around on their own. ESP32, ESP32-S3, STM32 and Raspberry Pi Pico, on round, square and bar TFTs, AMOLED and monochrome OLED. MIT licensed, free for commercial use too.
+
+**See it before you wire anything: [online simulator](https://boopface.com/hardware/?lang=en).** It runs this exact C++ engine in your browser on 32 screens, no board needed.
+
+<img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio: eyes on a board screen, expression buttons and the screen list" width="100%">
+
+## Quick start
+
+**Install** (pick one)
+
+- **Arduino IDE**: open the Library Manager and search for **BoopFace Embedded**.
+- **PlatformIO**: add `lib_deps = cxlab/BoopFace@^0.2.2` to `platformio.ini`.
+- **ZIP**: download it from the [release page](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) and use *Sketch → Include Library → Add .ZIP Library*.
+
+**Try it in a minute**: open *File → Examples → BoopFace Embedded*.
+
+- **SerialEyes** needs no screen. It draws the eyes as text in the Serial Monitor.
+- **OledSSD1306** runs on a 0.96″ 128×64 I²C OLED (install the Adafruit SSD1306 library first).
+
+Set the Serial Monitor to 115200 baud with "Newline" endings and type an expression name, such as `success`, `love` or `dizzy`.
+
+**Put it in your own program**
+
+```cpp
+#include <BoopFace.h>
+
+boopface::Eyes eyes;
+uint8_t pixels[4800];          // 240 x 160, 1 bit per pixel
+boopface::EyesConfig config;
+
+void setup() { eyes.begin(config, pixels, sizeof pixels, millis()); }
+
+void loop() {
+  if (eyes.update(millis())) {
+    // send pixels to your screen driver
+  }
+}
+
+// Let your own events drive the face:
+void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
+```
+
+The eyes blink and look around on their own. Your program only says what happened; the face does the rest. With a camera or a distance sensor, `eyes.lookAt(x, y)` turns the eyes toward it and `eyes.lookAt(0, 0)` lets them look around again. The core has no Arduino dependency: your program supplies the clock, the pixel buffer and the display driver.
+
+## All 33 expressions
+
+| Kind | Names |
+| --- | --- |
+| Everyday | `idle` `bored` `sleep` `wake` `observe` `think` `ponder` |
+| Feedback | `affirm` `success` `failure` `wary` `inspect` `refuse` `shake` `angry` `surprise` |
+| Waiting | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
+| Voice | `listening` `speaking` |
+| Personality | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+
+## Status
+
+Experimental. All 28 board and screen configurations build in CI, but not every one has been checked on real hardware. If you run it on your board, a [hardware report](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml) helps a lot, even a one-line "works".
+
 An **experimental**, portable C++11 implementation of the BoopFace eye expressions. It renders eyes only, with no head, antenna, dragging, squeezing, pointer listeners, network client or AI model. The embedded package is independent of the SVG component and its Demo UI.
 
 The expression engine is independent of ESP32, Arduino and the display driver. ESP32 and Raspberry Pi Pico are reference integrations, not a promise of compatibility with every board or display. **Compilation and host tests do not certify physical hardware performance, wiring or visual fidelity.** No physical-board testing has been performed for this preview.

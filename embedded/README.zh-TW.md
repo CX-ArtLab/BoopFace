@@ -4,11 +4,71 @@
 
 [English / 完整介面說明](README.md) · [返回主專案](../docs/README.zh-TW.md)
 
-這是同一專案下的**實驗性硬體實現**。只繪製眼睛，提供表情、眨眼、注視、等待和休眠喚醒；由你的程式決定什麼時候播放哪個動作。拖動、擠壓、頭部外形、天線和滑鼠監聽不包含在此版本中。嵌入式目錄獨立於 SVG 元件及其 Demo 介面，方便分別維護。
+<p align="center">
+  <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded：同一套眼睛表情，跑在 ESP32、STM32 和樹莓派 Pico 的各種螢幕上">
+</p>
 
-[線上模擬器](https://boopface.com/hardware/?lang=zh-TW)支援十種語言，匯出的設定註釋跟隨所選語言。
+**給小螢幕用的、會做表情的機器人眼睛。** 33 種表情，切換平滑；閒著時自己眨眼、東張西望。支援 ESP32、ESP32-S3、STM32 和樹莓派 Pico，圓屏、方屏、長條屏、AMOLED 和單色 OLED 都能用。MIT 開源，可免費商用。
 
-## 面向多平臺
+**接線之前先看效果：[線上模擬器](https://boopface.com/hardware/?lang=zh-TW)。** 瀏覽器裡跑的就是這份 C++ 引擎，32 種螢幕隨便換，不需要開發板。
+
+<img src="../assets/readme/boopface-embedded-simulator.jpg" alt="嵌入式裝置模擬器：開發板螢幕上的眼睛、表情按鈕和螢幕清單" width="100%">
+
+## 快速開始
+
+**安裝**（任選一種）
+
+- **Arduino IDE**：打開程式庫管理員，搜尋 **BoopFace Embedded**。
+- **PlatformIO**：在 `platformio.ini` 裡加 `lib_deps = cxlab/BoopFace@^0.2.2`。
+- **壓縮包**：從[釋出頁](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)下載，用「草稿碼 → 匯入程式庫 → 加入 .ZIP 程式庫」安裝。
+
+**一分鐘試用**：打開「檔案 → 範例 → BoopFace Embedded」。
+
+- **SerialEyes** 不需要螢幕，直接在序列埠監控視窗裡用字元畫出眼睛。
+- **OledSSD1306** 跑在 0.96 吋 128×64 的 I²C OLED 上（先裝 Adafruit SSD1306 程式庫）。
+
+序列埠監控視窗設成 115200 鮑率、「換行」結尾，輸入表情名就能看效果，比如 `success`、`love`、`dizzy`。
+
+**寫進自己的程式**
+
+```cpp
+#include <BoopFace.h>
+
+boopface::Eyes eyes;
+uint8_t pixels[4800];          // 240 × 160，每個像素 1 位元
+boopface::EyesConfig config;
+
+void setup() { eyes.begin(config, pixels, sizeof pixels, millis()); }
+
+void loop() {
+  if (eyes.update(millis())) {
+    // 把 pixels 交給你的螢幕驅動
+  }
+}
+
+// 用你自己的事件帶動表情：
+void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
+```
+
+眼睛會自己眨眼、東張西望。你的程式只需要說「發生了什麼」，表情交給它。接了攝影機或距離感測器，用 `eyes.lookAt(x, y)` 讓眼睛看過去，`eyes.lookAt(0, 0)` 讓它重新自己張望。核心不依賴 Arduino：時間、畫布和螢幕驅動由你的程式提供。
+
+## 全部 33 種表情
+
+| 類別 | 動作名 |
+| --- | --- |
+| 日常 | `idle` `bored` `sleep` `wake` `observe` `think` `ponder` |
+| 回饋 | `affirm` `success` `failure` `wary` `inspect` `refuse` `shake` `angry` `surprise` |
+| 等待 | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
+| 語音 | `listening` `speaking` |
+| 個性 | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+
+## 現在的狀態
+
+實驗版。28 種開發板和螢幕的組合都在自動檢查裡編譯通過，但還沒有全部在實物上測過。如果你在自己的板子上跑過，哪怕只說一句「能用」，也歡迎提交[實機驗證報告](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml)。
+
+這個版本只畫眼睛：表情、眨眼、東張西望、注視、等待和睡眠喚醒。網頁版的頭部、天線、拖動、擠壓和滑鼠跟隨不包含在內。模擬器支援十種語言，匯出的設定註釋跟隨所選語言。
+
+## 支援的開發板和螢幕
 
 表情核心是獨立的 C++11 庫，不依賴 ESP32、Arduino、瀏覽器或具體螢幕驅動，內部不分配堆記憶體。ESP32 和樹莓派 Pico 是首批參考接入，其他控制器可編寫自己的顯示適配。
 

@@ -4,11 +4,71 @@
 
 [English・API の完全な説明](README.md) · [メインプロジェクトへ戻る](../docs/README.ja.md)
 
-同じプロジェクトの**実験的なハードウェア実装**です。描くのは目だけで、表情、まばたき、視線、待機、スリープと起床を備えています。どの動作をいつ再生するかはあなたのプログラムが決めます。ドラッグ、つぶし、頭の形、アンテナ、マウスの監視はこの版には含まれません。組み込み版のディレクトリは SVG コンポーネントやデモ画面から独立しており、別々に保守できます。
+<p align="center">
+  <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded：同じ目の表情が ESP32、STM32、Raspberry Pi Pico のいろいろな画面で動く">
+</p>
 
-[オンラインシミュレーター](https://boopface.com/hardware/?lang=ja)は 10 言語に対応し、書き出す設定のコメントも選んだ言語になります。
+**小さな画面のための、表情豊かなロボットの目。** 33 種類の表情がなめらかに切り替わり、待機中は自分でまばたきし、あたりを見回します。ESP32、ESP32-S3、STM32、Raspberry Pi Pico に対応し、丸型・四角・横長の画面、AMOLED、モノクロ OLED で使えます。MIT ライセンスで商用も無料です。
 
-## マルチプラットフォーム
+**配線する前に動きを見る：[オンラインシミュレーター](https://boopface.com/hardware/?lang=ja)。** ブラウザで動いているのはこの C++ エンジンそのもの。32 種類の画面を切り替えられ、ボードはいりません。
+
+<img src="../assets/readme/boopface-embedded-simulator.jpg" alt="組み込み版シミュレーター：ボードの画面に映る目、表情ボタン、画面リスト" width="100%">
+
+## すぐに試す
+
+**インストール**（どれか一つ）
+
+- **Arduino IDE**：ライブラリマネージャーで **BoopFace Embedded** を検索。
+- **PlatformIO**：`platformio.ini` に `lib_deps = cxlab/BoopFace@^0.2.2` を追加。
+- **ZIP**：[リリースページ](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)からダウンロードし、「スケッチ → ライブラリをインクルード → .ZIP 形式のライブラリをインストール」で追加。
+
+**1 分で試す**：「ファイル → スケッチ例 → BoopFace Embedded」を開きます。
+
+- **SerialEyes** は画面がいりません。シリアルモニターに文字で目を描きます。
+- **OledSSD1306** は 0.96 インチ 128×64 の I²C OLED で動きます（先に Adafruit SSD1306 ライブラリを入れてください）。
+
+シリアルモニターを 115200 bps、「改行」に設定し、`success`、`love`、`dizzy` などの表情名を入力すると切り替わります。
+
+**自分のプログラムに組み込む**
+
+```cpp
+#include <BoopFace.h>
+
+boopface::Eyes eyes;
+uint8_t pixels[4800];          // 240 × 160、1 ピクセル 1 ビット
+boopface::EyesConfig config;
+
+void setup() { eyes.begin(config, pixels, sizeof pixels, millis()); }
+
+void loop() {
+  if (eyes.update(millis())) {
+    // pixels を画面ドライバーに渡す
+  }
+}
+
+// 自分のイベントで表情を動かす：
+void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
+```
+
+目は自分でまばたきし、あたりを見回します。プログラムは「何が起きたか」を伝えるだけで、表情は任せられます。カメラや距離センサーがあれば `eyes.lookAt(x, y)` でそちらを向かせ、`eyes.lookAt(0, 0)` でまた自分で見回すようにします。コアは Arduino に依存しません。時間、画像バッファ、画面ドライバーはプログラム側で用意します。
+
+## 33 種類の表情
+
+| 種類 | 動作名 |
+| --- | --- |
+| 日常 | `idle` `bored` `sleep` `wake` `observe` `think` `ponder` |
+| 反応 | `affirm` `success` `failure` `wary` `inspect` `refuse` `shake` `angry` `surprise` |
+| 待機 | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
+| 音声 | `listening` `speaking` |
+| 個性 | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+
+## いまの状態
+
+実験版です。28 通りのボードと画面の組み合わせはすべて自動チェックでコンパイルできていますが、まだすべてを実機で確かめてはいません。自分のボードで動かしたら、「動いた」の一言でもかまわないので[実機検証レポート](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml)を送ってください。
+
+この版が描くのは目だけです：表情、まばたき、見回し、視線、待機、スリープと起床。Web 版の頭、アンテナ、ドラッグ、つまみ、マウス追従は含みません。シミュレーターは 10 言語に対応し、書き出す設定のコメントも選んだ言語になります。
+
+## 対応ボードと画面
 
 表情のコアは独立した C++11 ライブラリで、ESP32、Arduino、ブラウザ、特定の画面ドライバーに依存せず、内部でヒープを確保しません。ESP32 と Raspberry Pi Pico が最初の参照実装で、ほかのマイコンでも表示アダプターを書けば使えます。
 

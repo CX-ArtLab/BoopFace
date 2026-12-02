@@ -4,11 +4,71 @@
 
 [English · référence complète de l’API](README.md) · [Retour au projet principal](../docs/README.fr.md)
 
-Une **implémentation matérielle expérimentale** du même projet. Elle ne dessine que les yeux : expressions, clignement, regard, attente, sommeil et réveil ; c’est votre programme qui décide quelle action jouer et quand. Le glisser, l’écrasement, la forme de la tête, l’antenne et l’écoute de la souris ne font pas partie de cette version. Le dossier embarqué est indépendant du composant SVG et de sa démo, pour les maintenir séparément.
+<p align="center">
+  <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded : les mêmes expressions des yeux sur les écrans ESP32, STM32 et Raspberry Pi Pico">
+</p>
 
-Le [simulateur en ligne](https://boopface.com/hardware/?lang=fr) existe en 10 langues, et les commentaires des réglages exportés suivent la langue choisie.
+**Des yeux de robot expressifs pour petits écrans.** 33 expressions aux transitions fluides ; au repos, ils clignent et regardent autour d’eux tout seuls. Pour ESP32, ESP32-S3, STM32 et Raspberry Pi Pico, sur écrans ronds, carrés et allongés, AMOLED et OLED monochromes. Open source MIT, gratuit aussi en usage commercial.
 
-## Pour plusieurs plateformes
+**Voyez le résultat avant de câbler : [simulateur en ligne](https://boopface.com/hardware/?lang=fr).** C’est ce même moteur C++ qui tourne dans le navigateur, sur 32 écrans, sans carte.
+
+<img src="../assets/readme/boopface-embedded-simulator.jpg" alt="Simulateur embarqué : les yeux sur l’écran d’une carte, les boutons d’expression et la liste des écrans" width="100%">
+
+## Démarrage rapide
+
+**Installer** (au choix)
+
+- **Arduino IDE** : ouvrez le gestionnaire de bibliothèques et cherchez **BoopFace Embedded**.
+- **PlatformIO** : ajoutez `lib_deps = cxlab/BoopFace@^0.2.2` dans `platformio.ini`.
+- **ZIP** : téléchargez-le depuis la [page de version](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) et installez-le avec *Croquis → Inclure une bibliothèque → Ajouter la bibliothèque .ZIP*.
+
+**Essayer en une minute** : ouvrez *Fichier → Exemples → BoopFace Embedded*.
+
+- **SerialEyes** n’a pas besoin d’écran : il dessine les yeux en texte dans le moniteur série.
+- **OledSSD1306** tourne sur un OLED I²C 0,96″ 128×64 (installez d’abord la bibliothèque Adafruit SSD1306).
+
+Réglez le moniteur série sur 115200 bauds avec fin « Nouvelle ligne » et tapez le nom d’une expression, comme `success`, `love` ou `dizzy`.
+
+**Dans votre propre programme**
+
+```cpp
+#include <BoopFace.h>
+
+boopface::Eyes eyes;
+uint8_t pixels[4800];          // 240 × 160, 1 bit par pixel
+boopface::EyesConfig config;
+
+void setup() { eyes.begin(config, pixels, sizeof pixels, millis()); }
+
+void loop() {
+  if (eyes.update(millis())) {
+    // envoyez pixels au pilote de votre écran
+  }
+}
+
+// Vos propres événements animent le visage :
+void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
+```
+
+Les yeux clignent et regardent autour d’eux tout seuls. Votre programme dit seulement ce qui s’est passé ; le moteur s’occupe du visage. Avec une caméra ou un capteur de distance, `eyes.lookAt(x, y)` tourne le regard de ce côté et `eyes.lookAt(0, 0)` le laisse de nouveau se promener. Le cœur ne dépend pas d’Arduino : votre programme fournit l’horloge, le tampon de pixels et le pilote d’écran.
+
+## Les 33 expressions
+
+| Type | Noms |
+| --- | --- |
+| Quotidien | `idle` `bored` `sleep` `wake` `observe` `think` `ponder` |
+| Réaction | `affirm` `success` `failure` `wary` `inspect` `refuse` `shake` `angry` `surprise` |
+| Attente | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
+| Voix | `listening` `speaking` |
+| Caractère | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+
+## État actuel
+
+Expérimental. Les 28 combinaisons carte-écran compilent dans les vérifications automatiques, mais toutes n’ont pas encore été testées sur du vrai matériel. Si vous l’essayez sur votre carte, un [rapport matériel](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml) aide beaucoup, même un simple « ça marche ».
+
+Cette version ne dessine que les yeux : expressions, clignement, regard qui se promène, direction du regard, attente, sommeil et réveil. La tête, l’antenne, le glisser, la pression et le suivi de la souris de la version web n’y sont pas. Le simulateur existe en 10 langues et les commentaires des réglages exportés suivent la langue choisie.
+
+## Cartes et écrans pris en charge
 
 Le cœur des expressions est une bibliothèque C++11 autonome : elle ne dépend ni de l’ESP32, ni d’Arduino, ni du navigateur, ni d’un pilote d’écran précis, et n’alloue pas de mémoire dynamique. L’ESP32 et le Raspberry Pi Pico sont les premières intégrations de référence ; d’autres microcontrôleurs peuvent l’utiliser avec leur propre adaptateur d’écran.
 
