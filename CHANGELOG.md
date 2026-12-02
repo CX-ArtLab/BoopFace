@@ -4,6 +4,11 @@ All notable user-facing changes to BoopFace (called Agent Robot Avatar before 0.
 
 The project follows Semantic Versioning for public releases. Internal development build numbers are not part of the public version history.
 
+## [0.9.2] - 2026-12-02
+
+### Fixed
+- In the 3D view, the eyes of the Candy glass and Prism jelly skins (401–406, 607–612) blink and close as one eye again. Their highlight layer followed another copy of the eye and stayed open, so the eye looked like two stacked discs.
+
 ## [0.9.1] - 2026-11-29
 
 ### Fixed

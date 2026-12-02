@@ -1,6 +1,6 @@
 {
   "name": "boopface",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "BoopFace (formerly Agent Robot Avatar): a lightweight, expressive robot avatar Web Component for AI bots, agents and interactive apps.",
   "type": "module",
   "main": "./boopface.js",

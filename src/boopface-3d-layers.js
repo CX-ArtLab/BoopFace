@@ -76,6 +76,23 @@ function uniqueIds(svg, prefix) {
   return svg;
 }
 
+// After uniqueIds: drawing parts that a <use> inside the clone points at (a
+// skin's eye highlight is cut to the shape of the eye it sits in) get their
+// own ids too. Otherwise the copy's highlight would follow another plate's
+// eye and stay open while this eye blinks.
+function uniqueUseTargets(svg, prefix) {
+  const ids = new Set();
+  for (const n of svg.querySelectorAll('use')) {
+    const id = (n.getAttribute('href') || n.getAttribute('xlink:href') || '').match(/^#(.+)$/)?.[1];
+    const target = id && svg.querySelector('#' + CSS.escape(id));
+    if (target && !target.closest('defs')) ids.add(id);
+  }
+  if (!ids.size) return;
+  for (const id of ids) svg.querySelector('#' + CSS.escape(id)).id = prefix + id;
+  const fix = v => v.replace(/url\(#([^)]+)\)/g, (m, id) => ids.has(id) ? `url(#${prefix}${id})` : m).replace(/^#(.+)$/, (m, id) => ids.has(id) ? '#' + prefix + id : m);
+  for (const n of svg.querySelectorAll('*')) for (const a of [...n.attributes]) if (/url\(#|^#/.test(a.value)) n.setAttribute(a.name, fix(a.value));
+}
+
 // Like uniqueIds, but for every id in the clone (eye groups included), so a
 // copy that shows both eyes never borrows another layer's eyes.
 function uniqueAllIds(svg, prefix) {
@@ -119,8 +136,12 @@ export function createLayeredAvatar(host, captured, { size = 300, depth = 52, sl
   const u = size / 240, zoom = Math.sqrt(1 - (depth / D) ** 2);
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
   for (const [k, v] of captured.vars) host.style.setProperty(k, v);
-  // The skin's eye rules again for the renamed eyes of the two-eye plate.
-  const pairStyles = captured.styles.split('}').filter(r => /#(left|right)(Eye|Base|InputBase)\b/.test(r)).map(r => r.replace(/#(left|right)(Eye|Base|InputBase)\b/g, '#pair-$1$2') + '}').join('\n');
+  // The skin's eye rules again for the renamed eyes: the two-eye plate, and
+  // the single eye plates whose eyes a highlight points at (uniqueUseTargets).
+  const eyeRules = captured.styles.split('}').filter(r => /#(left|right)(Eye|Base|InputBase)\b/.test(r));
+  const renamedRules = prefix => eyeRules.map(r => r.replace(/#(left|right)(Eye|Base|InputBase)\b/g, `#${prefix}$1$2`) + '}').join('\n');
+  const platePrefixes = [0, 1].flatMap(i => Array.from({ length: STRIPS }, (_, j) => STRIPS > 1 ? `eye${i}s${j}-` : `eye${i}-`));
+  const pairStyles = ['pair-', ...platePrefixes].map(renamedRules).join('\n');
   root.innerHTML = `<style>${captured.styles}
 ${pairStyles}
     :host{display:block;width:${size}px;height:${size}px}
@@ -305,6 +326,7 @@ ${pairStyles}
       mask.append(lids); svg.querySelector('defs').append(mask);
       for (const n of [parts.base, parts.input]) n?.setAttribute('mask', `url(#${pre}lids)`);
     }
+    uniqueUseTargets(svg, pre);
     outlinePaths.push(...svg.querySelectorAll('path[id$="headShape"]'));
     // dx: the strip's centre, measured from the eye centre (eye units).
     // box/origin: where the plate sits, for the see-through cut.

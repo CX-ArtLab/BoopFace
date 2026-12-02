@@ -121,6 +121,29 @@ test('leaving the typing cursor splits it quickly into two eyes, rounded all the
   }
 });
 
+test('in 3D every eye plate points only at its own eye, so the highlight blinks with it (skin 611)', async ({ page }) => {
+  await page0(page, '<boop-face id="a" skin="611" view="3d" size="200"></boop-face>');
+  await expect.poll(() => page.evaluate(() => a.shadowRoot.querySelector('.view-3d')?.shadowRoot?.querySelectorAll('.layer.eyes use').length || 0)).toBeGreaterThan(0);
+  const strays = await page.evaluate(() => {
+    const hr = a.shadowRoot.querySelector('.view-3d').shadowRoot, out = [];
+    for (const svg of hr.querySelectorAll('.layer.eyes svg')) for (const use of svg.querySelectorAll('use')) {
+      const id = (use.getAttribute('href') || '').slice(1);
+      // The node the browser draws must be the one inside this same plate.
+      if (id && hr.getElementById(id) !== svg.querySelector('#' + CSS.escape(id))) out.push(id);
+    }
+    return out;
+  });
+  expect(strays).toEqual([]);
+  // Renamed eyes keep the skin's own eye paint (its shaded glass, not plain white).
+  const fills = await page.evaluate(() => {
+    const flat = getComputedStyle(a.shadowRoot.getElementById('leftBase')).fill;
+    const hr = a.shadowRoot.querySelector('.view-3d').shadowRoot;
+    return { flat, plates: [...hr.querySelectorAll('.layer.eyes svg [id$="Base"]:is(ellipse)')].filter(n => !n.closest('mask')).map(n => getComputedStyle(n).fill) };
+  });
+  expect(fills.flat).toMatch(/url\(/);
+  expect(new Set(fills.plates)).toEqual(new Set([fills.flat]));
+});
+
 test('in 3D the typing cursor splits from the middle, never thrown out to the outline', async ({ page }) => {
   await page0(page, '<boop-face id="a" view="3d" size="240" motion="full"></boop-face>');
   await expect.poll(() => page.evaluate(() => a.dataset.view)).toBe('3d');
