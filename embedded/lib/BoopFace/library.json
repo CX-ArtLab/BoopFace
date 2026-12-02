@@ -1,7 +1,7 @@
 {
   "name": "BoopFace",
-  "version": "0.2.1",
-  "description": "Portable, allocation-free animated robot eyes with host-controlled expressions and a 1-bit framebuffer.",
+  "version": "0.2.2",
+  "description": "Expressive animated robot eyes for small screens: 33 expressions with smooth transitions; they blink and look around on their own. C++11, allocation-free, 1-bit framebuffer, any display driver.",
   "keywords": ["robot", "eyes", "animation", "esp32", "rp2040", "display"],
   "repository": {"type": "git", "url": "https://github.com/CX-ArtLab/boopface.git"},
   "authors": [{"name": "CX ArtLab"}],

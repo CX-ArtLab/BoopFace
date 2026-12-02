@@ -91,6 +91,10 @@ bool Eyes::begin(const EyesConfig& config, uint8_t* buffer, size_t capacity, uin
   from_ = current_ = neutral();
   crossfade_ = false;
   lookX_ = lookY_ = 0;
+  random_ = 0x9E3779B9u ^ now;
+  if (!random_) random_ = 1;
+  centreWander(now);
+  nextWander_ = now + 500;
   force_ = true;
   sleepRendered_ = false;
   return true;
@@ -148,6 +152,10 @@ bool Eyes::play(Action action, uint32_t now) {
   crossfade_ = (action_ != Action::Idle || action == Action::WaitingWave || action == Action::WaitingBloom
       || action == Action::WaitingCross || action == Action::Listening || action == Action::Speaking || cursorShape)
       && (action != Action::Wake || cursorShape);
+  // Leaving idle while looking around: ease back instead of jumping.
+  if (action_ == Action::Idle && action != Action::Idle && !hostActive()
+      && (wanderX_ != 0 || wanderY_ != 0)) crossfade_ = true;
+  if (action != Action::Idle) centreWander(now);
   action_ = action;
   started_ = now;
   force_ = true;
@@ -186,6 +194,54 @@ void Eyes::lookAt(float x, float y) {
   if (lx == lookX_ && ly == lookY_) return;
   lookX_ = lx;
   lookY_ = ly;
+}
+
+void Eyes::setIdleGaze(bool on) {
+  config_.idleGaze = on;
+  force_ = true;
+}
+
+uint32_t Eyes::nextRandom() {
+  random_ ^= random_ << 13;
+  random_ ^= random_ >> 17;
+  random_ ^= random_ << 5;
+  return random_;
+}
+
+void Eyes::centreWander(uint32_t now) {
+  wanderX_ = wanderY_ = wanderTX_ = wanderTY_ = 0;
+  wanderAt_ = now;
+  nextWander_ = now + 900;
+}
+
+// The Web avatar's idle gaze (src/boopface-core.js _updateLook): every 1.15 to
+// 3.05 s a new point up to 25 of 48 units sideways and 14 of 34 up or down,
+// eased toward at 0.16 per 60 Hz frame. Here as fractions of the gaze reach.
+void Eyes::updateWander(uint32_t now) {
+  const uint32_t dt = now - wanderAt_;
+  wanderAt_ = now;
+  if (action_ != Action::Idle) return;
+  if (hostActive()) {
+    // The host steers. Its lookAt() moves the eyes at once, as before; when it
+    // sets the centre again, the look-around starts from there.
+    wanderX_ = wanderY_ = wanderTX_ = wanderTY_ = 0;
+    nextWander_ = now + 600;
+    return;
+  }
+  if (!config_.idleGaze) {
+    wanderTX_ = wanderTY_ = 0;
+  } else if (static_cast<int32_t>(now - nextWander_) >= 0) {
+    const float ampX = (12 + 13 * (nextRandom() % 1001) / 1000.f) / 48;
+    const float ampY = (5 + 9 * (nextRandom() % 1001) / 1000.f) / 34;
+    wanderTX_ = ((nextRandom() % 2001) / 1000.f - 1) * ampX;
+    wanderTY_ = ((nextRandom() % 2001) / 1000.f - 1) * ampY;
+    nextWander_ = now + 1150 + nextRandom() % 1901;
+  }
+  const float k = 1 - powf(.84f, (dt > 1000 ? 1000 : dt) / 16.67f);
+  wanderX_ += (wanderTX_ - wanderX_) * k;
+  wanderY_ += (wanderTY_ - wanderY_) * k;
+  if (fabsf(wanderTX_ - wanderX_) < .001f) wanderX_ = wanderTX_;
+  if (fabsf(wanderTY_ - wanderY_) < .001f) wanderY_ = wanderTY_;
 }
 
 bool Eyes::setGazeRange(GazeRange range) {
@@ -322,7 +378,7 @@ Eyes::Pose Eyes::poseAt(uint32_t now) const {
     p.left.rx = p.right.rx = 0;
   if (selected == Action::Idle) {
     const float* reach = GAZE_REACH[static_cast<unsigned>(config_.gazeRange)];
-    const float dx = lookX_ * reach[0], dy = lookY_ * reach[1];
+    const float dx = gazeX() * reach[0], dy = gazeY() * reach[1];
     Eye* eyes[] = {&p.left, &p.right};
     for (unsigned side = 0; side < 2; ++side) {
       Eye& e = *eyes[side];
@@ -369,7 +425,9 @@ bool Eyes::update(uint32_t now) {
     crossfade_ = false;
     action_ = Action::Idle;
     started_ = now;
+    centreWander(now);
   }
+  updateWander(now);
   current_ = poseAt(now);
   render(current_);
   lastFrame_ = now;

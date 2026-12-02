@@ -71,7 +71,7 @@ https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
 - 쓰다듬기 반응 추가: 이마 위에서 포인터를 흔들어 보세요. [자세히](#입체-머리와-눈)
 - AI 대화 연결 업데이트. [자세히](#ai-연결)
 - 온라인 데모 페이지를 새로 만들었습니다: [BoopFace Studio](https://boopface.com/demo/?lang=ko)
-- 임베디드 버전 0.2: 새 표정을 함께 지원합니다. [자세히](#boopface-embedded)
+- 임베디드 버전 0.2: 새 표정을 함께 지원합니다. 0.2.2부터는 쉬는 동안 스스로 두리번거립니다. [자세히](#boopface-embedded)
 
 자세한 내용은 [CHANGELOG](../CHANGELOG.md)를 보세요.
 
@@ -365,7 +365,7 @@ vue({ template: { compilerOptions: { isCustomElement: tag => tag === 'boop-face'
 
 1. **미리 보기**: [온라인 시뮬레이터](https://boopface.com/hardware/?lang=ko)가 같은 엔진으로 화면 32가지를 재현하므로 보드 없이도 볼 수 있습니다.
 2. **내보내기**: 레이아웃, 색상, 프레임 레이트를 맞추고 "펌웨어" 탭에서 "파일 다운로드"를 누른 뒤, `eyes_settings.h`를 전체 프로젝트의 `embedded/examples/arduino/`(`main.cpp` 옆)에 두고 빌드합니다. Arduino 라이브러리 ZIP에는 이 파일들이 없습니다. [절차](../embedded/README.ko.md#시뮬레이터에서-맞추고-바로-보드로)를 보세요.
-3. **설치**: Arduino IDE에서는 [릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1)의 `BoopFace-Embedded-0.2.1.zip`을 추가하고, PlatformIO에서는 `lib_deps = cxlab/BoopFace@^0.2.1`을 씁니다.
+3. **설치**: Arduino IDE에서는 [릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)의 `BoopFace-Embedded-0.2.2.zip`을 추가하고, PlatformIO에서는 `lib_deps = cxlab/BoopFace@^0.2.2`을 씁니다.
 
 ```cpp
 #include <BoopFace.h>
@@ -389,7 +389,7 @@ void loop()  { if (eyes.update(millis())) { /* eyes.data()를 화면으로 보�
 
 - **Agent Robot Avatar에서 업그레이드**: 0.8에서 이름이 바뀌었고 사용법은 같습니다. `npm uninstall agent-robot-avatar && npm install boopface`면 되고, 예전 태그 `<agent-robot-avatar>`는 1.0까지 쓸 수 있습니다.
 - **호환성**: ES Modules, Custom Elements, Web Animations를 지원하는 최신 브라우저. 자동 테스트는 Chromium, Firefox, WebKit에서 실행합니다.
-- **버전**: **웹 버전 v0.9.2**, 임베디드 버전 v0.2.1(실험 버전). 1.0까지 API는 신중하게 발전시킵니다.
+- **버전**: **웹 버전 v0.9.2**, 임베디드 버전 v0.2.2(실험 버전). 1.0까지 API는 신중하게 발전시킵니다.
 - **작품 소개**: [커뮤니티 작품](../SHOWCASE.md), [작품 제출하기](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml).
 - **기여하기**: Issue와 Pull Request를 환영합니다. 먼저 [`CONTRIBUTING.md`](../CONTRIBUTING.md)를 읽어 주세요.
 

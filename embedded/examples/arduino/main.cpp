@@ -12,6 +12,9 @@
 #ifndef EYES_AUTO_BLINK
 #define EYES_AUTO_BLINK 1
 #endif
+#ifndef EYES_IDLE_GAZE
+#define EYES_IDLE_GAZE 1 // idle eyes look around now and then
+#endif
 #ifndef EYES_TRANSITION_MS
 #define EYES_TRANSITION_MS 240
 #endif
@@ -39,10 +42,16 @@ unsigned cycleIndex = 0;
 void present() { displayPresent(eyes); }
 
 void help() {
-  Serial.println("BoopFace Embedded 0.1.0 (experimental)");
-  Serial.println("Commands: idle bored waiting-spin waiting-wrap waiting-wave input affirm");
-  Serial.println("success failure wary inspect angry refuse surprise love random sleep wake");
-  Serial.println("Also: reset | demo | gaze -1..1 -1..1 | help");
+  Serial.print("BoopFace Embedded ");
+  Serial.print(boopface::Eyes::version());
+  Serial.println(" (experimental)");
+  Serial.print("Expressions:");
+  for (unsigned i = 0; i < static_cast<unsigned>(boopface::Action::Count); ++i) {
+    Serial.print(i % 8 ? " " : "\n  ");
+    Serial.print(boopface::Eyes::actionName(static_cast<boopface::Action>(i)));
+  }
+  Serial.println();
+  Serial.println("Also: reset | demo | gaze -1..1 -1..1 (gaze 0 0 hands back to looking around) | look on|off | help");
 }
 
 void executeCommand(uint32_t now) {
@@ -50,6 +59,11 @@ void executeCommand(uint32_t now) {
   if (!strcmp(command, "demo")) {
     cycle = true; cycleIndex = 0; lastCycle = now;
     eyes.reset(now); return;
+  }
+  if (!strcmp(command, "look on") || !strcmp(command, "look off")) {
+    eyes.setIdleGaze(command[6] == 'n');
+    Serial.println(eyes.idleGaze() ? "Looking around when idle." : "Idle eyes look ahead.");
+    return;
   }
   if (!strncmp(command, "gaze ", 5)) {
     char* endX;
@@ -81,6 +95,7 @@ void setup() {
   config.height = HEIGHT;
   config.maxFps = EYES_MAX_FPS;
   config.autoBlink = EYES_AUTO_BLINK != 0;
+  config.idleGaze = EYES_IDLE_GAZE != 0;
   config.transitionMs = EYES_TRANSITION_MS;
   ready = eyes.begin(config, bitmap, sizeof(bitmap), millis());
   if (!ready) { Serial.println("Eyes buffer/configuration is invalid."); return; }

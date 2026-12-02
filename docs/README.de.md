@@ -71,7 +71,7 @@ https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
 - Neue Streichel-Reaktion: den Zeiger über der Stirn hin und her bewegen. [Details](#3d-kopf-und-augen)
 - KI-Anbindung aktualisiert. [Details](#ki-anbinden)
 - Die Online-Demo, komplett neu gebaut: [BoopFace Studio](https://boopface.com/demo/?lang=de)
-- Embedded 0.2: Die neuen Ausdrücke kommen auch auf die Boards. [Details](#boopface-embedded)
+- Embedded 0.2: Die neuen Ausdrücke kommen auch auf die Boards, und seit 0.2.2 schauen die Augen in Ruhe von selbst umher. [Details](#boopface-embedded)
 
 Alle Details im [CHANGELOG](../CHANGELOG.md).
 
@@ -365,7 +365,7 @@ Dieselben Augenausdrücke auf Roboter- und Board-Bildschirmen. Eine kleine C++11
 
 1. **Vorschau**: Der [Online-Simulator](https://boopface.com/hardware/?lang=de) nutzt dieselbe Engine und simuliert 32 Bildschirme, so siehst du es auch ohne Board.
 2. **Export**: Layout, Farben und Bildrate einstellen, den Reiter **Firmware** öffnen und auf **Datei herunterladen** klicken; `eyes_settings.h` im vollständigen Projekt nach `embedded/examples/arduino/` legen (neben `main.cpp`) und bauen. Das ZIP der Arduino-Bibliothek enthält diese Dateien nicht; siehe die [Schritte](../embedded/README.de.md#im-simulator-einstellen-direkt-aufs-board).
-3. **Installation**: In der Arduino IDE `BoopFace-Embedded-0.2.1.zip` von der [Release-Seite](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) hinzufügen; in PlatformIO `lib_deps = cxlab/BoopFace@^0.2.1` verwenden.
+3. **Installation**: In der Arduino IDE `BoopFace-Embedded-0.2.2.zip` von der [Release-Seite](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) hinzufügen; in PlatformIO `lib_deps = cxlab/BoopFace@^0.2.2` verwenden.
 
 ```cpp
 #include <BoopFace.h>
@@ -389,7 +389,7 @@ Experimentell: Alle Konfigurationen bauen in der CI, aber nicht alle wurden auf 
 
 - **Umstieg von Agent Robot Avatar**: in 0.8 umbenannt, gleiche Nutzung. `npm uninstall agent-robot-avatar && npm install boopface` ausführen; das alte Tag `<agent-robot-avatar>` funktioniert bis 1.0.
 - **Kompatibilität**: moderne Browser mit ES Modules, Custom Elements und Web Animations; automatische Tests laufen in Chromium, Firefox und WebKit.
-- **Version**: **Web v0.9.2**, Embedded v0.2.1 (experimentell). Bis 1.0 ändert sich die API behutsam.
+- **Version**: **Web v0.9.2**, Embedded v0.2.2 (experimentell). Bis 1.0 ändert sich die API behutsam.
 - **Showcase**: [Projekte der Community](../SHOWCASE.md), [eigenes einreichen](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml).
 - **Mitmachen**: Issues und Pull Requests sind willkommen; bitte zuerst [`CONTRIBUTING.md`](../CONTRIBUTING.md) lesen.
 

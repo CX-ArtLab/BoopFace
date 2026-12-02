@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Published embedded Release tag (embedded-v0.2.1; 0.1.0 and 0.2.0 were eyes-v0.1.0 and eyes-v0.2.0)'
+        description: 'Published embedded Release tag (embedded-v0.2.2; 0.1.0 and 0.2.0 were eyes-v0.1.0 and eyes-v0.2.0)'
         required: true
         type: string
 

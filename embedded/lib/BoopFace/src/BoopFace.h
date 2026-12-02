@@ -31,6 +31,9 @@ struct EyesConfig {
   bool autoBlink = true;
   uint16_t transitionMs = 240;
   GazeRange gazeRange = GazeRange::Medium;
+  // 0.2.2: while idle the eyes look around now and then, as on the Web
+  // avatar. lookAt() takes over until it is set back to the centre.
+  bool idleGaze = true;
 };
 
 enum class FitMode : uint8_t { Contain, Cover };
@@ -58,7 +61,13 @@ class Eyes {
   void sleep(uint32_t now);
   void wake(uint32_t now);
   // Explicit host-controlled gaze. This never installs pointer/touch listeners.
+  // Any direction other than the centre replaces the idle look-around and
+  // holds; lookAt(0, 0) hands the eyes back to it.
   void lookAt(float x, float y); // normalized [-1, 1]; shows on the next frame
+  // Idle look-around on (the default) or off; off keeps idle eyes looking
+  // straight ahead unless lookAt() moves them. Also EyesConfig::idleGaze.
+  void setIdleGaze(bool on);
+  bool idleGaze() const { return config_.idleGaze; }
   // Loudness while Listening or Speaking, [0, 1] (low and high for the two
   // eyes while speaking). Without a fresh value (260 ms) listening holds
   // still and speaking keeps a speech rhythm of its own, as on the Web.
@@ -88,7 +97,7 @@ class Eyes {
   size_t bufferSize() const { return bytes_; }
   static const char* actionName(Action action);
   static bool parseAction(const char* name, Action& result);
-  static const char* version() { return "0.2.1"; }
+  static const char* version() { return "0.2.2"; }
   // Lid corners rounded like the Web avatar (on by default); false keeps
   // the straight lid cuts (the Web eye-style="sharp").
   void setRoundEyes(bool on) { roundEyes_ = on; force_ = true; }
@@ -121,6 +130,15 @@ class Eyes {
   uint32_t transitionFor(Action action) const;
   Pose from_ = neutral(), current_ = neutral();
   float lookX_ = 0, lookY_ = 0;
+  // Idle look-around: eased position, target, time of the last step and pick.
+  float wanderX_ = 0, wanderY_ = 0, wanderTX_ = 0, wanderTY_ = 0;
+  uint32_t wanderAt_ = 0, nextWander_ = 0, random_ = 1;
+  bool hostActive() const { return lookX_ != 0 || lookY_ != 0; }
+  float gazeX() const { return hostActive() ? lookX_ : wanderX_; }
+  float gazeY() const { return hostActive() ? lookY_ : wanderY_; }
+  uint32_t nextRandom();
+  void updateWander(uint32_t now);
+  void centreWander(uint32_t now);
   bool force_ = true, sleepRendered_ = false;
   bool crossfade_ = false;
   bool roundEyes_ = true;

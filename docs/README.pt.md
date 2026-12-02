@@ -71,7 +71,7 @@ https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
 - Nova reação ao carinho: mexa o ponteiro sobre a testa. [Detalhes](#cabeça-3d-e-olhos)
 - Conexão com IA atualizada. [Detalhes](#conectar-ia)
 - A demo online foi refeita do zero: [BoopFace Studio](https://boopface.com/demo/?lang=pt)
-- Embedded 0.2: as novas expressões chegam às placas também. [Detalhes](#boopface-embedded)
+- Embedded 0.2: as novas expressões chegam às placas também, e desde 0.2.2 os olhos ociosos olham em volta sozinhos. [Detalhes](#boopface-embedded)
 
 Todos os detalhes no [CHANGELOG](../CHANGELOG.md).
 
@@ -365,7 +365,7 @@ As mesmas expressões dos olhos em telas de robôs e placas. Um pequeno motor C+
 
 1. **Prévia**: o [simulador online](https://boopface.com/hardware/?lang=pt) roda o mesmo motor e simula 32 telas, então dá para ver sem placa.
 2. **Exportar**: ajuste o layout, as cores e a taxa de quadros, abra a aba **Firmware** e clique em **Baixar arquivo**; coloque `eyes_settings.h` em `embedded/examples/arduino/` do projeto completo (ao lado de `main.cpp`) e compile. O ZIP da biblioteca do Arduino não traz esses arquivos; veja os [Passos](../embedded/README.pt.md#ajuste-no-simulador-e-leve-para-a-placa).
-3. **Instalar**: no Arduino IDE, adicione `BoopFace-Embedded-0.2.1.zip` da [página da versão](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1); no PlatformIO, use `lib_deps = cxlab/BoopFace@^0.2.1`.
+3. **Instalar**: no Arduino IDE, adicione `BoopFace-Embedded-0.2.2.zip` da [página da versão](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2); no PlatformIO, use `lib_deps = cxlab/BoopFace@^0.2.2`.
 
 ```cpp
 #include <BoopFace.h>
@@ -389,7 +389,7 @@ Experimental: todas as configurações compilam no CI, mas nem todas foram verif
 
 - **Atualizando do Agent Robot Avatar**: renomeado na 0.8, uso igual. Rode `npm uninstall agent-robot-avatar && npm install boopface`; a tag antiga `<agent-robot-avatar>` funciona até a 1.0.
 - **Compatibilidade**: navegadores modernos com ES Modules, Custom Elements e Web Animations; os testes automáticos cobrem Chromium, Firefox e WebKit.
-- **Versão**: **Web v0.9.2**, Embedded v0.2.1 (experimental). Até a 1.0 a API muda com cuidado.
+- **Versão**: **Web v0.9.2**, Embedded v0.2.2 (experimental). Até a 1.0 a API muda com cuidado.
 - **Vitrine**: [projetos da comunidade](../SHOWCASE.md), [envie o seu](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml).
 - **Contribuir**: issues e pull requests são bem-vindos; leia antes o [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 

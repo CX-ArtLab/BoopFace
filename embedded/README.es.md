@@ -62,7 +62,7 @@ Deja los ojos a tu gusto en el simulador y compila el firmware con esos mismos a
 
 | Ajuste en `eyes_settings.h` | Control del simulador |
 | --- | --- |
-| `EYES_MAX_FPS`, `EYES_AUTO_BLINK`, `EYES_TRANSITION_MS` | Límite de fotogramas, parpadeo, transiciones |
+| `EYES_MAX_FPS`, `EYES_AUTO_BLINK`, `EYES_IDLE_GAZE`, `EYES_TRANSITION_MS` | Límite de fotogramas, parpadeo, mirar alrededor, transiciones |
 | `EYES_FIT_COVER`, `EYES_ZOOM`, `EYES_OFFSET_X`, `EYES_OFFSET_Y` | Diseño: encajar o llenar, tamaño, posición |
 | `EYES_INK_RGB`, `EYES_BACKGROUND_RGB` | Colores de ojos y fondo, o una paleta (solo pantallas a color) |
 | `EYES_TURN` | Girar la pantalla 90°; si los ojos salen al revés, cambia `3` por `1` |
@@ -120,6 +120,7 @@ Por el puerto serie envía el nombre de la acción en inglés, terminado en salt
 - `wary` / `inspect` / `angry` / `refuse`: recelo, inspección, enfado, rechazo.
 - `sleep` / `wake`: dormir, despertar.
 - `gaze -0.5 0.2`: el programa fija la dirección de la mirada, con coordenadas en `[-1,1]`. El alcance lo define `EyesConfig::gazeRange` (o `setGazeRange()` en ejecución): `Small` es el 8 × 6 original, `Medium` (por defecto) 20 × 18, hasta el borde del área de la cara, y `Large` 30 × 21, algo más allá. Cerca del borde los ojos se estrechan y se recogen hacia dentro con la fórmula de la versión web, como si giraran; con la mirada centrada, los tres niveles se ven igual.
+- `look off` / `look on`: en reposo los ojos miran alrededor de vez en cuando (activado por defecto; `EyesConfig::idleGaze` o `setIdleGaze()` en tiempo de ejecución). `look off` los deja mirando al frente. Un `gaze` distinto del centro toma el control y se mantiene; `gaze 0 0` les devuelve el mirar alrededor.
 - `demo`: reproduce todas las acciones en ciclo; una acción manual válida lo detiene.
 - `reset`: vuelve al reposo.
 - `help`: lista los comandos.
@@ -128,12 +129,12 @@ También están `idle`, `bored`, `input`, `affirm`, `surprise`, `random` y, desd
 
 ## Integrarlo en tu dispositivo
 
-La biblioteca está en `embedded/lib/BoopFace`. En Arduino, copia esa carpeta a tu carpeta `libraries`, o descarga `BoopFace-Embedded-0.2.1.zip` desde la [página de la versión embebida](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1) e instálalo con *Programa → Incluir biblioteca → Añadir biblioteca .ZIP*. También está en el Gestor de bibliotecas de Arduino: busca **BoopFace Embedded**. En otras plataformas C++11, compila la carpeta `src` completa.
+La biblioteca está en `embedded/lib/BoopFace`. En Arduino, copia esa carpeta a tu carpeta `libraries`, o descarga `BoopFace-Embedded-0.2.2.zip` desde la [página de la versión embebida](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) e instálalo con *Programa → Incluir biblioteca → Añadir biblioteca .ZIP*. También está en el Gestor de bibliotecas de Arduino: busca **BoopFace Embedded**. En otras plataformas C++11, compila la carpeta `src` completa.
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) ya incluye `cxlab/BoopFace`; añádelo a tu entorno en `platformio.ini`:
 
 ```ini
-lib_deps = cxlab/BoopFace@^0.2.1
+lib_deps = cxlab/BoopFace@^0.2.2
 ```
 
 La biblioteca trae dos ejemplos para el Arduino IDE, en *Archivo → Ejemplos → BoopFace Embedded*: **SerialEyes** dibuja los ojos con caracteres en el monitor serie y no necesita pantalla; **OledSSD1306** funciona en una OLED I²C de 0,96″ 128×64 (instala antes la biblioteca Adafruit SSD1306). En ambos se escribe el nombre de la acción en el monitor serie. CI los compila para ESP32 y RP2040.

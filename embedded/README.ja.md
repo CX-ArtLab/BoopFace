@@ -62,7 +62,7 @@
 
 | `eyes_settings.h` の設定 | シミュレーターの項目 |
 | --- | --- |
-| `EYES_MAX_FPS`、`EYES_AUTO_BLINK`、`EYES_TRANSITION_MS` | フレームレート上限、まばたき、切り替え |
+| `EYES_MAX_FPS`、`EYES_AUTO_BLINK`、`EYES_IDLE_GAZE`、`EYES_TRANSITION_MS` | フレームレート上限、まばたき、きょろきょろ、切り替え |
 | `EYES_FIT_COVER`、`EYES_ZOOM`、`EYES_OFFSET_X`、`EYES_OFFSET_Y` | レイアウト：全体表示か埋めるか、大きさ、位置 |
 | `EYES_INK_RGB`、`EYES_BACKGROUND_RGB` | 目と背景の色、または選んだ配色（カラー画面のみ） |
 | `EYES_TURN` | 画面を 90° 回転。目が上下逆なら `3` を `1` に変更 |
@@ -120,6 +120,7 @@ pio device monitor -b 115200
 - `wary` / `inspect` / `angry` / `refuse`：警戒、点検、怒り、拒否。
 - `sleep` / `wake`：眠る、起きる。
 - `gaze -0.5 0.2`：プログラムから視線の方向を指定します。座標の範囲は `[-1,1]`。視線の幅は `EyesConfig::gazeRange`（実行中は `setGazeRange()`）で決まります。`Small` は元の 8 × 6、`Medium`（既定）は 20 × 18 で表情エリアの端まで、`Large` は 30 × 21 で少し端を越えます。端に近づくと Web 版と同じ式で目が細く内側に寄り、横を向いているように見えます。視線が中央なら 3 段階とも同じ表示です。
+- `look off` / `look on`：待機中は、ときどき自分であたりを見回します（既定でオン。`EyesConfig::idleGaze`、実行中は `setIdleGaze()`）。`look off` で正面を見たままにします。`gaze` で中央以外の方向を指定するとプログラムが引き継いで保ち、`gaze 0 0` で見回しに戻します。
 - `demo`：すべての動作を順に再生します。有効な手動の動作で巡回は止まります。
 - `reset`：待機に戻ります。
 - `help`：コマンドの一覧。
@@ -128,12 +129,12 @@ pio device monitor -b 115200
 
 ## 自分のデバイスに組み込む
 
-ライブラリは `embedded/lib/BoopFace` にあります。Arduino ではこのディレクトリを自分の `libraries` にコピーするか、[組み込み版のリリースページ](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1)から `BoopFace-Embedded-0.2.1.zip` をダウンロードし、「スケッチ → ライブラリをインクルード → .ZIP 形式のライブラリをインストール」で追加します。Arduino ライブラリマネージャーで **BoopFace Embedded** を検索してインストールすることもできます。そのほかの C++11 環境ではライブラリの `src` ディレクトリをそのままコンパイルします。
+ライブラリは `embedded/lib/BoopFace` にあります。Arduino ではこのディレクトリを自分の `libraries` にコピーするか、[組み込み版のリリースページ](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)から `BoopFace-Embedded-0.2.2.zip` をダウンロードし、「スケッチ → ライブラリをインクルード → .ZIP 形式のライブラリをインストール」で追加します。Arduino ライブラリマネージャーで **BoopFace Embedded** を検索してインストールすることもできます。そのほかの C++11 環境ではライブラリの `src` ディレクトリをそのままコンパイルします。
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) には `cxlab/BoopFace` が登録されています。`platformio.ini` の環境に追加します：
 
 ```ini
-lib_deps = cxlab/BoopFace@^0.2.1
+lib_deps = cxlab/BoopFace@^0.2.2
 ```
 
 ライブラリには Arduino IDE のサンプルが 2 つあり、「ファイル → スケッチ例 → BoopFace Embedded」にあります。**SerialEyes** はシリアルモニターに文字で目を描くので画面は不要です。**OledSSD1306** は 0.96 インチ 128×64 I²C OLED で動きます（先に Adafruit SSD1306 ライブラリをインストール）。どちらもシリアルモニターに動作名を入力すると再生します。CI で ESP32 と RP2040 向けにビルドしています。

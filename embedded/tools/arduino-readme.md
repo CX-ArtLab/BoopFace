@@ -56,7 +56,7 @@ void loop() {
 void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 ```
 
-The eyes blink on their own, and `eyes.lookAt(x, y)` turns them toward anything your sensors find. Your code only says what happened; the face does the rest. The core has no Arduino dependency: you supply the clock, the pixel buffer and the display driver.
+The eyes blink and look around on their own. `eyes.lookAt(x, y)` turns them toward anything your sensors find, and `eyes.lookAt(0, 0)` lets them look around again. Your code only says what happened; the face does the rest. The core has no Arduino dependency: you supply the clock, the pixel buffer and the display driver.
 
 ## Expressions
 

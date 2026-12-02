@@ -62,7 +62,7 @@
 
 | `eyes_settings.h`의 설정 | 시뮬레이터 항목 |
 | --- | --- |
-| `EYES_MAX_FPS`, `EYES_AUTO_BLINK`, `EYES_TRANSITION_MS` | 프레임 레이트 상한, 깜빡임, 전환 |
+| `EYES_MAX_FPS`, `EYES_AUTO_BLINK`, `EYES_IDLE_GAZE`, `EYES_TRANSITION_MS` | 프레임 레이트 상한, 깜빡임, 두리번거리기, 전환 |
 | `EYES_FIT_COVER`, `EYES_ZOOM`, `EYES_OFFSET_X`, `EYES_OFFSET_Y` | 레이아웃: 전체 표시 또는 채우기, 크기, 위치 |
 | `EYES_INK_RGB`, `EYES_BACKGROUND_RGB` | 눈과 배경 색상, 또는 고른 배색(컬러 화면만) |
 | `EYES_TURN` | 화면 90° 회전. 눈이 위아래로 뒤집혀 보이면 `3`을 `1`로 변경 |
@@ -120,6 +120,7 @@ pio device monitor -b 115200
 - `wary` / `inspect` / `angry` / `refuse`: 경계, 살펴보기, 화남, 거절.
 - `sleep` / `wake`: 잠들기, 깨기.
 - `gaze -0.5 0.2`: 프로그램에서 시선 방향을 지정합니다. 좌표 범위는 `[-1,1]`. 시선 폭은 `EyesConfig::gazeRange`(실행 중에는 `setGazeRange()`)로 정합니다. `Small`은 원래의 8 × 6, `Medium`(기본)은 20 × 18로 표정 영역 가장자리까지, `Large`는 30 × 21로 가장자리를 조금 넘습니다. 가장자리에 가까워지면 웹 버전과 같은 공식으로 눈이 가늘어지고 안쪽으로 모여 옆을 보는 것처럼 보입니다. 시선이 가운데면 세 단계 모두 같은 모습입니다.
+- `look off` / `look on`: 쉬는 동안 눈이 가끔 스스로 주위를 둘러봐요(기본 켜짐, `EyesConfig::idleGaze` 또는 실행 중 `setIdleGaze()`). `look off`이면 정면만 봅니다. `gaze`로 가운데가 아닌 방향을 주면 프로그램이 넘겨받아 유지하고, `gaze 0 0`이면 다시 스스로 둘러봅니다.
 - `demo`: 모든 동작을 차례로 재생합니다. 유효한 수동 동작이 오면 순환이 멈춥니다.
 - `reset`: 대기 상태로 돌아갑니다.
 - `help`: 명령 목록.
@@ -128,12 +129,12 @@ pio device monitor -b 115200
 
 ## 내 장치에 넣기
 
-라이브러리는 `embedded/lib/BoopFace`에 있습니다. Arduino에서는 이 디렉터리를 내 `libraries` 폴더에 복사하거나, [임베디드 릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.1)에서 `BoopFace-Embedded-0.2.1.zip`을 내려받아 "스케치 → 라이브러리 포함하기 → .ZIP 라이브러리 추가"로 설치합니다. Arduino 라이브러리 관리자에서 **BoopFace Embedded**를 검색해 설치할 수도 있습니다. 다른 C++11 환경에서는 라이브러리의 `src` 디렉터리 전체를 컴파일하면 됩니다.
+라이브러리는 `embedded/lib/BoopFace`에 있습니다. Arduino에서는 이 디렉터리를 내 `libraries` 폴더에 복사하거나, [임베디드 릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)에서 `BoopFace-Embedded-0.2.2.zip`을 내려받아 "스케치 → 라이브러리 포함하기 → .ZIP 라이브러리 추가"로 설치합니다. Arduino 라이브러리 관리자에서 **BoopFace Embedded**를 검색해 설치할 수도 있습니다. 다른 C++11 환경에서는 라이브러리의 `src` 디렉터리 전체를 컴파일하면 됩니다.
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace)에 `cxlab/BoopFace`가 등록되어 있습니다. `platformio.ini`의 환경에 추가하세요:
 
 ```ini
-lib_deps = cxlab/BoopFace@^0.2.1
+lib_deps = cxlab/BoopFace@^0.2.2
 ```
 
 라이브러리에는 Arduino IDE 예제가 두 개 있으며 "파일 → 예제 → BoopFace Embedded"에 있습니다. **SerialEyes**는 시리얼 모니터에 문자로 눈을 그려 화면이 필요 없고, **OledSSD1306**은 0.96인치 128×64 I²C OLED에서 동작합니다(먼저 Adafruit SSD1306 라이브러리 설치). 두 예제 모두 시리얼 모니터에 동작 이름을 입력하면 재생합니다. CI에서 ESP32와 RP2040용으로 빌드합니다.
