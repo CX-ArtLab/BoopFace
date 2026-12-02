@@ -4,11 +4,71 @@
 
 [English · referencia completa de la API](README.md) · [Volver al proyecto principal](../docs/README.es.md)
 
-Una **implementación experimental para hardware** del mismo proyecto. Solo dibuja los ojos: expresiones, parpadeo, mirada, espera, dormir y despertar; tu programa decide qué acción reproducir y cuándo. Arrastrar, apretar, la forma de la cabeza, la antena y la escucha del ratón no forman parte de esta versión. La carpeta embebida es independiente del componente SVG y de su demo, para mantenerlos por separado.
+<p align="center">
+  <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: las mismas expresiones de ojos en pantallas de ESP32, STM32 y Raspberry Pi Pico">
+</p>
 
-El [simulador en línea](https://boopface.com/hardware/?lang=es) está en 10 idiomas, y los comentarios de los ajustes exportados siguen el idioma elegido.
+**Ojos de robot expresivos para pantallas pequeñas.** 33 expresiones con transiciones suaves; en reposo parpadean y miran alrededor por sí solos. Para ESP32, ESP32-S3, STM32 y Raspberry Pi Pico, en pantallas redondas, cuadradas y alargadas, AMOLED y OLED monocromas. Código abierto MIT, gratis también para uso comercial.
 
-## Para muchas plataformas
+**Míralo antes de cablear nada: [simulador en línea](https://boopface.com/hardware/?lang=es).** Ejecuta en el navegador este mismo motor C++ en 32 pantallas, sin placa.
+
+<img src="../assets/readme/boopface-embedded-simulator.jpg" alt="Simulador embebido: ojos en la pantalla de una placa, botones de expresiones y lista de pantallas" width="100%">
+
+## Para empezar
+
+**Instalar** (elige una forma)
+
+- **Arduino IDE**: abre el Gestor de bibliotecas y busca **BoopFace Embedded**.
+- **PlatformIO**: añade `lib_deps = cxlab/BoopFace@^0.2.2` en `platformio.ini`.
+- **ZIP**: descárgalo de la [página de la versión](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) e instálalo con *Programa → Incluir biblioteca → Añadir biblioteca .ZIP*.
+
+**Pruébalo en un minuto**: abre *Archivo → Ejemplos → BoopFace Embedded*.
+
+- **SerialEyes** no necesita pantalla: dibuja los ojos con texto en el Monitor serie.
+- **OledSSD1306** funciona en una OLED I²C de 0,96″ y 128×64 (instala antes la biblioteca Adafruit SSD1306).
+
+Pon el Monitor serie a 115200 baudios con final «Nueva línea» y escribe el nombre de una expresión, como `success`, `love` o `dizzy`.
+
+**Ponlo en tu propio programa**
+
+```cpp
+#include <BoopFace.h>
+
+boopface::Eyes eyes;
+uint8_t pixels[4800];          // 240 × 160, 1 bit por píxel
+boopface::EyesConfig config;
+
+void setup() { eyes.begin(config, pixels, sizeof pixels, millis()); }
+
+void loop() {
+  if (eyes.update(millis())) {
+    // pasa pixels al driver de tu pantalla
+  }
+}
+
+// Que tus propios eventos muevan la cara:
+void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
+```
+
+Los ojos parpadean y miran alrededor por sí solos. Tu programa solo dice lo que pasó; de la cara se encarga el motor. Con una cámara o un sensor de distancia, `eyes.lookAt(x, y)` los hace mirar hacia allí y `eyes.lookAt(0, 0)` los deja mirar alrededor otra vez. El núcleo no depende de Arduino: tu programa aporta el reloj, el búfer de píxeles y el driver de la pantalla.
+
+## Las 33 expresiones
+
+| Tipo | Nombres |
+| --- | --- |
+| Cotidianas | `idle` `bored` `sleep` `wake` `observe` `think` `ponder` |
+| Respuesta | `affirm` `success` `failure` `wary` `inspect` `refuse` `shake` `angry` `surprise` |
+| Espera | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
+| Voz | `listening` `speaking` |
+| Personalidad | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+
+## Estado actual
+
+Experimental. Las 28 combinaciones de placa y pantalla compilan en las comprobaciones automáticas, pero aún no se han probado todas en hardware real. Si lo pruebas en tu placa, un [informe de hardware](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml) ayuda mucho, aunque sea un «funciona».
+
+Esta versión dibuja solo los ojos: expresiones, parpadeo, mirar alrededor, mirada, espera, dormir y despertar. La cabeza, la antena, arrastrar, apretar y seguir el ratón de la versión web no están incluidos. El simulador está en 10 idiomas y los comentarios de los ajustes exportados siguen el idioma elegido.
+
+## Placas y pantallas compatibles
 
 El núcleo de expresiones es una biblioteca C++11 independiente: no depende de ESP32, Arduino, el navegador ni de un controlador de pantalla concreto, y no reserva memoria dinámica. ESP32 y Raspberry Pi Pico son las primeras integraciones de referencia; otros microcontroladores pueden usarlo escribiendo su propio adaptador de pantalla.
 

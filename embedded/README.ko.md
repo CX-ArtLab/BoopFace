@@ -4,11 +4,71 @@
 
 [English · 전체 API 설명](README.md) · [메인 프로젝트로 돌아가기](../docs/README.ko.md)
 
-같은 프로젝트의 **실험적인 하드웨어 구현**입니다. 눈만 그리며 표정, 깜빡임, 시선, 대기, 잠들기와 깨기를 제공합니다. 어떤 동작을 언제 재생할지는 여러분의 프로그램이 정합니다. 끌기, 찌그러뜨리기, 머리 모양, 안테나, 마우스 감지는 이 버전에 포함되지 않습니다. 임베디드 디렉터리는 SVG 컴포넌트와 데모 화면에서 독립되어 있어 따로 관리할 수 있습니다.
+<p align="center">
+  <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: 같은 눈 표정이 ESP32, STM32, 라즈베리 파이 Pico의 여러 화면에서 움직입니다">
+</p>
 
-[온라인 시뮬레이터](https://boopface.com/hardware/?lang=ko)는 10개 언어를 지원하며, 내보내는 설정의 주석도 선택한 언어를 따릅니다.
+**작은 화면을 위한, 표정이 풍부한 로봇 눈.** 33가지 표정이 부드럽게 바뀌고, 쉬는 동안에는 스스로 깜빡이고 두리번거립니다. ESP32, ESP32-S3, STM32, 라즈베리 파이 Pico를 지원하고 원형·사각·가로형 화면, AMOLED, 흑백 OLED에서 쓸 수 있습니다. MIT 오픈소스라 상업용으로도 무료입니다.
 
-## 여러 플랫폼 지원
+**배선하기 전에 먼저 보기: [온라인 시뮬레이터](https://boopface.com/hardware/?lang=ko).** 브라우저에서 돌아가는 것이 바로 이 C++ 엔진입니다. 32가지 화면을 바꿔 볼 수 있고 보드는 필요 없습니다.
+
+<img src="../assets/readme/boopface-embedded-simulator.jpg" alt="임베디드 시뮬레이터: 보드 화면 속 눈, 표정 버튼, 화면 목록" width="100%">
+
+## 빠른 시작
+
+**설치**(하나만 고르세요)
+
+- **Arduino IDE**: 라이브러리 매니저에서 **BoopFace Embedded**를 검색합니다.
+- **PlatformIO**: `platformio.ini`에 `lib_deps = cxlab/BoopFace@^0.2.2`를 추가합니다.
+- **ZIP**: [릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)에서 내려받아 "스케치 → 라이브러리 포함하기 → .ZIP 라이브러리 추가"로 설치합니다.
+
+**1분 만에 써 보기**: "파일 → 예제 → BoopFace Embedded"를 엽니다.
+
+- **SerialEyes**는 화면이 필요 없습니다. 시리얼 모니터에 문자로 눈을 그립니다.
+- **OledSSD1306**은 0.96인치 128×64 I²C OLED에서 돌아갑니다(먼저 Adafruit SSD1306 라이브러리를 설치하세요).
+
+시리얼 모니터를 115200 보드, "줄 바꿈" 끝으로 맞추고 `success`, `love`, `dizzy` 같은 표정 이름을 입력하면 바뀝니다.
+
+**내 프로그램에 넣기**
+
+```cpp
+#include <BoopFace.h>
+
+boopface::Eyes eyes;
+uint8_t pixels[4800];          // 240 × 160, 픽셀당 1비트
+boopface::EyesConfig config;
+
+void setup() { eyes.begin(config, pixels, sizeof pixels, millis()); }
+
+void loop() {
+  if (eyes.update(millis())) {
+    // pixels를 화면 드라이버에 넘기기
+  }
+}
+
+// 내 이벤트로 표정 바꾸기:
+void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
+```
+
+눈은 스스로 깜빡이고 두리번거립니다. 프로그램은 "무슨 일이 있었는지"만 알려 주면 되고, 표정은 엔진이 맡습니다. 카메라나 거리 센서가 있으면 `eyes.lookAt(x, y)`로 그쪽을 보게 하고, `eyes.lookAt(0, 0)`으로 다시 스스로 둘러보게 합니다. 코어는 Arduino에 의존하지 않습니다. 시간, 화면 버퍼, 화면 드라이버는 프로그램이 제공합니다.
+
+## 33가지 표정 전체
+
+| 종류 | 동작 이름 |
+| --- | --- |
+| 일상 | `idle` `bored` `sleep` `wake` `observe` `think` `ponder` |
+| 반응 | `affirm` `success` `failure` `wary` `inspect` `refuse` `shake` `angry` `surprise` |
+| 대기 | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
+| 음성 | `listening` `speaking` |
+| 개성 | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+
+## 현재 상태
+
+실험 버전입니다. 28가지 보드와 화면 조합은 모두 자동 검사에서 컴파일되지만, 아직 모두 실물로 확인하지는 않았습니다. 내 보드에서 돌려 봤다면 "잘 된다" 한마디라도 좋으니 [실기 검증 보고](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml)를 보내 주세요.
+
+이 버전은 눈만 그립니다: 표정, 깜빡임, 두리번거리기, 시선, 대기, 잠들기와 깨어나기. 웹 버전의 머리, 안테나, 드래그, 누르기, 마우스 따라가기는 포함하지 않습니다. 시뮬레이터는 10개 언어를 지원하고, 내보낸 설정의 주석도 고른 언어를 따릅니다.
+
+## 지원 보드와 화면
 
 표정 코어는 독립적인 C++11 라이브러리로, ESP32, Arduino, 브라우저, 특정 화면 드라이버에 의존하지 않으며 내부에서 힙을 할당하지 않습니다. ESP32와 Raspberry Pi Pico가 첫 참조 구현이며, 다른 마이크로컨트롤러도 디스플레이 어댑터를 작성하면 쓸 수 있습니다.
 
