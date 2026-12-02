@@ -136,8 +136,12 @@ export function createLayeredAvatar(host, captured, { size = 300, depth = 52, sl
   const u = size / 240, zoom = Math.sqrt(1 - (depth / D) ** 2);
   const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
   for (const [k, v] of captured.vars) host.style.setProperty(k, v);
-  // The skin's eye rules again for the renamed eyes of the two-eye plate.
-  const pairStyles = captured.styles.split('}').filter(r => /#(left|right)(Eye|Base|InputBase)\b/.test(r)).map(r => r.replace(/#(left|right)(Eye|Base|InputBase)\b/g, '#pair-$1$2') + '}').join('\n');
+  // The skin's eye rules again for the renamed eyes: the two-eye plate, and
+  // the single eye plates whose eyes a highlight points at (uniqueUseTargets).
+  const eyeRules = captured.styles.split('}').filter(r => /#(left|right)(Eye|Base|InputBase)\b/.test(r));
+  const renamedRules = prefix => eyeRules.map(r => r.replace(/#(left|right)(Eye|Base|InputBase)\b/g, `#${prefix}$1$2`) + '}').join('\n');
+  const platePrefixes = [0, 1].flatMap(i => Array.from({ length: STRIPS }, (_, j) => STRIPS > 1 ? `eye${i}s${j}-` : `eye${i}-`));
+  const pairStyles = ['pair-', ...platePrefixes].map(renamedRules).join('\n');
   root.innerHTML = `<style>${captured.styles}
 ${pairStyles}
     :host{display:block;width:${size}px;height:${size}px}

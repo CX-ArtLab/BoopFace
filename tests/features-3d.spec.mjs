@@ -134,6 +134,14 @@ test('in 3D every eye plate points only at its own eye, so the highlight blinks 
     return out;
   });
   expect(strays).toEqual([]);
+  // Renamed eyes keep the skin's own eye paint (its shaded glass, not plain white).
+  const fills = await page.evaluate(() => {
+    const flat = getComputedStyle(a.shadowRoot.getElementById('leftBase')).fill;
+    const hr = a.shadowRoot.querySelector('.view-3d').shadowRoot;
+    return { flat, plates: [...hr.querySelectorAll('.layer.eyes svg [id$="Base"]:is(ellipse)')].filter(n => !n.closest('mask')).map(n => getComputedStyle(n).fill) };
+  });
+  expect(fills.flat).toMatch(/url\(/);
+  expect(new Set(fills.plates)).toEqual(new Set([fills.flat]));
 });
 
 test('in 3D the typing cursor splits from the middle, never thrown out to the outline', async ({ page }) => {
