@@ -211,6 +211,174 @@ const PATTERNS = {
   },
 };
 
+// Aventurine flakes: small glass chips in three depth planes. Every chip is drawn
+// three times, as a dim base, a "spec" copy and a glowing "peak" copy. The chips
+// are sorted into 18 buckets, each facing its own direction; the light shows a
+// bucket's spec and peak copies as it lines up with that bucket (see
+// lightFlakes), so the chips flash as the pointer moves and rest when it stops.
+const FLAKE_BUCKETS = 18;
+const FLAKE_PLANES = [
+  { depth: 3.6, scale: .85, opacity: [.34, .54] },
+  { depth: -2.4, scale: 1, opacity: [.42, .64] },
+  { depth: -5.6, scale: 1.12, opacity: [.46, .68] },
+];
+const flakeShades = (c, dark = .32) => {
+  const ch = i => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16);
+  const shift = (t, target) => '#' + [0, 1, 2].map(i => Math.round(ch(i) * (1 - t) + target * t).toString(16).padStart(2, '0')).join('');
+  return [c, shift(.28, 255), shift(dark, 0)];
+};
+PATTERNS['aventurine-flakes'] = ({ colors, seed = 389, density = 234, sizeScale = 1.5, sizeSpread = .6, irregularity = 0 }) => {
+  const random = rng(seed);
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  // The dim base chips darken their third shade less, so no chip reads as a hole.
+  const baseColors = flakeShades(colors.base, .12), specColors = flakeShades(colors.spec), peakColors = flakeShades(colors.peak);
+  // Bucket directions spread over the half sphere by the golden angle, six per plane.
+  const buckets = Array.from({ length: FLAKE_BUCKETS }, (_, b) => {
+    const r = Math.sqrt((b + .5) / FLAKE_BUCKETS) * .88, th = b * 2.39996323;
+    const f = v => Number(v.toFixed(3));
+    return { plane: Math.floor(b / 6), normal: `${f(r * Math.cos(th))},${f(r * Math.sin(th))},${f(Math.sqrt(Math.max(.08, 1 - r * r)))}` };
+  });
+  // Positions: one jittered point per grid cell, kept apart, then shuffled.
+  const perBucket = Math.max(2, Math.round(density / FLAKE_BUCKETS));
+  const grid = Math.ceil(Math.sqrt(perBucket * FLAKE_BUCKETS * 1.05));
+  const irreg = clamp01(irregularity), cell = 224 / grid;
+  const minDist2 = (cell * .62 * (1 - irreg)) ** 2;
+  const pts = [];
+  for (let gy = 0; gy < grid; gy++) for (let gx = 0; gx < grid; gx++) {
+    let px = 8 + (gx + .15 + random() * .7) * cell, py = 8 + (gy + .15 + random() * .7) * cell;
+    if (minDist2 > 0) for (let t = 0; t < 6; t++) {
+      const cx = 8 + (gx + .08 + random() * .84) * cell, cy = 8 + (gy + .08 + random() * .84) * cell;
+      if (!pts.some(([ox, oy]) => (ox - cx) ** 2 + (oy - cy) ** 2 < minDist2)) { px = cx; py = cy; break; }
+    }
+    if (irreg > 0) {
+      const rx = 8 + random() * 224, ry = 8 + random() * 224;
+      px += (rx - px) * irreg; py += (ry - py) * irreg;
+    }
+    pts.push([px, py]);
+  }
+  for (let i = pts.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [pts[i], pts[j]] = [pts[j], pts[i]];
+  }
+  // Sizes mix an even size with large, medium and fine chips.
+  const spread = clamp01(sizeSpread);
+  const size = () => {
+    const u = random();
+    const mixed = u < .2 ? 3.8 + random() * 1.6 : u < .52 ? 2 + random() * 1.2 : .95 + random() * .65;
+    const even = 1.8 + random() * .9;
+    return (even * (1 - spread) + mixed * spread) * sizeScale;
+  };
+  // Chips of one colour are merged into one path (their corners already turned
+  // and moved into place), so a few hundred chips cost about a hundred elements.
+  const SHAPE_POINTS = [
+    [[0, -1], [.95, .72], [-.85, .45]],
+    [[0, -1], [.62, 0], [0, 1], [-.62, 0]],
+    [[-.45, -.85], [.65, -.6], [.8, .45], [-.3, .85], [-.8, .1]],
+  ];
+  // Corners with one decimal (a tenth of a pixel on a 240 head).
+  const r = v => Number(v.toFixed(1));
+  const chip = (kind, k, x, y, turn) => {
+    const c = Math.cos(turn * Math.PI / 180), s = Math.sin(turn * Math.PI / 180);
+    return SHAPE_POINTS[kind].map(([px, py], i) => `${i ? 'L' : 'M'}${r(x + (px * c - py * s) * k)} ${r(y + (px * s + py * c) * k)}`).join('') + 'Z';
+  };
+  return slimFlakes({ random, buckets, pts, perBucket, size, chip, baseColors, specColors, peakColors });
+};
+
+// The flakes, written small: each chip's outline is written once, in a shared
+// shape per bucket (one shade per bucket, 18 shapes), and the dim base, the lit
+// copy and the flash all point at that shape (<use>) instead of repeating it
+// three times. The base opacity is set per shape instead of per chip.
+function slimFlakes({ random, buckets, pts, perBucket, size, chip, baseColors, specColors, peakColors }) {
+  const planes = FLAKE_PLANES.map(p => ({ ...p, items: [] }));
+  const shapes = [];
+  for (let b = 0; b < FLAKE_BUCKETS; b++) {
+    const g = planes[buckets[b].plane];
+    const groups = [0, 1, 2].map(() => ({ d: '', ops: [] }));
+    for (let i = 0; i < perBucket; i++) {
+      const [x, y] = pts[(b * perBucket + i) % pts.length];
+      const k = size() * g.scale;
+      const turn = n(random() * 360);
+      // Three colour draws are kept (once one per copy), so every chip stays
+      // where it was; a bucket has one shade.
+      random(); random(); random();
+      const shade = b % 3;
+      const op = g.opacity[0] + random() * (g.opacity[1] - g.opacity[0]);
+      const step = Math.round((op - g.opacity[0]) / (g.opacity[1] - g.opacity[0]) * 3);
+      groups[shade].d += chip((b + i) % 3, k, x, y, turn);
+      groups[shade].ops.push(g.opacity[0] + step / 3 * (g.opacity[1] - g.opacity[0]));
+    }
+    groups.forEach(({ d, ops }, shade) => {
+      if (d) g.items.push({ id: shapes.push(d) - 1, shade, normal: buckets[b].normal, op: n(ops.reduce((a, v) => a + v, 0) / ops.length) });
+    });
+  }
+  // Short ids (one flake pattern per avatar; the 3D copies rename every id), and the
+  // light direction sits once on the shape instead of on its two lit copies.
+  const normals = [];
+  planes.forEach(g => g.items.forEach(t => { normals[t.id] = t.normal; }));
+  const use = (tex, id, rest) => `<use href="#fk${id}"${rest}/>`;
+  return {
+    size: [240, 240],
+    defs: () => shapes.map((d, id) => `<path id="fk${id}" data-n="${normals[id]}" d="${d}"/>`).join(''),
+    body: tex => planes.map(g => `<g data-flake-depth="${g.depth}">${
+      g.items.map(t => use(tex, t.id, ` fill="${baseColors[t.shade]}" opacity="${t.op}"`)).join('')}${
+      g.items.map(t => use(tex, t.id, ` fill="${specColors[t.shade]}" data-flake-spec="" fill-opacity="0.12"`)).join('')}${
+      g.items.map(t => use(tex, t.id, ` fill="${peakColors[t.shade]}" data-flake-peak="" fill-opacity="0.01"`)).join('')}</g>`).join(''),
+  };
+}
+
+// Moves the flakes of a pattern with the light, x and y from -1 to 1. Only bucket
+// opacities and the three plane offsets change; unchanged values are not written.
+export function flakeNodes(root) {
+  const sparkles = [...root.querySelectorAll('[data-flake-spec],[data-flake-peak]')].map(node => {
+    const peak = node.hasAttribute('data-flake-peak');
+    // The direction sits on the shared shape the copy points at.
+    const own = node.getAttribute(peak ? 'data-flake-peak' : 'data-flake-spec');
+    const [nx, ny, nz] = (own || root.querySelector(`[id="${node.getAttribute('href').slice(1)}"]`)?.getAttribute('data-n') || '0,0,1').split(',').map(Number);
+    return { node, nx, ny, nz, peak, last: '' };
+  });
+  const planes = [...root.querySelectorAll('[data-flake-depth]')].map(node => ({ node, depth: Number(node.getAttribute('data-flake-depth')), last: '' }));
+  return sparkles.length ? { sparkles, planes } : null;
+}
+
+// The flakes follow the light at most every 40 ms; the last position is always drawn.
+export function lightFlakes(flakes, x, y) {
+  flakes.next = [x, y];
+  const now = performance.now(), wait = 40 - (now - (flakes.at || 0));
+  if (wait > 0) {
+    flakes.timer ||= setTimeout(() => { flakes.timer = 0; lightFlakes(flakes, ...flakes.next); }, wait);
+    return;
+  }
+  flakes.at = now;
+  paintFlakes(flakes, x, y);
+}
+
+function paintFlakes(flakes, x, y) {
+  // Half vector between the light and the viewer.
+  const hx = x * .78, hy = y * .78;
+  const hz = Math.sqrt(Math.max(.15, 1 - (hx * hx + hy * hy) * .65));
+  const inv = 1 / Math.hypot(hx, hy, hz);
+  const Hx = hx * inv, Hy = hy * inv, Hz = hz * inv;
+  flakes.sparkles.forEach((s, i) => {
+    const facing = Math.max(0, s.nx * Hx + s.ny * Hy + s.nz * Hz);
+    const micro = .002 * Math.sin(x * 4.1 + y * 3.3 + i);
+    const raw = s.peak
+      ? .004 + .996 * Math.min(1, facing ** 18 * 1.55) + micro
+      : .05 + .95 * Math.min(1, facing ** 7 * 1.38) + micro;
+    const op = Math.max(.001, Math.min(1, raw)).toFixed(3);
+    if (s.last === op) return;
+    // A flash that has all but faded is not drawn at all.
+    const off = s.peak && op <= .01, wasOff = s.peak && +s.last <= .01 && s.last !== '';
+    s.last = op;
+    // An attribute, not a style, so the 3D view can copy it onto its layers.
+    if (off !== wasOff) s.node.setAttribute('display', off ? 'none' : 'inline');
+    if (!off) s.node.setAttribute('fill-opacity', op);
+  });
+  for (const p of flakes.planes) {
+    const tr = `translate(${(x * p.depth).toFixed(2)} ${(y * p.depth).toFixed(2)})`;
+    if (p.last !== tr) { p.last = tr; p.node.setAttribute('transform', tr); }
+  }
+}
+
 const SHAPES = {
   leaf: (k, c, accent) => `<path d="M0 ${n(-k)}Q${n(.65 * k)} 0 0 ${n(k)}Q${n(-.65 * k)} 0 0 ${n(-k)}Z" fill="${c}"/><path d="M0 ${n(-.8 * k)}V${n(.9 * k)}" stroke="${accent}" stroke-width="${n(.08 * k)}"/>`,
   blossom: (k, c, accent) => `${[0, 72, 144, 216, 288].map(a => `<ellipse cy="${n(-.5 * k)}" rx="${n(.3 * k)}" ry="${n(.45 * k)}" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="${n(.2 * k)}" fill="${accent}"/>`,

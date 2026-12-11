@@ -167,8 +167,8 @@ test('every skin has a permanent series number and belongs to one series', async
     const { RETIRED_SKINS } = await import('/src/skins/catalog.js');
     return { names: SKIN_NAMES, titled: SKIN_NAMES.every(id => SKINS[id].title && SKINS[id].titleEn), grouped: SKIN_SERIES.flatMap(series => series.skins), series: SKIN_SERIES, retired: RETIRED_SKINS };
   });
-  expect(catalog.names).toHaveLength(188);
-  expect(new Set(catalog.names).size).toBe(188);
+  expect(catalog.names).toHaveLength(268);
+  expect(new Set(catalog.names).size).toBe(268);
   expect(catalog.titled).toBe(true);
   expect(catalog.grouped).toEqual(catalog.names);
   // A number is its series number followed by two digits.

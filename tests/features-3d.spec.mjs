@@ -200,7 +200,7 @@ test('skins whose eyes are part of their design keep them; plain-eyed skins take
   await page.evaluate(() => a.setSkin(901));
   await expect.poll(() => fill('a')).toBe('rgb(43, 214, 123)');
   const info = await page.evaluate(async () => { const m = await import('/boopface.js'); return [m.SKINS['101'].eyeColor, m.SKINS['901'].eyeColor, Object.values(m.SKINS).filter(s => !s.eyeColor).length]; });
-  expect(info).toEqual([false, true, 57]);
+  expect(info).toEqual([false, true, 143]);
 });
 
 test('the wink flattens the whole eye into a round-ended line, without lids cutting in', async ({ page }) => {

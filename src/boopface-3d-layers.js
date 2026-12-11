@@ -27,10 +27,12 @@ function showOnly(svg, keep) {
   for (const s of hidden) prune(s);
 }
 
-export async function captureSkin(skin, roundness = 50, { color = null, eyeColor = null, eyeStyle = null } = {}) {
+export async function captureSkin(skin, roundness = 50, { color = null, eyeColor = null, eyeStyle = null, shape = null } = {}) {
   const el = document.createElement('boop-face');
   el.style.cssText = 'position:fixed;left:-9999px;top:0;--face-size:240px';
-  if (skin) el.setAttribute('skin', skin);
+  // with a head shape the skin goes on after the
+  // outline is in place, so it paints its highlights for that outline.
+  if (skin && !shape) el.setAttribute('skin', skin);
   if (color) el.setAttribute('color', color);
   if (eyeColor) el.setAttribute('eye-color', eyeColor);
   if (eyeStyle) el.setAttribute('eye-style', eyeStyle);
@@ -39,6 +41,23 @@ export async function captureSkin(skin, roundness = 50, { color = null, eyeColor
   // The square-to-round head shape is part of what gets painted.
   el.setHeadRoundness?.(roundness);
   const root = el.shadowRoot;
+  if (shape?.points?.length) {
+    // The face's own outline (not flattened again) and its eye placement.
+    el._headFlattenedR32 = true;
+    el._baseHeadPoints = shape.points.map(p => ({ x: p.x, y: p.y }));
+    el._baseHeadPathD = el._pointsToPath(el._baseHeadPoints);
+    el._headShape.setAttribute('d', el._baseHeadPathD);
+    if (shape.eyeTransform) {
+      const left = root.getElementById('leftEye'), right = root.getElementById('rightEye');
+      const wrap = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      wrap.id = 'shapeEyes'; wrap.setAttribute('transform', shape.eyeTransform);
+      left.parentElement.insertBefore(wrap, left); wrap.append(left, right);
+    }
+    if (shape.antennaDy) el._shapeAntennaDy = shape.antennaDy;
+    // eye styles (cat pupils, slanted alien eyes) on the hidden copy too
+    shape.decorate?.(el);
+    if (skin) el.setAttribute('skin', skin);
+  }
   // Painters are preloaded by the page, so a skin is usually in place within a
   // frame or two; check every frame instead of waiting a fixed time.
   for (let i = 0; i < 120; i++) {
@@ -54,6 +73,8 @@ export async function captureSkin(skin, roundness = 50, { color = null, eyeColor
   for (let i = 0; i < 2; i++) await new Promise(r => requestAnimationFrame(r));
   const styles = [...root.querySelectorAll('style')].map(s => s.textContent).join('\n');
   const svg = root.querySelector('svg').cloneNode(true);
+  // Paint a skin uses only in the 3D view (the terminal skins' lined eyes).
+  for (const n of svg.querySelectorAll('[data-skin-3d-fill]')) n.style.setProperty('fill', n.getAttribute('data-skin-3d-fill'));
   const vars = [...el.style].filter(p => p.startsWith('--')).map(p => [p, el.style.getPropertyValue(p)]);
   el.remove();
   // Freeze the neutral pose: no blink, no look offset, no idle sway.
@@ -61,6 +82,11 @@ export async function captureSkin(skin, roundness = 50, { color = null, eyeColor
     const n = svg.querySelector('#' + id); n?.removeAttribute('transform'); n?.removeAttribute('style');
   }
   for (const [id, x, y] of EYES) svg.querySelector('#' + id)?.setAttribute('transform', `translate(${x} ${y})`);
+  // the eye plates add the shape's eye placement
+  // themselves (syncEyes), and the merged-eye plate (love, listening, the
+  // spin) expects the official structure: unwrap the eyes again.
+  const shapeEyes = svg.querySelector('#shapeEyes');
+  if (shapeEyes) { shapeEyes.replaceWith(...shapeEyes.childNodes); }
   const eyeLids = { Top: -96, Bottom: 36 };
   for (const side of ['left', 'right']) for (const [k, y] of Object.entries(eyeLids)) { const n = svg.querySelector(`#${side}${k}`); n?.setAttribute('y', y); n?.setAttribute('height', 60); n?.setAttribute('transform', `rotate(0 0 ${k === 'Top' ? -36 : 36})`); }
   return { styles, svg, vars };
@@ -177,18 +203,31 @@ ${pairStyles}
     if (box) { const [x, y, w, h] = box; svg.setAttribute('viewBox', box.join(' ')); Object.assign(d.style, { left: x * u + 'px', top: y * u + 'px', width: w * u + 'px', height: h * u + 'px' }); }
     if (transform) d.style.transform = transform; d.append(svg); if (!SKIP.includes(kind || 'x')) head.append(d); return d;
   };
-  const scaleAt = z => Math.sqrt(Math.max(0, 1 - (z / depth) ** 2));
+  // Body profile: 2 = the official dome (sqrt). A larger
+  // value keeps the cross sections full size for longer (a flatter, slab-like
+  // body), so straight edges do not bulge like a pillow when the head turns.
+  // Read from the face's data-slab.
+  const slab = Math.max(2, Number(host.getRootNode?.()?.host?.dataset?.slab) || 2);
+  // The face plate sits at the plane where the official dome is widest on
+  // camera; it keeps the official size there (else a flatter body would draw
+  // the head bigger than the flat view), and the flatter profile is scaled to
+  // match at that plane.
+  const domeAt = z => Math.sqrt(Math.max(0, 1 - (z / depth) ** 2)), slabAt = z => Math.pow(Math.max(0, 1 - Math.abs(z / depth) ** slab), 1 / slab);
+  const frontZ = depth * depth / D, slabFit = domeAt(frontZ) / (slabAt(frontZ) || 1);
+  const scaleAt = z => slabAt(z) * slabFit;
 
   // 1) Side wall. Instead of a stack of composited slices, one flat SVG path
   // behind the head: each frame the silhouette of a few cross sections is
   // projected with the same camera and wrapped in a hull. A few hundred
   // points of maths and one small repaint, rather than ten moving layers.
   const front = depth * depth / D; // plane where the dome silhouette is widest on camera
-  const tones = (Array.isArray(sideColors) ? sideColors : [sideColors]).map(hex).filter(Boolean);
-  if (!tones.length) tones.push([8, 9, 11]);
+  // A tone is a colour, or { color, opacity } for see-through glass.
+  const tones = (Array.isArray(sideColors) ? sideColors : [sideColors])
+    .map(t => typeof t === 'string' ? { c: hex(t), o: 1 } : { c: hex(t?.color), o: t?.opacity ?? 1 }).filter(t => t.c);
+  if (!tones.length) tones.push({ c: [8, 9, 11], o: 1 });
   const wall = document.createElementNS(NS, 'svg');
   wall.setAttribute('viewBox', '0 0 240 240'); wall.setAttribute('class', 'wall');
-  wall.innerHTML = `<defs><linearGradient id="wall-paint" x1="0" y1="0" x2=".35" y2="1">${tones.map((c, n) => `<stop offset="${tones.length > 1 ? n / (tones.length - 1) : 0}" stop-color="${css(c.map(v => v * .8))}"/>`).join('')}</linearGradient></defs><path fill="url(#wall-paint)"/>`;
+  wall.innerHTML = `<defs><linearGradient id="wall-paint" x1="0" y1="0" x2=".35" y2="1">${tones.map(({ c, o }, n) => `<stop offset="${tones.length > 1 ? n / (tones.length - 1) : 0}" stop-color="${css(c.map(v => v * .8))}"${o < 1 ? ` stop-opacity="${+o.toFixed(3)}"` : ''}/>`).join('')}</linearGradient></defs><path fill="url(#wall-paint)"/>`;
   root.querySelector('.scene').prepend(wall);
   const wallPath = wall.querySelector('path');
   const sectionCount = Math.max(2, Math.min(slices, 5)), sections = Array.from({ length: sectionCount }, (_, i) => front - (front + depth * .92) * i / (sectionCount - 1));
@@ -207,7 +246,15 @@ ${pairStyles}
     if (!wallCache || wallCache.src !== wallOutline) {
       const pts = [];
       for (const z of sections) { const sc = scaleAt(z); for (let i = 0; i < wallOutline.length; i += 2) pts.push(wallOutline[i][0] * sc, wallOutline[i][1] * sc, z); }
-      wallCache = { src: wallOutline, pts: new Float64Array(pts) };
+      // a concave outline (flower) cannot be wrapped in
+      // a convex hull: the notches would be filled. Remember whether it is.
+      let pos = 0, neg = 0;
+      for (let i = 0; i < wallOutline.length; i++) {
+        const A = wallOutline[i], B = wallOutline[(i + 1) % wallOutline.length], C = wallOutline[(i + 2) % wallOutline.length];
+        const cr = (B[0] - A[0]) * (C[1] - B[1]) - (B[1] - A[1]) * (C[0] - B[0]);
+        if (cr > 1e-3) pos++; else if (cr < -1e-3) neg++;
+      }
+      wallCache = { src: wallOutline, pts: new Float64Array(pts), concave: Math.min(pos, neg) > 2, per: Math.ceil(wallOutline.length / 2) };
     }
     const r = Math.PI / 180, cY = Math.cos(Y * r), sY = Math.sin(Y * r), cP = Math.cos(P * r), sP = Math.sin(P * r), a = wallCache.pts, pts = [];
     for (let i = 0; i < a.length; i += 3) {
@@ -215,6 +262,22 @@ ${pairStyles}
       const x1 = x0 * cY + z0 * sY, z1 = -x0 * sY + z0 * cY, y2 = y0 * cP - z1 * sP, z2 = y0 * sP + z1 * cP;
       const xa = x1 * zoom, ya = y2 * zoom, f = D / (D - z2);
       pts.push([120 + (hm[0] * xa + hm[2] * ya + hm[4]) * f, 120 + (hm[1] * xa + hm[3] * ya + hm[5]) * f]);
+    }
+    if (wallCache.concave) {
+      // Concave: the union of every cross section and
+      // of the strips joining neighbouring sections, all wound the same way
+      // so the nonzero fill joins them without holes.
+      const M = wallCache.per, S = pts.length / M, f1 = v => Math.round(v * 10) / 10;
+      const ring = list => { let ar = 0; for (let i = 0; i < list.length; i++) { const A = list[i], B = list[(i + 1) % list.length]; ar += A[0] * B[1] - B[0] * A[1]; } if (ar < 0) list.reverse(); return 'M' + list.map(q => f1(q[0]) + ' ' + f1(q[1])).join('L') + 'Z'; };
+      let d = '';
+      for (let k = 0; k < S; k++) d += ring(pts.slice(k * M, k * M + M));
+      for (let k = 0; k + 1 < S; k++) for (let i = 0; i < M; i++) {
+        const j = (i + 1) % M;
+        d += ring([pts[k * M + i], pts[k * M + j], pts[(k + 1) * M + j], pts[(k + 1) * M + i]]);
+      }
+      if (plain && wallMemo.size < 4000) wallMemo.set(memoKey, d);
+      if (d !== lastWallD) { wallPath.setAttribute('d', d); lastWallD = d; }
+      return;
     }
     // Convex hull (the body is convex): always the true outer silhouette.
     pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
@@ -237,7 +300,9 @@ ${pairStyles}
     for (const id of ['leftEye', 'rightEye']) { const n = face.querySelector('#' + id); n?.removeAttribute('id'); n?.replaceChildren(); }
     eyesHolder?.style.setProperty('display', 'none');
   }
-  layer(face, `translateZ(${front * u}px) scale(${scaleAt(front)})`, 'face');
+  // a wide head (pill, diamond) pulled out by a drag or
+  // a sneeze reaches past the 240 box: the face plate must not be cut there.
+  layer(face, `translateZ(${front * u}px) scale(${scaleAt(front)})`, 'face').style.overflow = 'visible';
 
   // 2b) Highlights stay painted on the face exactly as the skin draws them.
   // During a drag or antenna tug they are nudged along with the bent outline
@@ -457,7 +522,8 @@ ${pairStyles}
     const look = brain._look || { x: 0, y: 0 };
     // Skip the copy entirely on frames where the official eyes did not change.
     const R = roundR();
-    let sig = R + ',' + look.x.toFixed(2) + ',' + look.y.toFixed(2);
+    let sig = R + ',' + look.x.toFixed(2) + ',' + look.y.toFixed(2) + (r.getElementById('shapeEyes')?.getAttribute('transform') || '')
+      + (r.getElementById('leftEyeStyle')?.getAttribute('transform') || '');
     for (const side of ['left', 'right']) {
       sig += r.getElementById(side + 'Eye')?.getAttribute('transform');
       const b = r.getElementById(side + 'Base'), t = r.getElementById(side + 'Top'), bo = r.getElementById(side + 'Bottom'), ib = r.getElementById(side + 'InputBase');
@@ -474,9 +540,20 @@ ${pairStyles}
         const a = from[k], b = copy.parts[k]; if (!a || !b) continue;
         for (const name of attrs) { const v = a.getAttribute(name); if (v !== null && v !== b.getAttribute(name)) b.setAttribute(name, v); else if (v === null && name === 'data-shape' && b.hasAttribute(name)) b.removeAttribute(name); }
       }
+      // eye style (alien tilt), changed every frame by the page
+      { const st = r.getElementById(eye.side + 'EyeStyle');
+        for (const copy of eye.copies) {
+          const cs = copy.svg.querySelector(`[id$="${eye.side}EyeStyle"]`);
+          const t = st?.getAttribute('transform'); if (cs && cs.getAttribute('transform') !== t) { if (t) cs.setAttribute('transform', t); else cs.removeAttribute('transform'); }
+        } }
       // The whole eye transform (position, tilt, scale: hearts, orbits, nods),
       // minus the look, which the 3D placement turns into gaze instead.
-      const src = r.getElementById(eye.side + 'Eye'), m = matrixOf(src);
+      const src = r.getElementById(eye.side + 'Eye');
+      let m = matrixOf(src);
+      // a head shape may move / scale both eyes with a
+      // wrapper group (#shapeEyes): the 3D plates follow it too.
+      const wrapM = src?.parentElement?.id === 'shapeEyes' ? matrixOf(src.parentElement) : null;
+      if (m && wrapM) m = wrapM.multiply(m);
       if (m) { eye.off = [m.e - eye.ex - look.x, m.f - eye.ey - look.y]; eye.lin = [m.a, m.b, m.c, m.d]; }
       // The random reels roll the eye inside its group (its centre's cx/cy
       // move, up to the head's top and bottom edges). The plate only shows a
@@ -512,7 +589,8 @@ ${pairStyles}
         const a = from[k], b = parts[k]; if (!a || !b) continue;
         for (const name of attrs) { const v = a.getAttribute(name); if (v !== null && v !== b.getAttribute(name)) b.setAttribute(name, v); else if (v === null && name === 'data-shape' && b.hasAttribute(name)) b.removeAttribute(name); }
       }
-      const t = `translate(${(-look.x).toFixed(2)} ${(-look.y).toFixed(2)}) ${r.getElementById(side + 'Eye')?.getAttribute('transform') || ''}`;
+      // the shape's eye placement (#shapeEyes) goes outermost.
+      const t = `${r.getElementById('shapeEyes')?.getAttribute('transform') || ''} translate(${(-look.x).toFixed(2)} ${(-look.y).toFixed(2)}) ${r.getElementById(side + 'Eye')?.getAttribute('transform') || ''}`.trim();
       if (parts.group && parts.group.getAttribute('transform') !== t) parts.group.setAttribute('transform', t);
       const m = pair.sides.find(x => x.side === side).m;
       if (m.group && m.group.getAttribute('transform') !== t) m.group.setAttribute('transform', t);
@@ -680,17 +758,19 @@ ${pairStyles}
   // overlapping holes (a heart, the cursor forming) simply add up.
   const cuts = [...root.querySelectorAll('.cut')], probe = root.querySelector('.probe path');
   const sampled = new Map();
+  // Points per hole outline: 48 showed corners on a big (zoomed) face, 2026-12-10.
+  const SEG = 160;
   const sampleD = d => {
     let pts = sampled.get(d); if (pts) return pts;
     probe.setAttribute('d', d); const L = probe.getTotalLength(); pts = [];
-    for (let i = 0; i < 64; i++) { const q = probe.getPointAtLength(L * i / 64); pts.push([q.x, q.y]); }
+    for (let i = 0; i < SEG; i++) { const q = probe.getPointAtLength(L * i / SEG); pts.push([q.x, q.y]); }
     if (sampled.size > 300) sampled.clear(); sampled.set(d, pts); return pts;
   };
   const num = (el, a, dflt = 0) => { const v = el?.getAttribute(a); return v == null || v === '' ? dflt : +v; };
-  const ring = (cx, cy, rx, ry) => Array.from({ length: 48 }, (_, i) => { const t = i / 48 * Math.PI * 2; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; });
+  const ring = (cx, cy, rx, ry) => Array.from({ length: SEG }, (_, i) => { const t = i / SEG * Math.PI * 2; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; });
   const roundRect = (x, y, w, h, r) => { r = Math.max(0, Math.min(r, w / 2, h / 2)); const p = [];
     for (const [cx, cy, a0] of [[x + w - r, y + r, -90], [x + w - r, y + h - r, 0], [x + r, y + h - r, 90], [x + r, y + r, 180]])
-      for (let i = 0; i <= 6; i++) { const a = (a0 + 15 * i) * Math.PI / 180; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+      for (let i = 0; i <= 18; i++) { const a = (a0 + 5 * i) * Math.PI / 180; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
     return p; };
   // One eye's visible outline in its own group's units: [eye shape, typing cursor].
   const outlines = (r, side) => {
@@ -698,7 +778,12 @@ ${pairStyles}
     if (base && num(base, 'opacity', 1) > .01) {
       const id = base.getAttribute('clip-path')?.match(/#([^)"']+)/)?.[1], d = id && r.getElementById(id)?.querySelector('path')?.getAttribute('d');
       const rx = num(base, 'rx'), ry = num(base, 'ry');
-      a = d ? sampleD(d) : rx > .05 && ry > .05 ? ring(num(base, 'cx'), num(base, 'cy'), rx, ry) : null;
+      // The random reels move the eye with cx / cy, but in 3D that move is already
+      // in the plate's placement (the plate copies are reset to 0 there), so the
+      // hole must not add it again: it travelled twice as far, out to the head's
+      // edge, while the eye stayed in the middle (2026-12-10).
+      const rolled = !!brain?._randomFx;
+      a = d ? sampleD(d) : rx > .05 && ry > .05 ? ring(rolled ? 0 : num(base, 'cx'), rolled ? 0 : num(base, 'cy'), rx, ry) : null;
       const m = a ? matrixOf(base) : null;
       if (m) a = a.map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
     }
@@ -714,7 +799,7 @@ ${pairStyles}
     const r = brain.shadowRoot, c0 = size / 2;
     const H = new DOMMatrix().translate(c0, c0).multiply(new DOMMatrix(head.style.transform || 'matrix(1,0,0,1,0,0)')).translate(-c0, -c0);
     const P = new DOMMatrix().translate(c0, c0).multiply(new DOMMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, -1 / (D * u), 0, 0, 0, 1])).translate(-c0, -c0);
-    const PH = P.multiply(H), big = size * 2, f = v => (Math.round(v * 10) / 10);
+    const PH = P.multiply(H), big = size * 2, f = v => (Math.round(v * 100) / 100);
     ['left', 'right'].forEach((side, i) => {
       const eye = eyes[i], copy = eye.copies[0];
       // The plate this eye is drawn on: its own, or the shared one of the pair.
@@ -768,14 +853,17 @@ ${pairStyles}
   // told where the light is; whenever its light moves, the light-driven
   // definitions (gradient centres, shadow offsets, stops) are copied onto the
   // face plate. Nothing is copied while the light rests.
-  const LIGHT_ATTRS = ['cx', 'cy', 'fx', 'fy', 'r', 'x1', 'x2', 'y1', 'y2', 'dx', 'dy', 'gradientTransform', 'offset', 'stop-color', 'stop-opacity', 'opacity', 'transform'];
-  let lightPairs = null, lastLight = '', pairsFor, lightSeen = 0;
+  const LIGHT_ATTRS = ['cx', 'cy', 'fx', 'fy', 'r', 'x1', 'x2', 'y1', 'y2', 'dx', 'dy', 'gradientTransform', 'offset', 'stop-color', 'stop-opacity', 'opacity', 'transform', 'fill-opacity', 'display'];
+  let lightPairs = null, lastLight = '', pairsFor, lightSeen = 0, settle = 0;
   const lightTargets = [[face, ''], ...eyes.flatMap(e => e.copies.map(c => [c.svg, c.pre])), [pairSvg, 'pair-']];
   const syncLight = b => {
     const L = b._skinLight; if (!L) return;
     // Rebuild the pairing once the brain has put on (or changed) its skin.
     if (b._skinShown !== pairsFor) { pairsFor = b._skinShown; lightPairs = null; lastLight = ''; lightSeen = 0; }
-    const key = L.x.toFixed(3) + ',' + L.y.toFixed(3); if (key === lastLight) return; lastLight = key;
+    // Some skins finish a light move a moment later (the glitter flakes are
+    // drawn at most every 40 ms), so copy for a few more frames after it rests.
+    const key = L.x.toFixed(3) + ',' + L.y.toFixed(3), moved = key !== lastLight;
+    if (moved) { lastLight = key; settle = 6; } else if (settle > 0) settle--; else return;
     if (!lightPairs) {
       lightPairs = []; lightSeen = 0;
       const bd = b.shadowRoot?.querySelector('svg defs'); if (!bd) return;
@@ -794,9 +882,9 @@ ${pairStyles}
     }
     // Watch everything for the first light moves, then keep only the
     // definitions that actually change with the light.
-    lightSeen++;
+    if (moved) lightSeen++;
     for (const pair of lightPairs) for (const name of LIGHT_ATTRS) { const v = pair[0].getAttribute(name); if (v !== null && v !== pair[1].getAttribute(name)) { pair[1].setAttribute(name, v); pair.live = true; } }
-    if (lightSeen === 12) lightPairs = lightPairs.filter(p => p.live);
+    if (moved && lightSeen === 12) lightPairs = lightPairs.filter(p => p.live);
   };
   // Screen position (240 units) of the antenna ball as last drawn.
   const ballScreen = () => {

@@ -16,6 +16,8 @@ enum class Action : uint8_t {
   // 0.2: the voice kit's listening and speaking (thinking is WaitingBloom /
   // WaitingCross or any other wait).
   Listening, Speaking,
+  // 0.2.3: the Web avatar's 0.10 expressions.
+  FlyLeft, FlyRight, FlyUp, FlyDown, Sneeze, PuppyEyes, Doze, Beat,
   Count // Append new actions to preserve existing numeric IDs.
 };
 
@@ -97,7 +99,7 @@ class Eyes {
   size_t bufferSize() const { return bytes_; }
   static const char* actionName(Action action);
   static bool parseAction(const char* name, Action& result);
-  static const char* version() { return "0.2.2"; }
+  static const char* version() { return "0.2.3"; }
   // Lid corners rounded like the Web avatar (on by default); false keeps
   // the straight lid cuts (the Web eye-style="sharp").
   void setRoundEyes(bool on) { roundEyes_ = on; force_ = true; }

@@ -8,20 +8,20 @@
 
 [English](https://github.com/CX-ArtLab/boopface/blob/main/README.md) | [简体中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-CN.md) | [Español](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.es.md) | [Русский](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ru.md) | [Français](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.fr.md) | [Português](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.pt.md) | [Deutsch](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.de.md) | [日本語](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ja.md) | [한국어](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ko.md) | [繁體中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-TW.md)
 
-![Version](https://img.shields.io/badge/version-v0.9.2-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
+![Version](https://img.shields.io/badge/version-v0.10.0-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
 
 ![Vanilla JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000) ![Web Component](https://img.shields.io/badge/Web-Native%20Component-5A67D8?style=flat-square) ![SVG](https://img.shields.io/badge/Rendering-SVG-FFB13B?style=flat-square&logo=svg&logoColor=000) ![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-2EA44F?style=flat-square) ![Embedded](https://img.shields.io/badge/Embedded-ESP32%20%7C%20STM32%20%7C%20Pico-E7352C?style=flat-square&logo=espressif&logoColor=white)
 
-BoopFace は、AI ボット、エージェント、インタラクティブなアプリのための軽量で表情豊かなロボットアバターコンポーネントです。考え中、待機、完了、エラー。エージェントのどの状態も表情ひとつで伝えられます。
+BoopFace は、AI ボット、エージェント、インタラクティブなアプリのための軽量で表情豊かなロボットアバターコンポーネントです。エージェントのどの状態も表情ひとつで伝えられます。
 
-AI アシスタントやエージェントの顔とステータス表示に使えます。ChatGPT、Claude、Gemini のようなチャットアシスタント、Codex、Claude Code、Cursor のようなコーディングエージェント、さまざまなパーソナルエージェントに。デスクトップの相棒、バーチャルペット、デジタルマスコット、チャットボットのアバターにも向いています。
+AI アシスタントやエージェントの顔とステータス表示に使えます。チャットアシスタント、コーディングエージェント、さまざまなパーソナルエージェントに。デスクトップのお供、バーチャルペット、デジタルマスコット、チャットボットのアバターにも向いています。
 
-SVG と素の JavaScript で作られたネイティブ Web Component。ランタイム依存ゼロ、MIT ライセンス。平面表示のほか、本当に向きを変える立体の頭にも切り替えられます。188 種類のスキンもすぐに着せ替えられます。
+SVG と素の JavaScript で作られたネイティブ Web Component。ランタイム依存ゼロ、MIT ライセンス。平面表示のほか、本当に向きを変える立体の頭にも切り替えられます。頭の形は 22 種類、スキンは 268 種類。
 
 https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
 
 <p align="center">
-  <a href="#クイックスタート">クイックスタート</a> · <a href="#表情">表情</a> · <a href="#設定">設定</a> · <a href="#立体表示と目">立体表示と目</a> · <a href="#スキン">スキン</a> · <a href="#ai-と接続">AI と接続</a> · <a href="#音声会話">音声会話</a> · <a href="#react-と-vue">React と Vue</a> · <a href="#boopface-embedded">組み込み版</a>
+  <a href="#クイックスタート">クイックスタート</a> · <a href="#表情">表情</a> · <a href="#設定">設定</a> · <a href="#立体表示と目">立体表示と目</a> · <a href="#頭の形">頭の形</a> · <a href="#スキン">スキン</a> · <a href="#ai-と接続">AI と接続</a> · <a href="#音声会話">音声会話</a> · <a href="#react-と-vue">React と Vue</a> · <a href="#boopface-embedded">組み込み版</a>
 </p>
 
 <p align="center">
@@ -64,16 +64,15 @@ https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
 </p>
 
-## 0.9 の更新内容
+## 0.10 の更新内容
 
-- BoopFace が立体に進化。[詳しく](#立体表示と目)
-- 15 の新しい表情と音声会話キット。[詳しく](#表情)
-- なでる反応を追加：おでこの上でポインターを小刻みに動かすだけ。[詳しく](#立体表示と目)
-- AI 会話の接続を更新。[詳しく](#ai-と接続)
-- オンラインデモを全面リニューアル：[BoopFace Studio](https://boopface.com/demo/?lang=ja)
-- 組み込み版 0.2：新しい表情に対応。0.2.2 からは待機中に自分であたりを見回します。[詳しく](#boopface-embedded)
+- 新機能：頭の形を 19 種類追加。より多くの場面で使えます。 [詳しく](#頭の形)
+- 新しい表情：8 つの表情を追加。 [詳しく](#表情)
+- 新しいスキン：80 種類を追加し、全 268 種類に。 [詳しく](#スキン)
+- 音声エフェクト：カラフルエフェクトを追加、配色は 8 種類。 [詳しく](#音声会話)
+- 組み込み版 0.2.3：8 つの新しい表情を追加。 [詳しく](#boopface-embedded)
 
-詳細は [CHANGELOG](../CHANGELOG.md) をご覧ください。
+0.9 では立体の頭、音声会話キット、なでる反応が加わりました。詳細は [CHANGELOG](../CHANGELOG.md) をご覧ください。
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -83,11 +82,11 @@ https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
 
 - ネイティブ Web Component、SVG 描画 + 素の JavaScript、ランタイム依存ゼロ、どのフレームワークでも使える
 - 感情を表現できるアバターコンポーネント。さまざまな状態にそれぞれの表情で応える
-- 30 種類以上の表情で、生きているような存在感
+- 40 種類以上の表情で、生きているような存在感
 - インタラクティブ：目がポインターを追い、ドラッグ、つぶす、押す、アンテナを引く、なでるのすべてに反応
-- 平面と立体の 2 スタイルで用途に合わせられ、188 種類のスキンをいつでも着せ替え
+- 平面と立体の 2 スタイル、22 種類の頭の形、268 種類のスキンをいつでも着せ替え
 - AI ストリームのイベントがそのまま表情を動かす（AG-UI、OpenAI、Anthropic、Vercel AI SDK）。音声会話にも対応
-- 軽量：ライト版は約 92 KB
+- 軽量：ライト版は約 98 KB
 - BoopFace Embedded 組み込み版：同じ表情が開発ボードの画面でも動く（ESP32、STM32、Raspberry Pi Pico）
 
 <p align="center">
@@ -121,11 +120,11 @@ npm を使わない場合：[最新リリース](https://github.com/CX-ArtLab/bo
 
 | ビルド | サイズ |
 | --- | --- |
-| ライト版 `import 'boopface/lite'`、スキンなし | 約 92 KB |
-| フル版、ページでスキン未使用 | 約 104 KB |
-| フル版、スキン使用 | 約 161 KB（スキンのコードは初めて使うときに読み込み） |
+| ライト版 `import 'boopface/lite'`、スキンなし | 約 98 KB |
+| フル版、ページでスキン未使用 | 約 114 KB |
+| フル版、スキン使用 | 約 209 KB（スキンのコードは初めて使うときに読み込み） |
 
-立体に切り替えると、さらに約 19 KB を読み込みます。
+立体に切り替えるとさらに約 24 KB、頭の形を使うとさらに約 12 KB を読み込みます。
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -139,41 +138,48 @@ avatar.startWaiting();    // stopWaiting() か別の表情まで待機を続け�
 avatar.reset();           // 待機に戻る
 ```
 
-| アクション | 見た目 | 向いている場面 |
-| --- | --- | --- |
-| `idle` | まばたきし、あたりを見回す | デフォルト状態 |
-| `bored` | ゆっくり左右を見る | しばらく何も起きていない |
-| `waiting-spin` | 目が左右に回る | 返信待ち（デフォルト） |
-| `waiting-wrap` | 目が片側から出て反対側から戻る | 返信待ち |
-| `waiting-wave` | 目が交互に上下に揺れる | 返信待ち |
-| `waiting-bloom` | 交差した 2 つの楕円が花のように呼吸して回る | 返答待ち。音声会話のために作られた形 |
-| `waiting-cross` | 交差した 2 つの楕円が × の形で止まり、4 分の 1 回転ずつ回って細い・太いが入れ替わる | 返信待ち。音声対話にも |
-| `shape-wait` | 両目がひとつの形になり、円と角丸の四角に交互に変わる | 返信待ち |
-| `input` | 目が点滅する入力カーソルになる | ユーザーが入力中 |
-| `listening` | 両目がひとつの丸い目に合わさり、声に合わせてふくらむ | 音声会話：ユーザーが話している |
-| `speaking` | 目が 2 つに戻り、返答に合わせて伸び縮みする | 音声会話：AI が答えている |
-| `affirm` | うなずく | 了解・確認 |
-| `success` | うれしそうな笑顔の目 | タスク完了 |
-| `failure` | 頭と目が下がる | タスクや接続の失敗 |
-| `wary` | 首をかしげ、上下に見定める | ユーザーの確認が必要な操作 |
-| `inspect` | 目を細めて上下にスキャンする | 内容の確認・レビュー |
-| `observe` | 目を大きく開き、身を乗り出して見回す | じっくり見る、読み取る |
-| `think` | 上を見上げ、ゆっくり反対側へ向く | 答える前に考える |
-| `ponder` | 下を向き、左右を見てから顔を上げる | じっくり検討する |
-| `bow` | 深くうなずき、少し止まってから戻る | お礼、お詫び、あいさつ |
-| `angry` | 目を伏せてにらむ | コンテンツがブロックされた |
-| `refuse` | 首を横に振る | できない、またはしない依頼 |
-| `shake` | 先に目がそらされ、頭がそれに続く | 同意しない、見たくない |
-| `surprise` | 目を大きく見開く | 予想外のこと |
-| `love` | 両目が鼓動するハートになる | 感謝・好意 |
-| `wink` | 首をかしげてウインク | あいさつ、冗談 |
-| `smug` | 目を細め、上と左右を見る | 得意げ、いたずらっぽく |
-| `bounce` | ボールのように弾む | うれしい、お祝い |
-| `smug-bounce` | 笑顔で 2 回弾み、左右に首をかしげる | ちょっと得意 |
-| `dizzy` | 両目が逆向きに回り、片方は大きく片方は小さい | 目が回る、情報が多すぎる |
-| `random` | 目がスロットのリールのように回る | ランダムな選択、遊び心 |
-| `sleep` | 目を閉じて眠る | 長時間操作がない |
-| `wake` | 目を開けて起きる | 操作が再開した |
+それぞれの表情の動きは [Studio](https://boopface.com/demo/?lang=ja) で確認できます。
+
+| アクション | 向いている場面 |
+| --- | --- |
+| `idle` | デフォルト状態 |
+| `bored` | しばらく何も起きていない |
+| `waiting-spin` | 返信待ち（デフォルト） |
+| `waiting-wrap` | 返信待ち |
+| `waiting-wave` | 返信待ち |
+| `waiting-bloom` | 返答待ち。音声会話のために作られた形 |
+| `waiting-cross` | 返信待ち。音声対話にも |
+| `shape-wait` | 返信待ち |
+| `input` | ユーザーが入力中 |
+| `listening` | 音声会話：ユーザーが話している |
+| `speaking` | 音声会話：AI が答えている |
+| `affirm` | 了解・確認 |
+| `success` | タスク完了 |
+| `failure` | タスクや接続の失敗 |
+| `wary` | ユーザーの確認が必要な操作 |
+| `inspect` | 内容の確認・レビュー |
+| `observe` | じっくり見る、読み取る |
+| `think` | 答える前に考える |
+| `ponder` | じっくり検討する |
+| `bow` | お礼、お詫び、あいさつ |
+| `angry` | コンテンツがブロックされた |
+| `refuse` | できない、またはしない依頼 |
+| `shake` | 同意しない、見たくない |
+| `surprise` | 予想外のこと |
+| `love` | 感謝・好意 |
+| `wink` | あいさつ、冗談 |
+| `smug` | 得意げ、いたずらっぽく |
+| `bounce` | うれしい、お祝い |
+| `smug-bounce` | ちょっと得意 |
+| `dizzy` | 目が回る、情報が多すぎる |
+| `random` | ランダムな選択、遊び心 |
+| `sleep` | 長時間操作がない |
+| `wake` | 操作が再開した |
+| `fly-left` / `fly-right` / `fly-up` / `fly-down` | 送信、出発、切り替え |
+| `sneeze` | ちょっとした笑い、ハプニング |
+| `puppy-eyes` | お願い、甘える |
+| `doze` | 眠い、待ちくたびれた |
+| `beat` | 音楽を聴く、ご機嫌 |
 
 待機スタイル：`startWaiting({ variant: 'spin' | 'wrap' | 'wave' | 'bloom' | 'cross' })`。0.5 の旧アクション名は 1.0 まで使えます。[移行表](../CHANGELOG.md#upgrading-from-05x)をご覧ください。
 
@@ -227,8 +233,37 @@ try {
 - **立体**：`view="3d"` で頭に厚みと曲面が生まれ、本当にポインターの方を向き、向き終わると小さく弾んで止まります。すべての表情、スキン、色はそのまま使えます。立体のコードは初めて 3D にしたときに読み込まれます。
 - **表情とともに頭が動く**：頭が目と一緒に向きを変え、うなずき、跳ねます。`motion="reduce"` では静止します。
 - **丸い目**：細めた目やまばたきなどの細いすき間は両端が丸くなります。`eye-style="sharp"` で直角の切り口に戻ります。
-- **目の色**：`eye-color` は単色のアバターと 131 種類のスキンで使えます。残り 57 種類のスキンは質感のある目のままです（`SKINS[番号].eyeColor` で確認できます）。`transparent` はすべてのスキンで使えます。
+- **目の色**：`eye-color` は単色のアバターと 125 種類のスキンで使えます。残り 143 種類のスキンは質感のある目のままです（`SKINS[番号].eyeColor` で確認できます）。`transparent` はすべてのスキンで使えます。
 - **インタラクション**：目がポインターを追います。頭をドラッグするとゼリーのように変形し、中心を押すとつぶれ、アンテナは引っぱると弾んで戻ります。おでこの上でポインターを何度か動かすと、目を閉じてすり寄ってきます。
+
+<p align="center">
+  <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
+</p>
+
+## 頭の形
+
+頭の形は 22 種類（0.10 で 19 種類追加）：オリジナルの四角・標準・丸の 3 種類、花びら 4〜8 枚の花 5 種類、3〜6 辺の多角形 4 種類、そのほか 10 種類。どの形にも専用の立体の厚みがあり、すべての表情、スキン、操作がそのまま使えます。
+
+```html
+<boop-face head-shape="cloud"></boop-face>
+```
+
+```js
+avatar.setHeadShape('cloud');
+avatar.setHeadShape('flower', { petals: 6 }); // 花：花びら 4〜8 枚
+avatar.setHeadShape('polygon', { sides: 3 }); // 多角形：3〜6 辺
+avatar.setHeadShape('original');              // 元の頭に戻す
+```
+
+| 名前 | 形 | 名前 | 形 | 名前 | 形 |
+| --- | --- | --- | --- | --- | --- |
+| `original` | オリジナル（`setHeadRoundness()` で四角〜丸） | `flower` | 花 | `polygon` | 多角形 |
+| `pillow` | まくら | `cloud` | 雲 | `ghost` | おばけ |
+| `bot` | フラットロボット | `fire` | 炎 | `cat` | ネコ |
+| `water` | 水 | `alien` | エイリアン | `helmet` | ヘルメット |
+| `retro-bot` | レトロロボット |  |  |  |  |
+
+アンテナが付くのは `original`、`bot`、`retro-bot` だけです。フル版でもライト版でも使え、形のコードは初めて使うときに読み込みます。`HEAD_SHAPES` ですべての名前を取得できます。
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -236,7 +271,7 @@ try {
 
 ## スキン
 
-17 シリーズ 188 種類のスキン。光がポインターを追い、すべて純粋な SVG です。番号は永久に変わりません。先頭がシリーズ番号、下 2 桁がシリーズ内の番号です（305 = シリーズ 3 の 5 番目）。
+22 シリーズ 268 種類のスキン。光がポインターを追い、すべて純粋な SVG です。番号は永久に変わりません。先頭がシリーズ番号、下 2 桁がシリーズ内の番号です（305 = シリーズ 3 の 5 番目）。
 
 ```html
 <boop-face skin="301"></boop-face>
@@ -252,11 +287,15 @@ avatar.setSkin(null); // 単色に戻す
 | シリーズ | 番号 | シリーズ | 番号 | シリーズ | 番号 |
 | --- | --- | --- | --- | --- | --- |
 | グレーズ | 101–106 | アイスガラス | 201–206 | グミ | 301–312 |
-| キャンディガラス | 401–406 | アクリル | 501–512 | ゼリー | 601–612 |
+| キャンディガラス | 401–406 | アクリル | 501–512 | ゼリー | 601–616 |
 | グラデーション | 701–712 | すりガラス | 801–806 | メタル | 901–930 |
 | 宝石と陶磁器 | 1001–1012 | 木 | 1101–1106 | ボール | 1201–1210 |
-| 透明・きらめき | 1301–1305 | 布と革 | 1401–1412 | スイーツとフルーツ | 1501–1512 |
-| 自然 | 1601–1612 | 柄とテック | 1701–1717 |  |  |
+| 透明・きらめき | 1301–1305 | 布と革 | 1401–1412 | スイーツとフルーツ | 1501–1526 |
+| 自然 | 1601–1612 | 柄とテック | 1701–1717 | グリッターガラス ✨ | 1801–1810 |
+| ハードウェア ✨ | 1901–1924 | 動物 ✨ | 2101–2114 | スモーキーガラス ✨ | 2201–2207 |
+| ミラーガラス ✨ | 2301–2308 |  |  |  |  |
+
+✨ は 0.10 の新シリーズ。
 
 すべてのスキンは [Studio のスキンページ](https://boopface.com/demo/?lang=ja#skins)で見られます。`await loadSkins()` で事前に読み込めます。`SKINS`、`SKIN_SERIES`、`SKIN_NAMES` で名前、シリーズ、番号が得られます。
 
@@ -311,6 +350,19 @@ avatar.startSpeaking();                    // AI が答えている
 avatar.setVoiceLevel(0.6);                 // 任意：音量 0–1
 ```
 
+**カラフルエフェクト**：聞いているときと話しているときは、色とりどりの光が頭の下から立ちのぼり、考えているときはきらめく色の点に変わります。頭のふちには流れる色の輪。単色の頭でもすべてのスキンでも使え、配色は 8 種類です。
+
+```html
+<boop-face voice-look="colorful"></boop-face>
+```
+
+```js
+avatar.setVoiceLook('ocean'); // 配色を変える
+avatar.setVoiceLook(null);    // オフにして標準の見た目に戻す
+```
+
+配色：`colorful` レインボー、`ocean` オーシャン、`sunset` サンセット、`forest` フォレスト、`candy` キャンディ、`ice` アイス、`gold` ゴールド、`mono` モノクロ。カラフルエフェクトのコードは初めてオンにしたときに読み込みます。
+
 `connectAgent()` を使うと自動で切り替わります（OpenAI Realtime、ElevenLabs などに対応）。`connectAudio()` にマイクと返答の音声をつなぐと、目が実際の音量に合わせて動きます：
 
 ```js
@@ -359,13 +411,13 @@ vue({ template: { compilerOptions: { isCustomElement: tag => tag === 'boop-face'
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded 組み込み版：ESP32、STM32、Raspberry Pi Pico のボード画面で動く同じ目の表情">
 </p>
 
-同じ目の表情が、ロボットや開発ボードの画面で動きます。小さな C++11 エンジンで 33 の表情。ファームウェアのサンプルは ESP32、ESP32-S3、STM32、Raspberry Pi Pico の 28 種類のボードと画面の組み合わせに対応（丸型・角型 TFT、横長画面、AMOLED、モノクロ OLED）。
+同じ目の表情が、ロボットや開発ボードの画面で動きます。小さな C++11 エンジンで 41 の表情。ファームウェアのサンプルは ESP32、ESP32-S3、STM32、Raspberry Pi Pico の 28 種類のボードと画面の組み合わせに対応（丸型・角型 TFT、横長画面、AMOLED、モノクロ OLED）。
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio：ボード画面上の目、表情ボタン、画面リスト" width="100%">
 
 1. **プレビュー**：[オンラインシミュレーター](https://boopface.com/hardware/?lang=ja)は同じエンジンで 32 種類の画面を再現するので、ボードがなくても確認できます。
 2. **書き出し**：レイアウト、色、フレームレートを調整し、「ファームウェア」タブで「ファイルを保存」を押して、`eyes_settings.h` を完全なプロジェクトの `embedded/examples/arduino/`（`main.cpp` の隣）に置いてビルドします。Arduino ライブラリの ZIP にはこれらのファイルは入っていません。[手順](../embedded/README.ja.md#シミュレーターで調整してそのままボードへ)をご覧ください。
-3. **インストール**：Arduino IDE では[リリースページ](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)の `BoopFace-Embedded-0.2.2.zip` を追加、PlatformIO では `lib_deps = cxlab/BoopFace@^0.2.2` を使います。
+3. **インストール**：Arduino IDE では[リリースページ](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3)の `BoopFace-Embedded-0.2.3.zip` を追加、PlatformIO では `lib_deps = cxlab/BoopFace@^0.2.3` を使います。
 
 ```cpp
 #include <BoopFace.h>
@@ -389,7 +441,7 @@ void loop()  { if (eyes.update(millis())) { /* eyes.data() を画面に送る */
 
 - **Agent Robot Avatar からのアップグレード**：0.8 で改名、使い方は同じです。`npm uninstall agent-robot-avatar && npm install boopface` だけで済み、旧タグ `<agent-robot-avatar>` は 1.0 まで使えます。
 - **互換性**：ES Modules、Custom Elements、Web Animations に対応したモダンブラウザ。自動テストは Chromium、Firefox、WebKit で実行しています。
-- **バージョン**：**Web 版 v0.9.2**、組み込み版 v0.2.2（実験版）。1.0 までは API を慎重に進化させます。
+- **バージョン**：**Web 版 v0.10.0**、組み込み版 v0.2.3（実験版）。1.0 までは API を慎重に進化させます。
 - **作品紹介**：[コミュニティの作品](../SHOWCASE.md)、[作品を投稿する](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml)。
 - **コントリビュート**：Issue と Pull Request を歓迎します。まず [`CONTRIBUTING.md`](../CONTRIBUTING.md) をお読みください。
 

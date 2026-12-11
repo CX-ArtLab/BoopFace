@@ -8,20 +8,20 @@
 
 [English](https://github.com/CX-ArtLab/boopface/blob/main/README.md) | [简体中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-CN.md) | [Español](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.es.md) | [Русский](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ru.md) | [Français](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.fr.md) | [Português](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.pt.md) | [Deutsch](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.de.md) | [日本語](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ja.md) | [한국어](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ko.md) | [繁體中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-TW.md)
 
-![Version](https://img.shields.io/badge/version-v0.9.2-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
+![Version](https://img.shields.io/badge/version-v0.10.0-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
 
 ![Vanilla JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000) ![Web Component](https://img.shields.io/badge/Web-Native%20Component-5A67D8?style=flat-square) ![SVG](https://img.shields.io/badge/Rendering-SVG-FFB13B?style=flat-square&logo=svg&logoColor=000) ![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-2EA44F?style=flat-square) ![Embedded](https://img.shields.io/badge/Embedded-ESP32%20%7C%20STM32%20%7C%20Pico-E7352C?style=flat-square&logo=espressif&logoColor=white)
 
-BoopFace 是一个轻量、富表现力的机器人头像组件，适用于 AI 机器人、智能体与交互式应用。思考、等待、完成、出错，智能体的每个状态都能用一个表情说出来。
+BoopFace 是一个轻量、富有表现力的机器人头像组件，适用于 AI 机器人、智能体与交互式应用。智能体的每个状态都能用一个表情说出来。
 
-适合作为 AI 助手和智能体的形象与状态反馈：类似 ChatGPT、Claude、Gemini 的对话助手，类似 Codex、Claude Code、Cursor 的编程智能体，以及各种个人智能体。也可用于桌面伙伴、虚拟宠物、数字吉祥物和聊天机器人头像。
+适合作为 AI 助手和智能体的形象与状态反馈：对话助手、编程智能体、以及各种个人智能体。也可用于桌面伙伴、虚拟宠物、数字吉祥物和聊天机器人头像。
 
-原生 Web Component，SVG + 原生 JavaScript，运行时零依赖，MIT 开源。可以平面显示，也可以切换成会真正转动的立体头像；另有 188 款皮肤随时换上。
+原生 Web Component，SVG + 原生 JavaScript，运行时零依赖，MIT 开源。可以平面显示，也可以切换成会真正转动的立体头像；22 种头部外观形态、268 款皮肤。
 
 https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
 
 <p align="center">
-  <a href="#快速开始">快速开始</a> · <a href="#表情">表情</a> · <a href="#设置">设置</a> · <a href="#立体头像与眼睛">立体头像与眼睛</a> · <a href="#皮肤">皮肤</a> · <a href="#接入-ai">接入 AI</a> · <a href="#语音对话">语音对话</a> · <a href="#react-和-vue">React 和 Vue</a> · <a href="#boopface-embedded">嵌入式设备版</a>
+  <a href="#快速开始">快速开始</a> · <a href="#表情">表情</a> · <a href="#设置">设置</a> · <a href="#立体头像与眼睛">立体头像与眼睛</a> · <a href="#头部形态">头部形态</a> · <a href="#皮肤">皮肤</a> · <a href="#接入-ai">接入 AI</a> · <a href="#语音对话">语音对话</a> · <a href="#react-和-vue">React 和 Vue</a> · <a href="#boopface-embedded">嵌入式设备版</a>
 </p>
 
 <p align="center">
@@ -64,16 +64,15 @@ https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
 </p>
 
-## 0.9 更新内容
+## 0.10 更新内容
 
-- BoopFace 完成立体进化。[详细](#立体头像与眼睛)
-- 15 个新表情、语音对话套件。[详细](#表情)
-- 新增摸头反应：在额头上来回晃晃鼠标。[详细](#立体头像与眼睛)
-- AI 对话接入更新。[详细](#接入-ai)
-- 全新重做在线演示页：[BoopFace Studio](https://boopface.com/demo/?lang=zh-CN)
-- 嵌入式设备版 0.2：同步更新新表情；0.2.2 起闲着时眼睛会自己东张西望。[详细](#boopface-embedded)
+- 新功能：新增 19 种外观形态，适合更丰富的使用场景。[详细](#头部形态)
+- 新表情：新增 8 种新表情。[详细](#表情)
+- 新皮肤：新增 80 款新皮肤，总皮肤数量达到 268 款。[详细](#皮肤)
+- 语音效果：新增炫彩效果，8 种配色。[详细](#语音对话)
+- 嵌入式设备版更新 0.2.3：新增 8 个新表情。[详细](#boopface-embedded)
 
-完整记录见 [CHANGELOG](../CHANGELOG.md)。
+0.9 带来了立体头像、语音对话套件和摸头反应。完整记录见 [CHANGELOG](../CHANGELOG.md)。
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -83,11 +82,11 @@ https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
 
 - 原生 Web Component，SVG 渲染 + 原生 JavaScript，运行时零依赖，任何框架都能用
 - 一个会表达情绪的头像组件，可以对应各种不同反应状态
-- 30 多种表情，就像具有生命力
+- 40 多种表情，就像具有生命力
 - 能互动：眼睛会盯着鼠标移动，拖、挤、按、拉天线、摸头都有反应
-- 平面或立体两种样式，适合不同模式使用，188 款皮肤随时换
+- 平面或立体两种样式，22 种头部形态，268 款皮肤随时换
 - AI 数据流的事件直接驱动表情（AG-UI、OpenAI、Anthropic、Vercel AI SDK），支持语音对话
-- 轻量：精简版约 92 KB
+- 轻量：精简版约 98 KB
 - BoopFace Embedded 嵌入式设备版：同一套表情也能跑在开发板屏幕上（ESP32、STM32、树莓派 Pico）
 
 <p align="center">
@@ -121,11 +120,11 @@ avatar.play('success');
 
 | 版本 | 大小 |
 | --- | --- |
-| 精简版 `import 'boopface/lite'`，不含皮肤 | 约 92 KB |
-| 完整版，页面没用皮肤 | 约 104 KB |
-| 完整版，用到皮肤 | 约 161 KB（皮肤代码第一次用到时才下载） |
+| 精简版 `import 'boopface/lite'`，不含皮肤 | 约 98 KB |
+| 完整版，页面没用皮肤 | 约 114 KB |
+| 完整版，用到皮肤 | 约 209 KB（皮肤代码第一次用到时才下载） |
 
-切到立体时再多下载约 19 KB。
+切到立体时再多下载约 24 KB；用到头部形态时再多下载约 12 KB。
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -139,40 +138,47 @@ avatar.startWaiting();    // 循环等待，直到 stopWaiting() 或播放其他
 avatar.reset();           // 回到待机
 ```
 
-| 动作 | 样子 | 适合 |
-| --- | --- | --- |
-| `idle` | 眨眼、四处看看 | 默认 |
-| `bored` | 慢慢往两边张望 | 一段时间没动静 |
-| `waiting-spin` | 双眼左右绕圈 | 等待回复（默认） |
-| `waiting-wrap` | 双眼从一侧转出、另一侧回来 | 等待回复 |
-| `waiting-wave` | 双眼轮流上下起伏 | 等待回复 |
-| `waiting-bloom` | 两个交叉椭圆像花一样转动 | 等待回复，适合语音对话 |
-| `waiting-cross` | 交叉椭圆停在 × 上，每次转四分之一圈 | 等待回复，适合语音对话 |
-| `shape-wait` | 双眼合成一个形状，圆和方之间变换 | 等待回复 |
-| `input` | 双眼变成闪烁的光标 | 用户正在输入 |
-| `listening` | 双眼合成一个圆，随声音起伏 | 语音：用户在说话 |
-| `speaking` | 双眼跟着回答伸缩 | 语音：AI 在回答 |
-| `affirm` | 点头 | 收到、确认 |
-| `success` | 开心的笑眼 | 任务完成 |
-| `failure` | 低头、眼睛下垂 | 失败 |
-| `wary` | 侧头上下打量 | 需要用户确认 |
-| `inspect` | 眯眼上下扫视 | 检查、审核 |
-| `observe` | 凑近看一圈 | 仔细查看 |
-| `think` | 抬眼往上看 | 想一想 |
-| `ponder` | 低头左右看再抬头 | 认真考虑 |
-| `bow` | 深深点一下头 | 道谢、问候 |
-| `angry` | 压低眼睛瞪着 | 内容被拦截 |
-| `refuse` | 摇头 | 做不到 |
-| `shake` | 眼睛转开，头跟着转开 | 不认同 |
-| `surprise` | 睁大眼睛 | 意外 |
-| `love` | 双眼合成跳动的爱心 | 感谢、喜欢 |
-| `wink` | 歪头眨一只眼 | 打招呼、开玩笑 |
-| `smug` | 眯眼抬头左右看 | 得意 |
-| `bounce` | 像皮球一样弹跳 | 庆祝 |
-| `smug-bounce` | 笑着弹两下 | 小得意 |
-| `dizzy` | 双眼反向绕圈 | 晕了 |
-| `random` | 双眼像老虎机一样滚动 | 随机抽取 |
-| `sleep` / `wake` | 闭眼睡觉 / 睁眼醒来 | 长时间无操作 / 重新有动静 |
+每个表情的动态可以在 [Studio](https://boopface.com/demo/?lang=zh-CN) 里点开看。
+
+| 动作 | 适合 |
+| --- | --- |
+| `idle` | 默认 |
+| `bored` | 一段时间没动静 |
+| `waiting-spin` | 等待回复（默认） |
+| `waiting-wrap` | 等待回复 |
+| `waiting-wave` | 等待回复 |
+| `waiting-bloom` | 等待回复，适合语音对话 |
+| `waiting-cross` | 等待回复，适合语音对话 |
+| `shape-wait` | 等待回复 |
+| `input` | 用户正在输入 |
+| `listening` | 语音：用户在说话 |
+| `speaking` | 语音：AI 在回答 |
+| `affirm` | 收到、确认 |
+| `success` | 任务完成 |
+| `failure` | 失败 |
+| `wary` | 需要用户确认 |
+| `inspect` | 检查、审核 |
+| `observe` | 仔细查看 |
+| `think` | 想一想 |
+| `ponder` | 认真考虑 |
+| `bow` | 道谢、问候 |
+| `angry` | 内容被拦截 |
+| `refuse` | 做不到 |
+| `shake` | 不认同 |
+| `surprise` | 意外 |
+| `love` | 感谢、喜欢 |
+| `wink` | 打招呼、开玩笑 |
+| `smug` | 得意 |
+| `bounce` | 庆祝 |
+| `smug-bounce` | 小得意 |
+| `dizzy` | 晕了 |
+| `random` | 随机抽取 |
+| `sleep` / `wake` | 长时间无操作 / 重新有动静 |
+| `fly-left` / `fly-right` / `fly-up` / `fly-down` | 发送、出发、切换 |
+| `sneeze` | 搞笑、小意外 |
+| `puppy-eyes` | 求求你、撒娇 |
+| `doze` | 困了、等太久 |
+| `beat` | 听音乐、开心 |
 
 等待样式：`startWaiting({ variant: 'spin' | 'wrap' | 'wave' | 'bloom' | 'cross' })`。0.5 版的旧动作名在 1.0 前仍可用，见[升级对照表](../CHANGELOG.md#upgrading-from-05x)。
 
@@ -226,8 +232,37 @@ try {
 - **立体**：`view="3d"` 让头像有厚度和弧面，真正转向鼠标，转完轻轻一弹。所有表情、皮肤、颜色照常可用。立体代码第一次切到 3D 时才下载。
 - **表情带着头动**：头会跟着眼睛转、点头、跳起来。`motion="reduce"` 时保持不动。
 - **圆角眼睛**：眯眼、眨眼这类细缝两头是半圆；`eye-style="sharp"` 恢复直角。
-- **眼睛颜色**：`eye-color` 可用于纯色头像和 131 款皮肤；另外 57 款皮肤的眼睛自带质感，保持原样（`SKINS[编号].eyeColor` 可查）。`transparent` 所有皮肤都能用。
+- **眼睛颜色**：`eye-color` 可用于纯色头像和 125 款皮肤；另外 143 款皮肤的眼睛自带质感，保持原样（`SKINS[编号].eyeColor` 可查）。`transparent` 所有皮肤都能用。
 - **互动**：眼睛跟随鼠标；拖拽头部会果冻式变形；按住中心会挤压；天线可以拖着弹；在额头上来回摸几下，头像会闭眼蹭过来。
+
+<p align="center">
+  <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
+</p>
+
+## 头部形态
+
+22 种头部形态（0.10 新增 19 种）：最初版的方、标准、圆 3 种，花朵 4–8 瓣 5 种，多边形 3–6 边 4 种，再加 10 种独立形态。每种都有自己的立体厚度，所有表情、皮肤和互动都能照常使用。
+
+```html
+<boop-face head-shape="cloud"></boop-face>
+```
+
+```js
+avatar.setHeadShape('cloud');
+avatar.setHeadShape('flower', { petals: 6 }); // 花朵：4–8 瓣
+avatar.setHeadShape('polygon', { sides: 3 }); // 多边形：3–6 边
+avatar.setHeadShape('original');              // 回到最初的样子
+```
+
+| 名称 | 形态 | 名称 | 形态 | 名称 | 形态 |
+| --- | --- | --- | --- | --- | --- |
+| `original` | 最初版（`setHeadRoundness()` 调方圆） | `flower` | 花朵 | `polygon` | 多边形 |
+| `pillow` | 枕头 | `cloud` | 云朵 | `ghost` | 幽灵 |
+| `bot` | 扁头机器人 | `fire` | 火 | `cat` | 猫头 |
+| `water` | 水 | `alien` | 外星人 | `helmet` | 头盔 |
+| `retro-bot` | 复古机器人 |  |  |  |  |
+
+天线只出现在 `original`、`bot`、`retro-bot` 上，其他形态不带天线。精简版和完整版都能用，形态代码第一次用到时才下载。`HEAD_SHAPES` 列出全部名称。
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -235,7 +270,7 @@ try {
 
 ## 皮肤
 
-188 款皮肤，17 个系列，光线跟随鼠标，全部纯 SVG。编号永久不变：前面是系列号，后两位是序号（305 = 第 3 系列第 5 款）。
+268 款皮肤，22 个系列，光线跟随鼠标，全部纯 SVG。编号永久不变：前面是系列号，后两位是序号（305 = 第 3 系列第 5 款）。
 
 ```html
 <boop-face skin="301"></boop-face>
@@ -251,11 +286,15 @@ avatar.setSkin(null); // 回到纯色
 | 系列 | 编号 | 系列 | 编号 | 系列 | 编号 |
 | --- | --- | --- | --- | --- | --- |
 | 彩色玻璃 | 101–106 | 淡彩玻璃 | 201–206 | 软糖 | 301–312 |
-| 糖果玻璃 | 401–406 | 亚克力 | 501–512 | 果冻 | 601–612 |
+| 糖果玻璃 | 401–406 | 亚克力 | 501–512 | 果冻 | 601–616 |
 | 渐变 | 701–712 | 磨砂玻璃 | 801–806 | 磨砂金属 | 901–930 |
 | 宝石与陶瓷 | 1001–1012 | 木 | 1101–1106 | 球类 | 1201–1210 |
-| 透明与流光 | 1301–1305 | 织物与皮革 | 1401–1412 | 甜点与水果 | 1501–1512 |
-| 自然 | 1601–1612 | 图案与科技 | 1701–1717 |  |  |
+| 透明与流光 | 1301–1305 | 织物与皮革 | 1401–1412 | 甜点与水果 | 1501–1526 |
+| 自然 | 1601–1612 | 图案与科技 | 1701–1717 | 亮片玻璃 ✨ | 1801–1810 |
+| 电子硬件 ✨ | 1901–1924 | 动物 ✨ | 2101–2114 | 烟晶玻璃 ✨ | 2201–2207 |
+| 镜光玻璃 ✨ | 2301–2308 |  |  |  |  |
+
+✨ 为 0.10 新增系列。
 
 在 [Studio 皮肤页](https://boopface.com/demo/?lang=zh-CN#skins)查看全部。`await loadSkins()` 可提前加载；`SKINS`、`SKIN_SERIES`、`SKIN_NAMES` 提供名称、系列和编号。
 
@@ -310,6 +349,19 @@ avatar.startSpeaking();                    // AI 在回答
 avatar.setVoiceLevel(0.6);                 // 可选：音量 0–1
 ```
 
+**炫彩效果**：聆听和说话时，彩色的光从头像底部升起；思考时变成闪烁的彩色光点；头像边缘还有一圈流动的彩色光环。纯色头像和所有皮肤都能用，有 8 种配色。
+
+```html
+<boop-face voice-look="colorful"></boop-face>
+```
+
+```js
+avatar.setVoiceLook('ocean'); // 换配色
+avatar.setVoiceLook(null);    // 关掉，回到标准样式
+```
+
+配色：`colorful` 彩虹、`ocean` 海洋、`sunset` 日落、`forest` 森林、`candy` 糖果、`ice` 冰川、`gold` 金色、`mono` 黑白。炫彩代码第一次打开时才下载。
+
 用 `connectAgent()` 时会自动切换（已支持 OpenAI Realtime、ElevenLabs 等）。`connectAudio()` 接上麦克风和回答音频后，眼睛会跟着真实音量动：
 
 ```js
@@ -358,13 +410,13 @@ vue({ template: { compilerOptions: { isCustomElement: tag => tag === 'boop-face'
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded 嵌入式设备版：同样的眼部表情运行在 ESP32、STM32 和树莓派 Pico 开发板屏幕上">
 </p>
 
-同样的眼睛表情，跑在机器人和开发板的屏幕上。小巧的 C++11 引擎，33 个表情，固件示例覆盖 28 种 ESP32、ESP32-S3、STM32、树莓派 Pico 开发板与屏幕组合（圆形/方形 TFT、长条屏、AMOLED、单色 OLED）。
+同样的眼睛表情，跑在机器人和开发板的屏幕上。小巧的 C++11 引擎，41 个表情，固件示例覆盖 28 种 ESP32、ESP32-S3、STM32、树莓派 Pico 开发板与屏幕组合（圆形/方形 TFT、长条屏、AMOLED、单色 OLED）。
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio：开发板屏幕上的眼睛、表情按钮和屏幕列表" width="100%">
 
 1. **预览**：[在线模拟器](https://boopface.com/hardware/?lang=zh-CN)运行同一套引擎，模拟 32 种屏幕，没有板子也能看效果。
 2. **导出**：调好布局、颜色和帧率，在「固件」标签里点「下载文件」，把 `eyes_settings.h` 放进完整项目的 `embedded/examples/arduino/`（和 `main.cpp` 在一起）再编译。Arduino 库的 ZIP 里没有这些文件，见[操作步骤](../embedded/README.zh-CN.md#在模拟器里调好直接用到板子上)。
-3. **安装**：Arduino IDE 导入[发布页](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)的 `BoopFace-Embedded-0.2.2.zip`；PlatformIO 用 `lib_deps = cxlab/BoopFace@^0.2.2`。
+3. **安装**：Arduino IDE 导入[发布页](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3)的 `BoopFace-Embedded-0.2.3.zip`；PlatformIO 用 `lib_deps = cxlab/BoopFace@^0.2.3`。
 
 ```cpp
 #include <BoopFace.h>
@@ -388,7 +440,7 @@ void loop()  { if (eyes.update(millis())) { /* 把 eyes.data() 发到屏幕 */ }
 
 - **从 Agent Robot Avatar 升级**：0.8 起改名，用法不变。`npm uninstall agent-robot-avatar && npm install boopface` 即可，旧标签 `<agent-robot-avatar>` 在 1.0 前仍可用。
 - **兼容性**：支持 ES Modules、Custom Elements 和 Web Animations 的现代浏览器；自动测试覆盖 Chromium、Firefox、WebKit。
-- **版本**：**网页版 v0.9.2**，嵌入式设备版 v0.2.2（实验版）。1.0 前 API 会谨慎演进。
+- **版本**：**网页版 v0.10.0**，嵌入式设备版 v0.2.3（实验版）。1.0 前 API 会谨慎演进。
 - **作品展示**：[社区作品](../SHOWCASE.md)，[提交你的作品](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml)。
 - **参与贡献**：欢迎 Issue 和 PR，请先读 [`CONTRIBUTING.md`](../CONTRIBUTING.md)。
 

@@ -34,6 +34,15 @@ export type BoopFaceAction =
   | 'dizzy'
   | 'wink'
   | 'smug'
+  // 0.10: new expressions (loaded the first time one plays).
+  | 'fly-left'
+  | 'fly-right'
+  | 'fly-up'
+  | 'fly-down'
+  | 'sneeze'
+  | 'puppy-eyes'
+  | 'doze'
+  | 'beat'
   | BoopFaceDeprecatedAction;
 
 /**
@@ -74,9 +83,15 @@ export type BoopFaceSkin =
   | '1201' | '1202' | '1203' | '1204' | '1205' | '1206' | '1207' | '1208' | '1209' | '1210' | '1301' | '1302'
   | '1303' | '1304' | '1305' | '1401' | '1402' | '1403' | '1404' | '1405' | '1406' | '1407' | '1408' | '1409'
   | '1410' | '1411' | '1412' | '1501' | '1502' | '1503' | '1504' | '1505' | '1506' | '1507' | '1508' | '1509'
-  | '1510' | '1511' | '1512' | '1601' | '1602' | '1603' | '1604' | '1605' | '1606' | '1607' | '1608' | '1609'
+  | '1510' | '1511' | '1512'
+  | '1513' | '1514' | '1515' | '1516' | '1517' | '1518' | '1519' | '1520' | '1521' | '1522' | '1523' | '1524' | '1525' | '1526' | '1601' | '1602' | '1603' | '1604' | '1605' | '1606' | '1607' | '1608' | '1609'
   | '1610' | '1611' | '1612' | '1701' | '1702' | '1703' | '1704' | '1705' | '1706' | '1707' | '1708' | '1709'
-  | '1710' | '1711' | '1712' | '1713' | '1714' | '1715' | '1716' | '1717';
+  | '1710' | '1711' | '1712' | '1713' | '1714' | '1715' | '1716' | '1717'
+  | '1801' | '1802' | '1803' | '1804' | '1805' | '1806' | '1807' | '1808' | '1809' | '1810'
+  | '1901' | '1902' | '1903' | '1904' | '1905' | '1906' | '1907' | '1908'
+  | '1909' | '1910' | '1911' | '1912' | '1913' | '1914' | '1915' | '1916'
+  | '613' | '614' | '615' | '616'
+  | '2101' | '2102' | '2103' | '2104' | '2105' | '2106' | '2107' | '2108' | '2109' | '2110' | '2111';
 
 /** Display information for one skin. */
 export interface BoopFaceSkinInfo {
@@ -118,6 +133,41 @@ export declare const SKIN_SERIES: readonly BoopFaceSkinSeries[];
  */
 export declare function loadSkins(): Promise<void>;
 
+/**
+ * Head shapes for `setHeadShape()` and the `head-shape` attribute (0.10). Only
+ * `original`, `bot` and `retro-bot` wear the antenna; the others hide it, and
+ * the page's own antenna setting comes back with a shape that can wear it.
+ */
+export type BoopFaceHeadShape =
+  | 'original'
+  | 'flower'
+  | 'polygon'
+  | 'pillow'
+  | 'cloud'
+  | 'ghost'
+  | 'bot'
+  | 'fire'
+  | 'cat'
+  | 'water'
+  | 'alien'
+  | 'helmet'
+  | 'retro-bot';
+
+export interface BoopFaceHeadShapeOptions {
+  /** `flower` only: 4 to 8 petals (default 5). */
+  petals?: number;
+  /** `polygon` only: 3 to 6 sides (default 6). */
+  sides?: number;
+}
+
+/** Every head shape name, in gallery order. */
+export declare const HEAD_SHAPES: readonly BoopFaceHeadShape[];
+
+/** Palettes of the colourful voice look (0.10), for `setVoiceLook()` and the `voice-look` attribute. */
+export type BoopFaceVoiceLook = 'colorful' | 'ocean' | 'sunset' | 'forest' | 'candy' | 'ice' | 'gold' | 'mono';
+/** Every voice look palette. */
+export declare const VOICE_LOOKS: readonly BoopFaceVoiceLook[];
+
 export type BoopFaceState =
   | 'idle'
   | 'happy'
@@ -158,6 +208,25 @@ export type BoopFaceCanonicalAction =
   | 'random'
   | 'sleep'
   | 'wake'
+  | 'bow'
+  | 'shake'
+  | 'observe'
+  | 'think'
+  | 'ponder'
+  | 'shape-wait'
+  | 'bounce'
+  | 'smug-bounce'
+  | 'dizzy'
+  | 'wink'
+  | 'smug'
+  | 'fly-left'
+  | 'fly-right'
+  | 'fly-up'
+  | 'fly-down'
+  | 'sneeze'
+  | 'puppy-eyes'
+  | 'doze'
+  | 'beat'
   | 'reaction'
   | 'squeeze'
   | 'antenna-drag';
@@ -209,6 +278,24 @@ export declare class BoopFace extends HTMLElement {
   setPressSqueeze(enabled?: boolean): this;
   setAntennaDrag(enabled?: boolean): this;
   setHeadRoundness(value?: number): this;
+  /**
+   * Swaps the head's outline; eyes, 3D body and antenna follow, and every
+   * expression, skin and interaction keeps working. The shape code (about
+   * 12 KB gzipped) downloads the first time a shape other than `original` is
+   * used, in the full and the lite build. Same as the `head-shape` attribute.
+   * Throws for an unknown name.
+   */
+  setHeadShape(shape?: BoopFaceHeadShape, options?: BoopFaceHeadShapeOptions): this;
+  getHeadShape(): BoopFaceHeadShape;
+  /**
+   * The colourful voice look: while listening and speaking, coloured light rises
+   * from the bottom of the head; while thinking it turns into twinkling dots;
+   * a flowing colour ring runs around the edge. Works on the plain head and
+   * every skin. `null` turns it off. Its code downloads the first time it is
+   * turned on. Same as the `voice-look` attribute. Throws for an unknown palette.
+   */
+  setVoiceLook(look?: BoopFaceVoiceLook | null): this;
+  getVoiceLook(): BoopFaceVoiceLook | null;
   /**
    * Flat drawing ('2d', the default) or the layered 3D head ('3d') that turns
    * for real. Same as the `view` attribute.

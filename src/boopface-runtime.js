@@ -46,6 +46,15 @@ const ACTION_ALIASES = Object.freeze({
   dizzy: 'dizzy',
   wink: 'wink',
   smug: 'smug',
+  // 0.10
+  'fly-left': 'fly-left',
+  'fly-right': 'fly-right',
+  'fly-up': 'fly-up',
+  'fly-down': 'fly-down',
+  sneeze: 'sneeze',
+  'puppy-eyes': 'puppy-eyes',
+  doze: 'doze',
+  beat: 'beat',
   bored: 'bored',
   waiting: 'waiting',
   'waiting-spin': 'waiting',
@@ -469,6 +478,8 @@ function ensureRuntime(instance) {
         if (record.attributeName === 'motion') motionChanged = true;
         if (record.attributeName === 'auto-sleep') autoSleepChanged = true;
         if (record.attributeName === 'skin') instance._applySkinAttribute?.();
+        if (record.attributeName === 'head-shape') instance._applyHeadShapeAttribute?.();
+        if (record.attributeName === 'voice-look') instance._applyVoiceLookAttribute?.();
         // Read on the next frame by their own modules (3D view, eye colour, rounded eyes).
         if (['view', 'eye-color', 'eye-style', 'color'].includes(record.attributeName)) instance._resumeFrames?.();
       }
@@ -477,12 +488,14 @@ function ensureRuntime(instance) {
     });
     instance._runtimeAttributeObserver.observe(instance, {
       attributes: true,
-      attributeFilter: ['size', 'motion', 'wake-on', 'auto-sleep', 'skin', 'view', 'eye-color', 'eye-style', 'color'],
+      attributeFilter: ['size', 'motion', 'wake-on', 'auto-sleep', 'skin', 'head-shape', 'voice-look', 'view', 'eye-color', 'eye-style', 'color'],
     });
   }
   // A skin set with setSkin() survives a reconnect: markup applies only when it
   // is new, not every time the element is moved in the page.
   if (instance.hasAttribute('skin') && instance.getAttribute('skin') !== instance._skinAttributeApplied) instance._applySkinAttribute?.();
+  if (instance.hasAttribute('head-shape') && instance.getAttribute('head-shape') !== instance._headShapeAttributeApplied) instance._applyHeadShapeAttribute?.();
+  if (instance.hasAttribute('voice-look') && instance.getAttribute('voice-look') !== instance._voiceLookAttributeApplied) instance._applyVoiceLookAttribute?.();
 
   if (typeof IntersectionObserver !== 'undefined') {
     instance._runtimeIntersectionObserver = new IntersectionObserver(entries => {

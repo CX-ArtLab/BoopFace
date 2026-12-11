@@ -2,6 +2,12 @@
 
 Changes to the embedded eyes library for robot and dev-board screens. It is versioned and released separately from the Web component (`embedded-v*` tags from 0.2.1, `eyes-v*` before; not published to npm).
 
+## [0.2.3] - 2026-12-11
+
+### Added
+
+- The 8 new expressions of the Web avatar 0.10: `fly-left`, `fly-right`, `fly-up`, `fly-down`, `sneeze`, `puppy-eyes`, `doze` and `beat`, sampled from the Web avatar like the others (`tools/sample-more-expressions.mjs`, data in `BoopFaceWebMotionMore.h`). They are appended to the `Action` list after `speaking`, so the earlier numeric IDs stay. 41 expressions in all.
+
 ## [0.2.2] - 2026-12-02
 
 ### Added

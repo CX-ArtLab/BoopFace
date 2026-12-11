@@ -4,6 +4,22 @@ All notable user-facing changes to BoopFace (called Agent Robot Avatar before 0.
 
 The project follows Semantic Versioning for public releases. Internal development build numbers are not part of the public version history.
 
+## [0.10.0] - 2026-12-11
+
+### Added
+- **Head shapes.** `setHeadShape(name, options)` (or the `head-shape` attribute) swaps the head for one of 22 shapes, 19 of them new: `original` (square, standard and round through `setHeadRoundness()`), `flower` (4–8 petals), `polygon` (3–6 sides), `pillow`, `cloud`, `ghost`, `bot`, `fire`, `cat`, `water`, `alien`, `helmet` and `retro-bot`. Each has its own 3D depth, and every expression, skin and interaction works on it. Only `original`, `bot` and `retro-bot` wear the antenna; the page's own antenna setting comes back with them. `HEAD_SHAPES` lists the names, `getHeadShape()` reads the current one. Both builds include it; the shape code (about 12 KB gzipped) downloads the first time a shape is used.
+- **8 new expressions:** `fly-left`, `fly-right`, `fly-up`, `fly-down` (squinting with effort, the head dashes that way and springs back), `sneeze`, `puppy-eyes`, `doze` (eyes close, the head sinks, a start, and again) and `beat` (smiling eyes nodding to an 86 bpm beat). They follow the same switching rule as every other expression, report `action-state`, and download the first time one plays, in both builds. With reduced motion they do not move.
+- **Colourful voice look.** `setVoiceLook(palette)` (or the `voice-look` attribute): while the voice kit listens and speaks, coloured light rises from the bottom of the head; while it thinks, the light turns into twinkling dots; a flowing ring of colour runs around the edge. It works on the plain head and on every skin, in 8 palettes (`VOICE_LOOKS`: `colorful`, `ocean`, `sunset`, `forest`, `candy`, `ice`, `gold`, `mono`); `null` turns it off. Its code downloads the first time it is turned on.
+- **80 new skins, 268 in all.** New series: Glitter Glass (1801–1810), Hardware (1901–1924: terminals, oscilloscopes, nixie tubes, server racks and speakers), Animals (2101–2114), Smoky Glass (2201–2207) and Mirror Glass (2301–2308, with a moving reflection), plus new jellies (613–616) and fruit (1513–1526).
+
+### Changed
+- Skin 1410 (Fabric · Linen) is no longer listed in `SKIN_NAMES` or the gallery. Code that already uses it still gets it, and its number is never reused (`RETIRED_SKINS`).
+- The antenna ball of nine skins (gradient jellies 607–612, gummies 303 and 309) matches the rest of their series: a gradient in the head's own colour with a small white highlight, instead of a large hard white patch. Skin 705's antenna takes the head's pink-to-purple instead of a pale pink.
+
+### Fixed
+- In the 3D view, see-through skins (glass and clear fruit) no longer turn dark: the side wall behind the head fades with the skin's own transparency.
+- In the 3D view with see-through eyes, the hole in each eye is smooth again (it showed straight segments), and the `random` reels roll in the middle of the face instead of following the head's edge.
+
 ## [0.9.2] - 2026-12-02
 
 ### Fixed

@@ -8,20 +8,20 @@
 
 [English](https://github.com/CX-ArtLab/boopface/blob/main/README.md) | [简体中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-CN.md) | [Español](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.es.md) | [Русский](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ru.md) | [Français](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.fr.md) | [Português](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.pt.md) | [Deutsch](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.de.md) | [日本語](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ja.md) | [한국어](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ko.md) | [繁體中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-TW.md)
 
-![Version](https://img.shields.io/badge/version-v0.9.2-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
+![Version](https://img.shields.io/badge/version-v0.10.0-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
 
 ![Vanilla JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000) ![Web Component](https://img.shields.io/badge/Web-Native%20Component-5A67D8?style=flat-square) ![SVG](https://img.shields.io/badge/Rendering-SVG-FFB13B?style=flat-square&logo=svg&logoColor=000) ![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-2EA44F?style=flat-square) ![Embedded](https://img.shields.io/badge/Embedded-ESP32%20%7C%20STM32%20%7C%20Pico-E7352C?style=flat-square&logo=espressif&logoColor=white)
 
-BoopFace est un composant d’avatar robot léger et expressif pour les bots IA, les agents et les apps interactives. Réflexion, attente, terminé, erreur : chaque état d’un agent peut se montrer par une expression.
+BoopFace est un composant d’avatar robot léger et expressif pour les bots IA, les agents et les apps interactives. Chaque état d’un agent peut se montrer par une expression.
 
-Il sert de visage et de retour d’état aux assistants et agents IA : assistants de chat comme ChatGPT, Claude et Gemini, agents de code comme Codex, Claude Code et Cursor, et toutes sortes d’agents personnels. Il convient aussi aux compagnons de bureau, animaux virtuels, mascottes numériques et avatars de chatbots.
+Il sert de visage et de retour d’état aux assistants et agents IA : assistants de chat, agents de code et toutes sortes d’agents personnels. Il convient aussi aux compagnons de bureau, animaux virtuels, mascottes numériques et avatars de chatbots.
 
-Un Web Component natif en SVG et JavaScript pur, sans dépendance à l’exécution, sous licence MIT. Il s’affiche à plat ou passe à une tête en 3D qui tourne vraiment ; 188 skins sont prêtes à porter.
+Un Web Component natif en SVG et JavaScript pur, sans dépendance à l’exécution, sous licence MIT. Il s’affiche à plat ou passe à une tête en 3D qui tourne vraiment ; 22 formes de tête et 268 skins.
 
 https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
 
 <p align="center">
-  <a href="#démarrage-rapide">Démarrage rapide</a> · <a href="#expressions">Expressions</a> · <a href="#réglages">Réglages</a> · <a href="#tête-3d-et-yeux">Tête 3D et yeux</a> · <a href="#skins">Skins</a> · <a href="#connecter-une-ia">Connecter une IA</a> · <a href="#conversations-vocales">Conversations vocales</a> · <a href="#react-et-vue">React et Vue</a> · <a href="#boopface-embedded">Embedded</a>
+  <a href="#démarrage-rapide">Démarrage rapide</a> · <a href="#expressions">Expressions</a> · <a href="#réglages">Réglages</a> · <a href="#tête-3d-et-yeux">Tête 3D et yeux</a> · <a href="#formes-de-tête">Formes de tête</a> · <a href="#skins">Skins</a> · <a href="#connecter-une-ia">Connecter une IA</a> · <a href="#conversations-vocales">Conversations vocales</a> · <a href="#react-et-vue">React et Vue</a> · <a href="#boopface-embedded">Embedded</a>
 </p>
 
 <p align="center">
@@ -64,16 +64,15 @@ https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
 </p>
 
-## Nouveautés de la 0.9
+## Nouveautés de la 0.10
 
-- BoopFace prend du relief. [Détails](#tête-3d-et-yeux)
-- 15 nouvelles expressions et le kit de conversation vocale. [Détails](#expressions)
-- Nouvelle réaction aux caresses : agitez le pointeur sur son front. [Détails](#tête-3d-et-yeux)
-- Connexion IA mise à jour. [Détails](#connecter-une-ia)
-- La démo en ligne, refaite de zéro : [BoopFace Studio](https://boopface.com/demo/?lang=fr)
-- Embedded 0.2 : les nouvelles expressions arrivent aussi sur les cartes, et depuis la 0.2.2 les yeux au repos regardent autour d’eux tout seuls. [Détails](#boopface-embedded)
+- Nouveauté : 19 nouvelles formes de tête, pour encore plus d’usages. [Détails](#formes-de-tête)
+- Nouvelles expressions : 8 nouvelles expressions. [Détails](#expressions)
+- Nouvelles skins : 80 nouvelles skins, 268 en tout. [Détails](#skins)
+- Effet vocal : le nouvel effet coloré, en 8 palettes. [Détails](#conversations-vocales)
+- Embedded 0.2.3 : 8 nouvelles expressions. [Détails](#boopface-embedded)
 
-Tous les détails dans le [CHANGELOG](../CHANGELOG.md).
+La 0.9 a apporté la tête 3D, le kit de conversation vocale et les caresses. Tous les détails dans le [CHANGELOG](../CHANGELOG.md).
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -83,11 +82,11 @@ Tous les détails dans le [CHANGELOG](../CHANGELOG.md).
 
 - Web Component natif, rendu SVG + JavaScript pur, aucune dépendance à l’exécution, fonctionne avec tous les frameworks
 - Un composant d’avatar qui exprime des émotions, avec une expression pour chaque type d’état
-- Plus de 30 expressions qui le rendent vivant
+- Plus de 40 expressions qui le rendent vivant
 - Interactif : les yeux suivent le pointeur ; glisser, écraser, appuyer, tirer l’antenne et caresser déclenchent une réaction
-- À plat ou en 3D selon l’usage, avec 188 skins à changer à tout moment
+- À plat ou en 3D, 22 formes de tête et 268 skins à changer quand vous voulez
 - Les événements des flux IA pilotent directement les expressions (AG-UI, OpenAI, Anthropic, Vercel AI SDK), conversations vocales comprises
-- Léger : la version lite fait environ 92 Ko
+- Léger : la version lite fait environ 98 Ko
 - BoopFace Embedded : les mêmes expressions sur les écrans de cartes (ESP32, STM32, Raspberry Pi Pico)
 
 <p align="center">
@@ -121,11 +120,11 @@ Sans npm : téléchargez `boopface-x.y.z.zip` depuis la [dernière version](http
 
 | Version | Taille |
 | --- | --- |
-| Lite `import 'boopface/lite'`, sans skins | environ 92 Ko |
-| Complète, la page n’utilise pas de skin | environ 104 Ko |
-| Complète, avec skins | environ 161 Ko (le code des skins se charge à la première utilisation) |
+| Lite `import 'boopface/lite'`, sans skins | environ 98 Ko |
+| Complète, la page n’utilise pas de skin | environ 114 Ko |
+| Complète, avec skins | environ 209 Ko (le code des skins se charge à la première utilisation) |
 
-Passer en 3D télécharge environ 19 Ko de plus.
+Passer en 3D télécharge environ 24 Ko de plus ; utiliser une forme de tête, environ 12 Ko de plus.
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -139,41 +138,48 @@ avatar.startWaiting();    // attendre jusqu’à stopWaiting() ou une autre expr
 avatar.reset();           // revenir au repos
 ```
 
-| Action | Aspect | Idéal pour |
-| --- | --- | --- |
-| `idle` | Cligne des yeux et regarde autour | État par défaut |
-| `bored` | Regarde lentement d’un côté puis de l’autre | Rien ne se passe depuis un moment |
-| `waiting-spin` | Les yeux tournent d’un côté à l’autre | En attente d’une réponse (par défaut) |
-| `waiting-wrap` | Les yeux sortent d’un côté et reviennent par l’autre | En attente d’une réponse |
-| `waiting-wave` | Les yeux montent et descendent à tour de rôle | En attente d’une réponse |
-| `waiting-bloom` | Deux ovales croisés respirent et tournent comme une fleur | En attente d’une réponse ; conçue pour les conversations vocales |
-| `waiting-cross` | Deux ovales croisés reposent sur le ×, tournent d’un quart de tour à la fois et alternent fin et plein | Attente d’une réponse ; convient aussi à la voix |
-| `shape-wait` | Les yeux fusionnent en une forme qui passe du cercle au carré arrondi | Attente d’une réponse |
-| `input` | Les yeux deviennent des curseurs clignotants | L’utilisateur tape |
-| `listening` | Les deux yeux fusionnent en un œil rond qui gonfle avec la voix | Voix : l’utilisateur parle |
-| `speaking` | Les yeux se séparent de nouveau et s’étirent avec la réponse | Voix : l’IA répond |
-| `affirm` | Hoche la tête | Compris, confirmé |
-| `success` | Yeux joyeux et souriants | Tâche terminée |
-| `failure` | Baisse la tête et les yeux | Échec d’une tâche ou d’une connexion |
-| `wary` | Tourne la tête et toise de haut en bas avec méfiance | L’action demande une confirmation |
-| `inspect` | Plisse les yeux et balaie de haut en bas | Vérifier ou relire quelque chose |
-| `observe` | Ouvre grand les yeux, se penche et regarde autour | Regarder de près, lire quelque chose |
-| `think` | Lève les yeux et se tourne lentement de l’autre côté | Réfléchir avant de répondre |
-| `ponder` | Baisse les yeux, regarde à gauche et à droite, puis relève la tête | Peser quelque chose avec soin |
-| `bow` | Un profond hochement, une pause, puis remonte | Remerciement, excuse, salut |
-| `angry` | Yeux baissés et furieux | Contenu bloqué |
-| `refuse` | Secoue la tête | Ne peut pas ou ne veut pas faire la demande |
-| `shake` | Les yeux se détournent d’abord, la tête suit | Désaccord, ne pas vouloir regarder |
-| `surprise` | Yeux grands ouverts | Quelque chose d’inattendu |
-| `love` | Les yeux forment un cœur qui bat | Remerciement, affection |
-| `wink` | Penche la tête et fait un clin d’œil | Saluer, plaisanter |
-| `smug` | Plisse les yeux, regarde en haut et sur les côtés | Content de soi, espiègle |
-| `bounce` | Rebondit comme une balle | Joie, célébration |
-| `smug-bounce` | Deux petits bonds souriants, penchés à gauche puis à droite | Un peu de fierté |
-| `dizzy` | Les yeux tournent en sens inverse, l’un grand, l’autre petit | Étourdi, trop d’informations |
-| `random` | Les yeux tournent comme des rouleaux de machine à sous | Tirage au sort, moment ludique |
-| `sleep` | Ferme les yeux et dort | Longue inactivité |
-| `wake` | Ouvre les yeux et se réveille | L’activité reprend |
+Voyez chaque expression en mouvement dans le [Studio](https://boopface.com/demo/?lang=fr).
+
+| Action | Idéal pour |
+| --- | --- |
+| `idle` | État par défaut |
+| `bored` | Rien ne se passe depuis un moment |
+| `waiting-spin` | En attente d’une réponse (par défaut) |
+| `waiting-wrap` | En attente d’une réponse |
+| `waiting-wave` | En attente d’une réponse |
+| `waiting-bloom` | En attente d’une réponse ; conçue pour les conversations vocales |
+| `waiting-cross` | Attente d’une réponse ; convient aussi à la voix |
+| `shape-wait` | Attente d’une réponse |
+| `input` | L’utilisateur tape |
+| `listening` | Voix : l’utilisateur parle |
+| `speaking` | Voix : l’IA répond |
+| `affirm` | Compris, confirmé |
+| `success` | Tâche terminée |
+| `failure` | Échec d’une tâche ou d’une connexion |
+| `wary` | L’action demande une confirmation |
+| `inspect` | Vérifier ou relire quelque chose |
+| `observe` | Regarder de près, lire quelque chose |
+| `think` | Réfléchir avant de répondre |
+| `ponder` | Peser quelque chose avec soin |
+| `bow` | Remerciement, excuse, salut |
+| `angry` | Contenu bloqué |
+| `refuse` | Ne peut pas ou ne veut pas faire la demande |
+| `shake` | Désaccord, ne pas vouloir regarder |
+| `surprise` | Quelque chose d’inattendu |
+| `love` | Remerciement, affection |
+| `wink` | Saluer, plaisanter |
+| `smug` | Content de soi, espiègle |
+| `bounce` | Joie, célébration |
+| `smug-bounce` | Un peu de fierté |
+| `dizzy` | Étourdi, trop d’informations |
+| `random` | Tirage au sort, moment ludique |
+| `sleep` | Longue inactivité |
+| `wake` | L’activité reprend |
+| `fly-left` / `fly-right` / `fly-up` / `fly-down` | Envoyer, partir, changer |
+| `sneeze` | Pour rire, petits accidents |
+| `puppy-eyes` | Supplier, faire les yeux doux |
+| `doze` | Fatigué, attente trop longue |
+| `beat` | Écouter de la musique, bonne humeur |
 
 Styles d’attente : `startWaiting({ variant: 'spin' | 'wrap' | 'wave' | 'bloom' | 'cross' })`. Les anciens noms d’action de la 0.5 fonctionnent jusqu’à la 1.0 ; voir le [tableau de migration](../CHANGELOG.md#upgrading-from-05x).
 
@@ -227,8 +233,37 @@ Autres méthodes : `setPointerFollow(false)` arrête de suivre le pointeur, `set
 - **3D** : `view="3d"` donne à la tête de l’épaisseur et un visage bombé ; elle se tourne vraiment vers le pointeur et se pose avec un petit rebond. Toutes les expressions, skins et couleurs fonctionnent comme d’habitude. Le code 3D se charge la première fois que la 3D est activée.
 - **Les expressions bougent la tête** : la tête suit les yeux, hoche et saute. Avec `motion="reduce"`, elle reste immobile.
 - **Yeux arrondis** : les fentes, comme un plissement ou un clignement, ont des bouts ronds ; `eye-style="sharp"` rétablit les coupes droites.
-- **Couleur des yeux** : `eye-color` fonctionne sur l’avatar uni et 131 skins ; les 57 autres gardent leurs yeux texturés (voir `SKINS[id].eyeColor`). `transparent` fonctionne sur toutes les skins.
+- **Couleur des yeux** : `eye-color` fonctionne sur l’avatar uni et 125 skins ; les 143 autres gardent leurs yeux texturés (voir `SKINS[id].eyeColor`). `transparent` fonctionne sur toutes les skins.
 - **Interaction** : les yeux suivent le pointeur ; tirer la tête la fait onduler comme de la gelée ; appuyer au centre l’écrase ; l’antenne se tire et revient comme un ressort ; agitez le pointeur sur son front et il ferme les yeux pour venir se blottir.
+
+<p align="center">
+  <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
+</p>
+
+## Formes de tête
+
+22 formes de tête (19 nouvelles dans la 0.10) : l’originale en carrée, standard et ronde, la fleur de 4 à 8 pétales (5), le polygone de 3 à 6 côtés (4) et 10 autres formes. Chacune a sa propre épaisseur en 3D, et toutes les expressions, skins et interactions fonctionnent dessus.
+
+```html
+<boop-face head-shape="cloud"></boop-face>
+```
+
+```js
+avatar.setHeadShape('cloud');
+avatar.setHeadShape('flower', { petals: 6 }); // fleur : 4–8 pétales
+avatar.setHeadShape('polygon', { sides: 3 }); // polygone : 3–6 côtés
+avatar.setHeadShape('original');              // revenir à la tête d’origine
+```
+
+| Nom | Forme | Nom | Forme | Nom | Forme |
+| --- | --- | --- | --- | --- | --- |
+| `original` | Originale (`setHeadRoundness()` de carrée à ronde) | `flower` | Fleur | `polygon` | Polygone |
+| `pillow` | Oreiller | `cloud` | Nuage | `ghost` | Fantôme |
+| `bot` | Robot plat | `fire` | Feu | `cat` | Chat |
+| `water` | Eau | `alien` | Alien | `helmet` | Casque |
+| `retro-bot` | Robot rétro |  |  |  |  |
+
+Seules `original`, `bot` et `retro-bot` portent l’antenne. Les formes marchent dans la version complète comme dans la lite ; leur code se charge la première fois qu’une forme est utilisée. `HEAD_SHAPES` liste tous les noms.
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -236,7 +271,7 @@ Autres méthodes : `setPointerFollow(false)` arrête de suivre le pointeur, `set
 
 ## Skins
 
-188 skins en 17 séries, éclairées par le pointeur, tout en SVG pur. Les numéros ne changent jamais : le numéro de série d’abord, puis deux chiffres pour la skin (305 = série 3, skin 5).
+268 skins en 22 séries, éclairées par le pointeur, tout en SVG pur. Les numéros ne changent jamais : le numéro de série d’abord, puis deux chiffres pour la skin (305 = série 3, skin 5).
 
 ```html
 <boop-face skin="301"></boop-face>
@@ -252,11 +287,15 @@ avatar.setSkin(null); // revenir à une couleur unie
 | Série | Numéros | Série | Numéros | Série | Numéros |
 | --- | --- | --- | --- | --- | --- |
 | Émail | 101–106 | Verre glacé | 201–206 | Gomme | 301–312 |
-| Verre bonbon | 401–406 | Acrylique | 501–512 | Gelée | 601–612 |
+| Verre bonbon | 401–406 | Acrylique | 501–512 | Gelée | 601–616 |
 | Dégradé | 701–712 | Verre dépoli | 801–806 | Métal | 901–930 |
 | Pierres et céramique | 1001–1012 | Bois | 1101–1106 | Balles | 1201–1210 |
-| Transparent et chatoyant | 1301–1305 | Tissu et cuir | 1401–1412 | Douceurs et fruits | 1501–1512 |
-| Nature | 1601–1612 | Motifs et tech | 1701–1717 |  |  |
+| Transparent et chatoyant | 1301–1305 | Tissu et cuir | 1401–1412 | Douceurs et fruits | 1501–1526 |
+| Nature | 1601–1612 | Motifs et tech | 1701–1717 | Verre pailleté ✨ | 1801–1810 |
+| Matériel ✨ | 1901–1924 | Animaux ✨ | 2101–2114 | Verre fumé ✨ | 2201–2207 |
+| Verre miroir ✨ | 2301–2308 |  |  |  |  |
+
+✨ Nouvelles séries de la 0.10.
 
 Toutes les skins sur la [page des skins de Studio](https://boopface.com/demo/?lang=fr#skins). `await loadSkins()` les charge à l’avance ; `SKINS`, `SKIN_SERIES` et `SKIN_NAMES` donnent noms, séries et numéros.
 
@@ -311,6 +350,19 @@ avatar.startSpeaking();                    // l’IA répond
 avatar.setVoiceLevel(0.6);                 // facultatif : volume 0–1
 ```
 
+**Effet coloré** : pendant l’écoute et la parole, une lumière colorée monte du bas de la tête ; pendant la réflexion, elle devient des points colorés qui scintillent ; un anneau de couleur coule le long du bord. Il marche sur la tête unie et sur toutes les skins, en 8 palettes.
+
+```html
+<boop-face voice-look="colorful"></boop-face>
+```
+
+```js
+avatar.setVoiceLook('ocean'); // une autre palette
+avatar.setVoiceLook(null);    // éteint, retour à l’aspect standard
+```
+
+Palettes : `colorful` arc-en-ciel, `ocean` océan, `sunset` coucher de soleil, `forest` forêt, `candy` bonbon, `ice` glace, `gold` or, `mono` noir et blanc. Le code de l’effet coloré se charge la première fois qu’il est activé.
+
 Avec `connectAgent()`, le passage se fait tout seul (OpenAI Realtime, ElevenLabs et d’autres). Une fois que `connectAudio()` reçoit le micro et l’audio de la réponse, les yeux suivent le volume réel :
 
 ```js
@@ -359,13 +411,13 @@ Des exemples qui fonctionnent dès l’ouverture, sans build : [`react.html`](..
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded : les mêmes expressions des yeux sur des écrans de cartes ESP32, STM32 et Raspberry Pi Pico">
 </p>
 
-Les mêmes expressions des yeux sur les écrans de robots et de cartes. Un petit moteur C++11 avec 33 expressions ; les exemples de firmware couvrent 28 combinaisons carte-écran ESP32, ESP32-S3, STM32 et Raspberry Pi Pico (TFT rondes et carrées, écrans en barre, AMOLED, OLED monochromes).
+Les mêmes expressions des yeux sur les écrans de robots et de cartes. Un petit moteur C++11 avec 41 expressions ; les exemples de firmware couvrent 28 combinaisons carte-écran ESP32, ESP32-S3, STM32 et Raspberry Pi Pico (TFT rondes et carrées, écrans en barre, AMOLED, OLED monochromes).
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio : yeux sur l’écran d’une carte, boutons d’expressions et liste des écrans" width="100%">
 
 1. **Aperçu** : le [simulateur en ligne](https://boopface.com/hardware/?lang=fr) exécute le même moteur et simule 32 écrans, pour voir le résultat sans carte.
 2. **Export** : réglez la mise en page, les couleurs et la fréquence d’images, ouvrez l’onglet **Firmware** et cliquez sur **Télécharger le fichier** ; placez `eyes_settings.h` dans `embedded/examples/arduino/` du projet complet (à côté de `main.cpp`) et compilez. Le ZIP de la bibliothèque Arduino ne contient pas ces fichiers ; voir les [Étapes](../embedded/README.fr.md#réglez-dans-le-simulateur-puis-passez-à-la-carte).
-3. **Installation** : dans l’Arduino IDE, ajoutez `BoopFace-Embedded-0.2.2.zip` depuis la [page de version](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) ; dans PlatformIO, utilisez `lib_deps = cxlab/BoopFace@^0.2.2`.
+3. **Installation** : dans l’Arduino IDE, ajoutez `BoopFace-Embedded-0.2.3.zip` depuis la [page de version](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3) ; dans PlatformIO, utilisez `lib_deps = cxlab/BoopFace@^0.2.3`.
 
 ```cpp
 #include <BoopFace.h>
@@ -389,7 +441,7 @@ Expérimental : toutes les configurations compilent en CI, mais toutes n’ont p
 
 - **Mise à niveau depuis Agent Robot Avatar** : renommé en 0.8, même utilisation. Lancez `npm uninstall agent-robot-avatar && npm install boopface` ; l’ancienne balise `<agent-robot-avatar>` fonctionne jusqu’à la 1.0.
 - **Compatibilité** : navigateurs modernes avec ES Modules, Custom Elements et Web Animations ; les tests automatiques couvrent Chromium, Firefox et WebKit.
-- **Version** : **Web v0.9.2**, Embedded v0.2.2 (expérimental). Jusqu’à la 1.0, l’API évolue avec prudence.
+- **Version** : **Web v0.10.0**, Embedded v0.2.3 (expérimental). Jusqu’à la 1.0, l’API évolue avec prudence.
 - **Vitrine** : [projets de la communauté](../SHOWCASE.md), [proposez le vôtre](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml).
 - **Contribuer** : issues et pull requests sont bienvenues ; lisez d’abord [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 

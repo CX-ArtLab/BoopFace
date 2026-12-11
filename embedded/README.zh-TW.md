@@ -8,7 +8,7 @@
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded：同一套眼睛表情，跑在 ESP32、STM32 和樹莓派 Pico 的各種螢幕上">
 </p>
 
-**給小螢幕用的、會做表情的機器人眼睛。** 33 種表情，切換平滑；閒著時自己眨眼、東張西望。支援 ESP32、ESP32-S3、STM32 和樹莓派 Pico，圓屏、方屏、長條屏、AMOLED 和單色 OLED 都能用。MIT 開源，可免費商用。
+**給小螢幕用的、會做表情的機器人眼睛。** 41 種表情，切換平滑；閒著時自己眨眼、東張西望。支援 ESP32、ESP32-S3、STM32 和樹莓派 Pico，圓屏、方屏、長條屏、AMOLED 和單色 OLED 都能用。MIT 開源，可免費商用。
 
 **接線之前先看效果：[線上模擬器](https://boopface.com/hardware/?lang=zh-TW)。** 瀏覽器裡跑的就是這份 C++ 引擎，32 種螢幕隨便換，不需要開發板。
 
@@ -19,8 +19,8 @@
 **安裝**（任選一種）
 
 - **Arduino IDE**：打開程式庫管理員，搜尋 **BoopFace Embedded**。
-- **PlatformIO**：在 `platformio.ini` 裡加 `lib_deps = cxlab/BoopFace@^0.2.2`。
-- **壓縮包**：從[釋出頁](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)下載，用「草稿碼 → 匯入程式庫 → 加入 .ZIP 程式庫」安裝。
+- **PlatformIO**：在 `platformio.ini` 裡加 `lib_deps = cxlab/BoopFace@^0.2.3`。
+- **壓縮包**：從[釋出頁](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3)下載，用「草稿碼 → 匯入程式庫 → 加入 .ZIP 程式庫」安裝。
 
 **一分鐘試用**：打開「檔案 → 範例 → BoopFace Embedded」。
 
@@ -52,7 +52,7 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 
 眼睛會自己眨眼、東張西望。你的程式只需要說「發生了什麼」，表情交給它。接了攝影機或距離感測器，用 `eyes.lookAt(x, y)` 讓眼睛看過去，`eyes.lookAt(0, 0)` 讓它重新自己張望。核心不依賴 Arduino：時間、畫布和螢幕驅動由你的程式提供。
 
-## 全部 33 種表情
+## 全部 41 種表情
 
 | 類別 | 動作名 |
 | --- | --- |
@@ -61,6 +61,7 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 | 等待 | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
 | 語音 | `listening` `speaking` |
 | 個性 | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+| 0.2.3 新增 | `fly-left` `fly-right` `fly-up` `fly-down` `sneeze` `puppy-eyes` `doze` `beat` |
 
 ## 現在的狀態
 
@@ -106,7 +107,7 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 
 用瀏覽器開啟[線上模擬器](https://boopface.com/hardware/?lang=zh-TW)，不需要開發板、Python、Node.js 或編譯工具。
 
-它將**同一份嵌入式 C++ 原始碼編譯成 WebAssembly**，不是原 Web Demo 或另一套 JavaScript 動畫。支援 33 種動作（0.1 的 18 種，加上 0.2 跟隨網頁版 0.9 新增的鞠躬、觀察、思考、眨眼、得意、眩暈、彈跳等 13 種，以及語音套件的聆聽和說話）、自動輪播、暫停/逐幀、注視方向，以及 32 種螢幕預設（圓屏、方屏、長條屏、開發套件和 OLED 五組）和寬高 16–512 的自定義解析度。眼睛預設是圓角，`setRoundEyes(false)` 恢復直角。可設定完整顯示或裁切鋪滿、縮放、偏移與圓形裁切。命名預設使用對應參考模組的 SVG 外框，保留 PCB、玻璃、安裝孔與排線的不同結構；橫屏、豎屏整板旋轉，自定義解析度使用通用外框。開啟「注視跟隨」後，滑鼠可模擬接近的物體；感應範圍、只看移動物體、跟隨速度和離開後的停留時間在庫介面裡設定，真正的攝像頭或感測器接入由宿主程式提供。暫停只凍結時間，仍可切換動作；慢速播放可用於檢查過渡。瀏覽器輸出不能代替真機接線、驅動、重新整理率和效能測試。
+它將**同一份嵌入式 C++ 原始碼編譯成 WebAssembly**，不是原 Web Demo 或另一套 JavaScript 動畫。支援 41 種動作（0.1 的 18 種，加上 0.2 跟隨網頁版 0.9 新增的鞠躬、觀察、思考、眨眼、得意、眩暈、彈跳等 13 種，以及語音套件的聆聽和說話，還有 0.2.3 新增的飛、噴嚏、律動等 8 種）、自動輪播、暫停/逐幀、注視方向，以及 32 種螢幕預設（圓屏、方屏、長條屏、開發套件和 OLED 五組）和寬高 16–512 的自定義解析度。眼睛預設是圓角，`setRoundEyes(false)` 恢復直角。可設定完整顯示或裁切鋪滿、縮放、偏移與圓形裁切。命名預設使用對應參考模組的 SVG 外框，保留 PCB、玻璃、安裝孔與排線的不同結構；橫屏、豎屏整板旋轉，自定義解析度使用通用外框。開啟「注視跟隨」後，滑鼠可模擬接近的物體；感應範圍、只看移動物體、跟隨速度和離開後的停留時間在庫介面裡設定，真正的攝像頭或感測器接入由宿主程式提供。暫停只凍結時間，仍可切換動作；慢速播放可用於檢查過渡。瀏覽器輸出不能代替真機接線、驅動、重新整理率和效能測試。
 
 ## 在模擬器裡調好，直接用到板子上
 
@@ -187,14 +188,16 @@ pio device monitor -b 115200
 
 完整動作還包括 `idle`、`bored`、`input`、`affirm`（肯定）、`surprise`、`random`，以及 0.2 新增的 `observe`、`think`、`ponder`、`bow`、`shake`、`wink`、`smug`、`bounce`、`smug-bounce`、`dizzy`。0.5 版的舊名字（`send`、`warning`、`blocked`、`error` 等）在 1.0 之前仍可使用，對照關係詳見英文介面說明。
 
+0.2.3 新增：`fly-left`、`fly-right`、`fly-up`、`fly-down`、`sneeze`、`puppy-eyes`、`doze`、`beat`，和網頁版 0.10 的新表情一樣。
+
 ## 接入自己的裝置
 
-庫在 `embedded/lib/BoopFace`。Arduino 使用者可將這個目錄複製到自己的 `libraries` 目錄；也可以從[嵌入式釋出頁](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)下載 `BoopFace-Embedded-0.2.2.zip`，用“專案 → 匯入庫 → 新增 .ZIP 庫”安裝。也可以直接在 Arduino 庫管理器裡搜尋 **BoopFace Embedded** 安裝。其他 C++11 平臺可編譯庫的整個 `src` 目錄。
+庫在 `embedded/lib/BoopFace`。Arduino 使用者可將這個目錄複製到自己的 `libraries` 目錄；也可以從[嵌入式釋出頁](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3)下載 `BoopFace-Embedded-0.2.3.zip`，用“專案 → 匯入庫 → 新增 .ZIP 庫”安裝。也可以直接在 Arduino 庫管理器裡搜尋 **BoopFace Embedded** 安裝。其他 C++11 平臺可編譯庫的整個 `src` 目錄。
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) 已收錄 `cxlab/BoopFace`，在 `platformio.ini` 的環境配置中新增：
 
 ```ini
-lib_deps = cxlab/BoopFace@^0.2.2
+lib_deps = cxlab/BoopFace@^0.2.3
 ```
 
 庫裡帶兩個 Arduino IDE 示例，在“檔案 → 示例 → BoopFace Embedded”下：**SerialEyes** 在串列埠監視器裡用字元畫出眼睛，不需要螢幕；**OledSSD1306** 執行在 0.96 寸 128×64 I²C OLED 上（需先安裝 Adafruit SSD1306 庫）。兩個示例都可以在串列埠監視器裡輸入動作名來播放。CI 會為 ESP32 和 RP2040 編譯它們。
