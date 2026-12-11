@@ -8,7 +8,7 @@ import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { join, extname } from 'node:path';
 import { createHash } from 'node:crypto';
-import { chromium } from '/home/ubuntu/APP/GitHub/agent-robot-avatar/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 // Appended to the C++ Action enum in this order (after Speaking): [name, player, argument].
