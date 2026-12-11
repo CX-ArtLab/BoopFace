@@ -108,11 +108,11 @@ test('the colourful voice look shows while the voice kit runs, from markup or se
     out.speaking = [shown(looked), shown(plain)];
     looked.setVoiceLook(null);
     plain.reset();
-    await new Promise(resolve => setTimeout(resolve, 900));
-    out.after = [shown(looked), shown(plain)];
     try { plain.setVoiceLook('rainbow'); out.throws = false; } catch { out.throws = true; }
     return out;
   });
+  // The ring fades out over the next frames (slow machines take a while).
+  await expect.poll(() => page.evaluate(() => ['looked', 'plain'].map(id => !!document.getElementById(id).shadowRoot.querySelector('.vl-ring.on'))), { timeout: 5000 }).toEqual([false, false]);
   expect(result.names).toEqual(['colorful', 'ocean', 'sunset', 'forest', 'candy', 'ice', 'gold', 'mono']);
   expect(result.loadedBeforeUse).toBe(false);
   expect(result.marked).toBe('colorful');
@@ -120,7 +120,6 @@ test('the colourful voice look shows while the voice kit runs, from markup or se
   expect(result.idle).toEqual([false, false]);
   expect(result.listening).toEqual([true, true]);
   expect(result.speaking).toEqual([true, true]);
-  expect(result.after).toEqual([false, false]);
   expect(result.throws).toBe(true);
   expect(warnings.some(text => text.includes('unknown voice look "rainbow"'))).toBe(true);
 });
