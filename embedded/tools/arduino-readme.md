@@ -14,7 +14,7 @@
   <img src="https://raw.githubusercontent.com/CX-ArtLab/boopface/main/assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: the same eye expressions on ESP32, STM32 and Raspberry Pi Pico board screens">
 </p>
 
-**Expressive robot eyes for small screens.** 33 expressions with smooth transitions, on ESP32, ESP32-S3, STM32 and Raspberry Pi Pico. Round and square TFT, bar screens, AMOLED and monochrome OLED. MIT licensed.
+**Expressive robot eyes for small screens.** 41 expressions with smooth transitions, on ESP32, ESP32-S3, STM32 and Raspberry Pi Pico. Round and square TFT, bar screens, AMOLED and monochrome OLED. MIT licensed.
 
 **See it before you wire anything: [online simulator](https://boopface.com/hardware/).** It runs this exact engine in your browser on 32 screens, no board needed.
 
@@ -67,6 +67,7 @@ The eyes blink and look around on their own. `eyes.lookAt(x, y)` turns them towa
 | Waiting | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
 | Voice | `listening` `speaking` |
 | Personality | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+| New in 0.2.3 | `fly-left` `fly-right` `fly-up` `fly-down` `sneeze` `puppy-eyes` `doze` `beat` |
 
 ## Status
 

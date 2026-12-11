@@ -9,7 +9,9 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
-function ensureDefaultGeometry(instance) {
+// Also used by the head shapes, which must keep the original outline before they
+// draw another one.
+export function ensureDefaultGeometry(instance) {
   if (!instance?._headShape || !instance._baseHeadPoints?.length) return false;
   if (instance._headRoundnessDefaultPoints?.length) return true;
 

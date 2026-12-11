@@ -32,10 +32,11 @@ function configNumber(key, fallback, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
-function antennaHome() {
+// instance._shapeAntennaDy moves the ball for a head shape.
+function antennaHome(instance) {
   return {
     x: configNumber('x', ANTENNA_DEFAULTS.x, 60, 180),
-    y: configNumber('y', ANTENNA_DEFAULTS.y, -40, 60),
+    y: configNumber('y', ANTENNA_DEFAULTS.y, -40, 60) + (Number(instance?._shapeAntennaDy) || 0),
   };
 }
 
@@ -60,7 +61,7 @@ function ensureAntenna(instance, now) {
   const svg = instance.shadowRoot?.querySelector('svg');
   if (!svg || !instance._headMotion) return false;
 
-  const home = antennaHome();
+  const home = antennaHome(instance);
   let dot = instance.shadowRoot.getElementById('antennaDot');
   if (!dot) {
     dot = document.createElementNS(SVG_NS, 'circle');
@@ -90,7 +91,7 @@ function antennaTarget(instance) {
   const svg = instance.shadowRoot?.querySelector('svg');
   const headMatrix = instance._headMotion?.getScreenCTM?.();
   const svgMatrix = svg?.getScreenCTM?.();
-  const home = antennaHome();
+  const home = antennaHome(instance);
   if (!svg || !headMatrix || !svgMatrix || typeof DOMPoint === 'undefined') return home;
 
   try {

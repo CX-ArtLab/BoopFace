@@ -145,6 +145,19 @@ function adjustMaterial(instance, material, name) {
   };
 }
 
+// Series 23 镜光玻璃 Mirror Glass (0.10): its look includes the homepage reflection
+// layer (reflector panel, second glint, ball reflection), loaded with the first
+// such skin; any other skin turns it off again.
+function syncReflection(instance, entry) {
+  const native = entry?.native;
+  instance._reflTune = null;
+  if (!native || !native.startsWith('mirror-glass-')) return;
+  Promise.all([import('./skins/home-glass.js'), import('./skins/face-reflection.js')]).then(([glass, layer]) => {
+    if (SKIN_CATALOG[instance._skinShown]?.native !== native) return;
+    instance._reflTune = glass.HOME_GLASS[native]?.tune || null;
+    instance._reflStop ??= layer.attachReflection(instance, () => instance._reflTune);
+  }, () => {});
+}
 function render(instance) {
   const name = instance._skinName ?? null;
   if (instance._skinShown === name || !instance._head) return;
@@ -172,6 +185,7 @@ function render(instance) {
   instance._material = null;
   if (!entry?.native) showNative?.(instance, null);
   instance._skinShown = name;
+  syncReflection(instance, entry);
   // Without a skin the head takes the current color attribute again.
   if (!entry) {
     baseApplyColor.call(instance, instance.getAttribute('color'));

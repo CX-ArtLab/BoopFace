@@ -1,6 +1,7 @@
 #include "BoopFace.h"
 #include "BoopFaceWebMotion.h"
 #include "BoopFaceWebMotionNew.h"
+#include "BoopFaceWebMotionMore.h"
 
 #include <math.h>
 #include <string.h>
@@ -21,9 +22,11 @@ const char* const NAMES[] = {
   "idle", "bored", "waiting-spin", "waiting-wrap", "input", "affirm", "success", "failure",
   "wary", "inspect", "angry", "refuse", "surprise", "love", "random", "sleep", "wake", "waiting-wave",
   "observe", "ponder", "think", "waiting-bloom", "waiting-cross", "shape-wait", "bow", "shake",
-  "smug", "wink", "dizzy", "bounce", "smug-bounce", "listening", "speaking"
+  "smug", "wink", "dizzy", "bounce", "smug-bounce", "listening", "speaking",
+  "fly-left", "fly-right", "fly-up", "fly-down", "sneeze", "puppy-eyes", "doze", "beat"
 };
 const unsigned FIRST_NEW = static_cast<unsigned>(Action::Observe);
+const unsigned FIRST_MORE = static_cast<unsigned>(Action::FlyLeft);
 
 // Names that still parse, matching the Web avatar: "waiting" is the generic name
 // for the default spin, the others are deprecated and removed in 1.0.
@@ -53,7 +56,8 @@ static float lerpAngle(float a, float b, float t) {
 
 Eyes::Pose Eyes::webPose(Action action, uint32_t elapsed) {
   const unsigned id = static_cast<unsigned>(action);
-  const auto& clip = id >= FIRST_NEW ? web_reference::NEW_CLIPS[id - FIRST_NEW] : web_reference::CLIPS[id];
+  const auto& clip = id >= FIRST_MORE ? web_reference::MORE_CLIPS[id - FIRST_MORE]
+      : id >= FIRST_NEW ? web_reference::NEW_CLIPS[id - FIRST_NEW] : web_reference::CLIPS[id];
   if (!clip.count) return webPose(Action::Idle, 0);
   const uint32_t index = elapsed / 20;
   const unsigned a = index < clip.count ? index : clip.count - 1;
@@ -136,6 +140,8 @@ uint32_t Eyes::duration(Action action) {
       const unsigned index = static_cast<unsigned>(action);
       if (index >= FIRST_NEW && index <= static_cast<unsigned>(Action::SmugBounce))
         return web_reference::NEW_CLIPS[index - FIRST_NEW].count * 20u;
+      if (index >= FIRST_MORE && index < static_cast<unsigned>(Action::Count))
+        return web_reference::MORE_CLIPS[index - FIRST_MORE].count * 20u;
       return 0;
     }
   }

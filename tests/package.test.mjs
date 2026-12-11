@@ -107,13 +107,13 @@ test('packed package installs and can be imported without browser globals', asyn
       '--eval',
       "import('boopface').then(module => console.log(Object.keys(module).sort().join(',')))",
     ], { cwd: consumer });
-    assert.match(imported, /BoopFace,SKINS,SKIN_NAMES,SKIN_SERIES,VERSION,connectAgent,default,loadSkins/);
+    assert.match(imported, /BoopFace,HEAD_SHAPES,SKINS,SKIN_NAMES,SKIN_SERIES,VERSION,VOICE_LOOKS,connectAgent,default,loadSkins/);
     const lite = run(process.execPath, [
       '--input-type=module',
       '--eval',
       "import('boopface/lite').then(module => console.log(Object.keys(module).sort().join(',')))",
     ], { cwd: consumer });
-    assert.match(lite, /BoopFace,VERSION,connectAgent,default/);
+    assert.match(lite, /BoopFace,HEAD_SHAPES,VERSION,VOICE_LOOKS,connectAgent,default/);
 
     const packageJson = JSON.parse(await readFile(path.join(consumer, 'node_modules', 'boopface', 'package.json'), 'utf8'));
     assert.notEqual(packageJson.sideEffects, false);

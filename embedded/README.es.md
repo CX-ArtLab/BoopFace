@@ -8,7 +8,7 @@
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: las mismas expresiones de ojos en pantallas de ESP32, STM32 y Raspberry Pi Pico">
 </p>
 
-**Ojos de robot expresivos para pantallas pequeñas.** 33 expresiones con transiciones suaves; en reposo parpadean y miran alrededor por sí solos. Para ESP32, ESP32-S3, STM32 y Raspberry Pi Pico, en pantallas redondas, cuadradas y alargadas, AMOLED y OLED monocromas. Código abierto MIT, gratis también para uso comercial.
+**Ojos de robot expresivos para pantallas pequeñas.** 41 expresiones con transiciones suaves; en reposo parpadean y miran alrededor por sí solos. Para ESP32, ESP32-S3, STM32 y Raspberry Pi Pico, en pantallas redondas, cuadradas y alargadas, AMOLED y OLED monocromas. Código abierto MIT, gratis también para uso comercial.
 
 **Míralo antes de cablear nada: [simulador en línea](https://boopface.com/hardware/?lang=es).** Ejecuta en el navegador este mismo motor C++ en 32 pantallas, sin placa.
 
@@ -19,8 +19,8 @@
 **Instalar** (elige una forma)
 
 - **Arduino IDE**: abre el Gestor de bibliotecas y busca **BoopFace Embedded**.
-- **PlatformIO**: añade `lib_deps = cxlab/BoopFace@^0.2.2` en `platformio.ini`.
-- **ZIP**: descárgalo de la [página de la versión](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) e instálalo con *Programa → Incluir biblioteca → Añadir biblioteca .ZIP*.
+- **PlatformIO**: añade `lib_deps = cxlab/BoopFace@^0.2.3` en `platformio.ini`.
+- **ZIP**: descárgalo de la [página de la versión](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3) e instálalo con *Programa → Incluir biblioteca → Añadir biblioteca .ZIP*.
 
 **Pruébalo en un minuto**: abre *Archivo → Ejemplos → BoopFace Embedded*.
 
@@ -52,7 +52,7 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 
 Los ojos parpadean y miran alrededor por sí solos. Tu programa solo dice lo que pasó; de la cara se encarga el motor. Con una cámara o un sensor de distancia, `eyes.lookAt(x, y)` los hace mirar hacia allí y `eyes.lookAt(0, 0)` los deja mirar alrededor otra vez. El núcleo no depende de Arduino: tu programa aporta el reloj, el búfer de píxeles y el driver de la pantalla.
 
-## Las 33 expresiones
+## Las 41 expresiones
 
 | Tipo | Nombres |
 | --- | --- |
@@ -61,6 +61,7 @@ Los ojos parpadean y miran alrededor por sí solos. Tu programa solo dice lo que
 | Espera | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
 | Voz | `listening` `speaking` |
 | Personalidad | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+| Nuevas en 0.2.3 | `fly-left` `fly-right` `fly-up` `fly-down` `sneeze` `puppy-eyes` `doze` `beat` |
 
 ## Estado actual
 
@@ -106,7 +107,7 @@ El controlador de pantalla de cada configuración ocupa un pequeño bloque en `e
 
 Abre el [simulador en línea](https://boopface.com/hardware/?lang=es) en el navegador. No necesita placa, Python, Node.js ni compilador.
 
-Es **el mismo código C++ embebido compilado a WebAssembly**, no la demo web ni otra animación en JavaScript. Ofrece 33 acciones (las 18 de la 0.1, más 13 que la 0.2 trae de la web 0.9, como reverencia, observar, pensar, guiño, presumido, mareo y rebote, y escuchar y hablar del kit de voz), ciclo automático, pausa y avance por fotogramas, dirección de la mirada, 32 pantallas predefinidas en cinco grupos (redondas, cuadradas, alargadas, kits de desarrollo y OLED) y resoluciones personalizadas de 16 a 512 por eje. Los ojos son redondeados por defecto; `setRoundEyes(false)` recupera los cortes rectos. Se puede ajustar mostrar entero o recortar para llenar, zoom, desplazamientos y recorte circular. La salida del navegador no sustituye las pruebas de cableado, controlador, frecuencia de refresco ni rendimiento en hardware real.
+Es **el mismo código C++ embebido compilado a WebAssembly**, no la demo web ni otra animación en JavaScript. Ofrece 41 acciones (las 18 de la 0.1, más 13 que la 0.2 trae de la web 0.9, como reverencia, observar, pensar, guiño, presumido, mareo y rebote, y escuchar y hablar del kit de voz, y las 8 de la 0.2.3, como volar, estornudar y ritmo), ciclo automático, pausa y avance por fotogramas, dirección de la mirada, 32 pantallas predefinidas en cinco grupos (redondas, cuadradas, alargadas, kits de desarrollo y OLED) y resoluciones personalizadas de 16 a 512 por eje. Los ojos son redondeados por defecto; `setRoundEyes(false)` recupera los cortes rectos. Se puede ajustar mostrar entero o recortar para llenar, zoom, desplazamientos y recorte circular. La salida del navegador no sustituye las pruebas de cableado, controlador, frecuencia de refresco ni rendimiento en hardware real.
 
 ## Ajusta en el simulador y pásalo a la placa
 
@@ -187,14 +188,16 @@ Por el puerto serie envía el nombre de la acción en inglés, terminado en salt
 
 También están `idle`, `bored`, `input`, `affirm`, `surprise`, `random` y, desde la 0.2, `observe`, `think`, `ponder`, `bow`, `shake`, `wink`, `smug`, `bounce`, `smug-bounce` y `dizzy`. Los nombres antiguos de la 0.5 (`send`, `warning`, `blocked`, `error`, etc.) funcionan hasta la 1.0; la tabla de equivalencias está en la documentación en inglés.
 
+Nuevas en 0.2.3: `fly-left`, `fly-right`, `fly-up`, `fly-down`, `sneeze`, `puppy-eyes`, `doze`, `beat`, las mismas expresiones nuevas de la web 0.10.
+
 ## Integrarlo en tu dispositivo
 
-La biblioteca está en `embedded/lib/BoopFace`. En Arduino, copia esa carpeta a tu carpeta `libraries`, o descarga `BoopFace-Embedded-0.2.2.zip` desde la [página de la versión embebida](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) e instálalo con *Programa → Incluir biblioteca → Añadir biblioteca .ZIP*. También está en el Gestor de bibliotecas de Arduino: busca **BoopFace Embedded**. En otras plataformas C++11, compila la carpeta `src` completa.
+La biblioteca está en `embedded/lib/BoopFace`. En Arduino, copia esa carpeta a tu carpeta `libraries`, o descarga `BoopFace-Embedded-0.2.3.zip` desde la [página de la versión embebida](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3) e instálalo con *Programa → Incluir biblioteca → Añadir biblioteca .ZIP*. También está en el Gestor de bibliotecas de Arduino: busca **BoopFace Embedded**. En otras plataformas C++11, compila la carpeta `src` completa.
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) ya incluye `cxlab/BoopFace`; añádelo a tu entorno en `platformio.ini`:
 
 ```ini
-lib_deps = cxlab/BoopFace@^0.2.2
+lib_deps = cxlab/BoopFace@^0.2.3
 ```
 
 La biblioteca trae dos ejemplos para el Arduino IDE, en *Archivo → Ejemplos → BoopFace Embedded*: **SerialEyes** dibuja los ojos con caracteres en el monitor serie y no necesita pantalla; **OledSSD1306** funciona en una OLED I²C de 0,96″ 128×64 (instala antes la biblioteca Adafruit SSD1306). En ambos se escribe el nombre de la acción en el monitor serie. CI los compila para ESP32 y RP2040.

@@ -8,7 +8,7 @@
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: the same eye expressions on ESP32, STM32 and Raspberry Pi Pico board screens">
 </p>
 
-**Expressive robot eyes for small screens.** 33 expressions with smooth transitions; while idle they blink and look around on their own. ESP32, ESP32-S3, STM32 and Raspberry Pi Pico, on round, square and bar TFTs, AMOLED and monochrome OLED. MIT licensed, free for commercial use too.
+**Expressive robot eyes for small screens.** 41 expressions with smooth transitions; while idle they blink and look around on their own. ESP32, ESP32-S3, STM32 and Raspberry Pi Pico, on round, square and bar TFTs, AMOLED and monochrome OLED. MIT licensed, free for commercial use too.
 
 **See it before you wire anything: [online simulator](https://boopface.com/hardware/?lang=en).** It runs this exact C++ engine in your browser on 32 screens, no board needed.
 
@@ -19,8 +19,8 @@
 **Install** (pick one)
 
 - **Arduino IDE**: open the Library Manager and search for **BoopFace Embedded**.
-- **PlatformIO**: add `lib_deps = cxlab/BoopFace@^0.2.2` to `platformio.ini`.
-- **ZIP**: download it from the [release page](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) and use *Sketch → Include Library → Add .ZIP Library*.
+- **PlatformIO**: add `lib_deps = cxlab/BoopFace@^0.2.3` to `platformio.ini`.
+- **ZIP**: download it from the [release page](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3) and use *Sketch → Include Library → Add .ZIP Library*.
 
 **Try it in a minute**: open *File → Examples → BoopFace Embedded*.
 
@@ -52,7 +52,7 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 
 The eyes blink and look around on their own. Your program only says what happened; the face does the rest. With a camera or a distance sensor, `eyes.lookAt(x, y)` turns the eyes toward it and `eyes.lookAt(0, 0)` lets them look around again. The core has no Arduino dependency: your program supplies the clock, the pixel buffer and the display driver.
 
-## All 33 expressions
+## All 41 expressions
 
 | Kind | Names |
 | --- | --- |
@@ -61,6 +61,7 @@ The eyes blink and look around on their own. Your program only says what happene
 | Waiting | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
 | Voice | `listening` `speaking` |
 | Personality | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+| New in 0.2.3 | `fly-left` `fly-right` `fly-up` `fly-down` `sneeze` `puppy-eyes` `doze` `beat` |
 
 ## Status
 
@@ -84,7 +85,7 @@ The Web and embedded implementations share expression names and visual design. T
 
 Open the [online simulator](https://boopface.com/hardware/?lang=en) in a current browser. No board, compiler, Python or Node.js is needed.
 
-The preview runs **this exact embedded C++ engine compiled to WebAssembly**, not the separate Web avatar renderer. It offers 33 actions (the 18 of 0.1, plus 13 that 0.2 brings over from the Web avatar 0.9, such as bow, observe, think, wink, smug, dizzy and bounce, and the Voice Kit's listening and speaking), cycling/manual interruption, pause/step, playback speed, explicit gaze, blink/transition switches, and 32 screen presets in five groups (round, square, bar, dev kits and OLEDs) plus custom resolutions from 16 to 512 pixels per axis. Eyes are rounded by default; `setRoundEyes(false)` keeps the straight cuts. Layout controls include aspect-preserving fit, crop-to-fill, zoom, offsets and circular clipping. Named presets use SVG front views of specific reference modules. TFT mode centers a 240×160 mask inside a 240×240 canvas, matching the Arduino example. OLED mode renders a 128×64 mask; it does not emulate the display driver's page conversion. Changing the screen restarts the simulation; timing, layout and display changes apply without restarting, and hidden tabs freeze its clock. This validates animation, not board performance or screen electronics.
+The preview runs **this exact embedded C++ engine compiled to WebAssembly**, not the separate Web avatar renderer. It offers 41 actions (the 18 of 0.1, plus 13 that 0.2 brings over from the Web avatar 0.9, such as bow, observe, think, wink, smug, dizzy and bounce, and the Voice Kit's listening and speaking, and the 8 of 0.2.3 such as fly, sneeze and beat), cycling/manual interruption, pause/step, playback speed, explicit gaze, blink/transition switches, and 32 screen presets in five groups (round, square, bar, dev kits and OLEDs) plus custom resolutions from 16 to 512 pixels per axis. Eyes are rounded by default; `setRoundEyes(false)` keeps the straight cuts. Layout controls include aspect-preserving fit, crop-to-fill, zoom, offsets and circular clipping. Named presets use SVG front views of specific reference modules. TFT mode centers a 240×160 mask inside a 240×240 canvas, matching the Arduino example. OLED mode renders a 128×64 mask; it does not emulate the display driver's page conversion. Changing the screen restarts the simulation; timing, layout and display changes apply without restarting, and hidden tabs freeze its clock. This validates animation, not board performance or screen electronics.
 
 The [online simulator](https://boopface.com/hardware/?lang=en) supports 10 languages; exported settings comments follow the selected language.
 
@@ -201,10 +202,10 @@ reset
 Install [BoopFace from PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace) by adding this dependency to your environment in `platformio.ini`:
 
 ```ini
-lib_deps = cxlab/BoopFace@^0.2.2
+lib_deps = cxlab/BoopFace@^0.2.3
 ```
 
-For Arduino IDE, download `BoopFace-Embedded-0.2.2.zip` from the [embedded release](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2) and import it with *Sketch → Include Library → Add .ZIP Library*, or copy `lib/BoopFace` into an Arduino `libraries` folder. It is also in the Arduino Library Manager: search for **BoopFace Embedded**. For non-Arduino projects, compile the source directory into your C++11 application; no Arduino library is needed.
+For Arduino IDE, download `BoopFace-Embedded-0.2.3.zip` from the [embedded release](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3) and import it with *Sketch → Include Library → Add .ZIP Library*, or copy `lib/BoopFace` into an Arduino `libraries` folder. It is also in the Arduino Library Manager: search for **BoopFace Embedded**. For non-Arduino projects, compile the source directory into your C++11 application; no Arduino library is needed.
 
 The library ships two Arduino IDE examples under *File → Examples → BoopFace Embedded*: **SerialEyes** draws the eyes as text in the Serial Monitor and needs no screen, and **OledSSD1306** runs them on a 0.96″ 128×64 I²C OLED (install *Adafruit SSD1306* first). Both take action names typed in the Serial Monitor. CI compiles them for ESP32 and RP2040.
 
@@ -237,7 +238,7 @@ The application provides an advancing `uint32_t` millisecond clock. A clock roll
 
 ## Actions and lifecycle
 
-`idle`, `bored`, `waiting-spin`, `waiting-wrap`, `input`, `affirm`, `success`, `failure`, `wary`, `inspect`, `angry`, `refuse`, `surprise`, `love`, `random`, `sleep`, `wake`, `waiting-wave`, and since 0.2 `observe`, `ponder`, `think`, `waiting-bloom`, `waiting-cross`, `shape-wait`, `bow`, `shake`, `smug`, `wink`, `dizzy`, `bounce`, `smug-bounce`, `listening`, `speaking` (appended in this order, so the earlier numeric IDs stay).
+`idle`, `bored`, `waiting-spin`, `waiting-wrap`, `input`, `affirm`, `success`, `failure`, `wary`, `inspect`, `angry`, `refuse`, `surprise`, `love`, `random`, `sleep`, `wake`, `waiting-wave`, and since 0.2 `observe`, `ponder`, `think`, `waiting-bloom`, `waiting-cross`, `shape-wait`, `bow`, `shake`, `smug`, `wink`, `dizzy`, `bounce`, `smug-bounce`, `listening`, `speaking`, and since 0.2.3 `fly-left`, `fly-right`, `fly-up`, `fly-down`, `sneeze`, `puppy-eyes`, `doze`, `beat` (appended in this order, so the earlier numeric IDs stay).
 
 `waiting-wave` is an additional persistent waiting variant restored from the first experimental C++ implementation: two elliptical eyes bob with a 1400 ms period and staggered phase. The original waiting variants remain available. The SVG waiting-wave variant is separately tuned to three 1100 ms cycles; this hardware variant retains its earlier continuous 1400 ms motion. Its numeric ID is appended after `wake` to retain existing command IDs.
 

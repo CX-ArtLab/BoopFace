@@ -39,6 +39,7 @@ const ACTION_NAMES = new Set([
   'input', 'listening', 'speaking', 'affirm', 'success', 'failure', 'wary', 'inspect', 'angry', 'refuse',
   'surprise', 'love', 'random', 'sleep', 'wake',
   'bow', 'shake', 'observe', 'think', 'ponder', 'shape-wait', 'bounce', 'smug-bounce', 'dizzy', 'wink', 'smug',
+  'fly-left', 'fly-right', 'fly-up', 'fly-down', 'sneeze', 'puppy-eyes', 'doze', 'beat',
 ]);
 
 // Plain words: our own state names, useChat status values and common synonyms.

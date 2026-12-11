@@ -29,7 +29,22 @@ function paintKey(face) {
 async function wallColors(face) {
   const skin = skinOf(face);
   if (skin) {
-    try { const { SKIN_CATALOG } = await import('./skins/catalog.js'); const base = SKIN_CATALOG[skin]?.base; if (base?.length) return base; } catch { /* lite build */ }
+    try {
+      const { SKIN_CATALOG } = await import('./skins/catalog.js');
+      const entry = SKIN_CATALOG[skin], base = entry?.base;
+      if (base?.length) {
+        // Glass that fades out toward the bottom (see-through skins) gets a side
+        // wall that fades the same way; an opaque wall would show through the
+        // glass and turn the whole head dark.
+        let fade = null;
+        if (entry.native) {
+          const { NATIVE_SKINS } = await import('./skins/native.js');
+          const t = NATIVE_SKINS[entry.native]?.fixedTune;
+          if (Array.isArray(t?.stopOpacities)) fade = t.stopOpacities.map(v => v * (t.baseOpacity ?? 1));
+        }
+        return fade ? base.map((color, i) => ({ color, opacity: fade[i] ?? 1 })) : base;
+      }
+    } catch { /* lite build */ }
   }
   return [face.getAttribute('color') || '#08090b'];
 }
@@ -68,6 +83,7 @@ async function build(face, v, key) {
   const size = Math.round(face.getBoundingClientRect().width) || 112;
   const captured = await captureSkin(skinOf(face) || null, face._headRoundness ?? 50, {
     color: face.getAttribute('color'), eyeColor: face.getAttribute('eye-color'), eyeStyle: face.getAttribute('eye-style'),
+    shape: face._shapeCapture || null, // head shapes (0.10)
   });
   if (token !== v.token || !face.isConnected) return;
   const sideColors = await wallColors(face);

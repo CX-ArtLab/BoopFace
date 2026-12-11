@@ -1,4 +1,6 @@
 import BoopFace, {
+  HEAD_SHAPES,
+  VOICE_LOOKS,
   SKIN_NAMES,
   SKIN_SERIES,
   SKINS,
@@ -8,6 +10,8 @@ import BoopFace, {
   type BoopFaceActionSource,
   type BoopFaceActionStateDetail,
   type BoopFaceCanonicalAction,
+  type BoopFaceHeadShape,
+  type BoopFaceVoiceLook,
   type BoopFaceMotion,
   type BoopFaceSkin,
   type BoopFaceState,
@@ -135,3 +139,22 @@ const stopAudio: () => void = voiceAgent.connectAudio({ input: new MediaStream()
 stopAudio();
 // @ts-expect-error the voice set has no variants
 void avatar.startSpeaking({ variant: 'bars' });
+
+// 0.10: head shapes.
+const shapeName: BoopFaceHeadShape | undefined = HEAD_SHAPES[0];
+void shapeName;
+avatar.setHeadShape('cloud').setHeadShape('flower', { petals: 6 }).setHeadShape('polygon', { sides: 3 });
+const shownShape: BoopFaceHeadShape = avatar.getHeadShape();
+void shownShape;
+// @ts-expect-error not a head shape
+avatar.setHeadShape('banana');
+
+// 0.10: new expressions and the voice look.
+for (const name of ['fly-left', 'fly-right', 'fly-up', 'fly-down', 'sneeze', 'puppy-eyes', 'doze', 'beat'] as const) avatar.play(name);
+const look: BoopFaceVoiceLook | undefined = VOICE_LOOKS[0];
+void look;
+avatar.setVoiceLook('ocean').setVoiceLook(null);
+const shownLook: BoopFaceVoiceLook | null = avatar.getVoiceLook();
+void shownLook;
+// @ts-expect-error not a palette
+avatar.setVoiceLook('rainbow');

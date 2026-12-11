@@ -8,7 +8,7 @@
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: 같은 눈 표정이 ESP32, STM32, 라즈베리 파이 Pico의 여러 화면에서 움직입니다">
 </p>
 
-**작은 화면을 위한, 표정이 풍부한 로봇 눈.** 33가지 표정이 부드럽게 바뀌고, 쉬는 동안에는 스스로 깜빡이고 두리번거립니다. ESP32, ESP32-S3, STM32, 라즈베리 파이 Pico를 지원하고 원형·사각·가로형 화면, AMOLED, 흑백 OLED에서 쓸 수 있습니다. MIT 오픈소스라 상업용으로도 무료입니다.
+**작은 화면을 위한, 표정이 풍부한 로봇 눈.** 41가지 표정이 부드럽게 바뀌고, 쉬는 동안에는 스스로 깜빡이고 두리번거립니다. ESP32, ESP32-S3, STM32, 라즈베리 파이 Pico를 지원하고 원형·사각·가로형 화면, AMOLED, 흑백 OLED에서 쓸 수 있습니다. MIT 오픈소스라 상업용으로도 무료입니다.
 
 **배선하기 전에 먼저 보기: [온라인 시뮬레이터](https://boopface.com/hardware/?lang=ko).** 브라우저에서 돌아가는 것이 바로 이 C++ 엔진입니다. 32가지 화면을 바꿔 볼 수 있고 보드는 필요 없습니다.
 
@@ -19,8 +19,8 @@
 **설치**(하나만 고르세요)
 
 - **Arduino IDE**: 라이브러리 매니저에서 **BoopFace Embedded**를 검색합니다.
-- **PlatformIO**: `platformio.ini`에 `lib_deps = cxlab/BoopFace@^0.2.2`를 추가합니다.
-- **ZIP**: [릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)에서 내려받아 "스케치 → 라이브러리 포함하기 → .ZIP 라이브러리 추가"로 설치합니다.
+- **PlatformIO**: `platformio.ini`에 `lib_deps = cxlab/BoopFace@^0.2.3`를 추가합니다.
+- **ZIP**: [릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3)에서 내려받아 "스케치 → 라이브러리 포함하기 → .ZIP 라이브러리 추가"로 설치합니다.
 
 **1분 만에 써 보기**: "파일 → 예제 → BoopFace Embedded"를 엽니다.
 
@@ -52,7 +52,7 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 
 눈은 스스로 깜빡이고 두리번거립니다. 프로그램은 "무슨 일이 있었는지"만 알려 주면 되고, 표정은 엔진이 맡습니다. 카메라나 거리 센서가 있으면 `eyes.lookAt(x, y)`로 그쪽을 보게 하고, `eyes.lookAt(0, 0)`으로 다시 스스로 둘러보게 합니다. 코어는 Arduino에 의존하지 않습니다. 시간, 화면 버퍼, 화면 드라이버는 프로그램이 제공합니다.
 
-## 33가지 표정 전체
+## 41가지 표정 전체
 
 | 종류 | 동작 이름 |
 | --- | --- |
@@ -61,6 +61,7 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 | 대기 | `waiting-spin` `waiting-wrap` `waiting-wave` `waiting-bloom` `waiting-cross` `shape-wait` `input` |
 | 음성 | `listening` `speaking` |
 | 개성 | `love` `wink` `smug` `smug-bounce` `bounce` `bow` `dizzy` `random` |
+| 0.2.3 새 표정 | `fly-left` `fly-right` `fly-up` `fly-down` `sneeze` `puppy-eyes` `doze` `beat` |
 
 ## 현재 상태
 
@@ -106,7 +107,7 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 
 브라우저로 [온라인 시뮬레이터](https://boopface.com/hardware/?lang=ko)를 엽니다. 개발 보드, Python, Node.js, 컴파일러가 필요 없습니다.
 
-**같은 임베디드 C++ 소스를 WebAssembly로 컴파일한 것**으로, 웹 데모나 별도의 JavaScript 애니메이션이 아닙니다. 동작 33개(0.1의 18개에, 0.2에서 웹 버전 0.9를 따라 추가된 인사, 관찰, 생각, 윙크, 으쓱, 어지러움, 통통 튀기 등 13개와 음성 키트의 듣기·말하기), 자동 순환, 일시 정지와 한 프레임씩 보기, 시선 방향, 5개 그룹(원형, 사각형, 가로형, 개발 키트, OLED) 32가지 화면 프리셋, 가로세로 16–512의 사용자 해상도를 지원합니다. 눈은 기본으로 모서리가 둥글며 `setRoundEyes(false)`로 직각으로 되돌릴 수 있습니다. 전체 표시 또는 잘라서 채우기, 확대·축소, 오프셋, 원형 잘라내기를 설정할 수 있습니다. 브라우저 출력은 실제 배선, 드라이버, 주사율, 성능 테스트를 대신하지 못합니다.
+**같은 임베디드 C++ 소스를 WebAssembly로 컴파일한 것**으로, 웹 데모나 별도의 JavaScript 애니메이션이 아닙니다. 동작 41개(0.1의 18개에, 0.2에서 웹 버전 0.9를 따라 추가된 인사, 관찰, 생각, 윙크, 으쓱, 어지러움, 통통 튀기 등 13개와 음성 키트의 듣기·말하기, 0.2.3의 날기·재채기·리듬 등 8개), 자동 순환, 일시 정지와 한 프레임씩 보기, 시선 방향, 5개 그룹(원형, 사각형, 가로형, 개발 키트, OLED) 32가지 화면 프리셋, 가로세로 16–512의 사용자 해상도를 지원합니다. 눈은 기본으로 모서리가 둥글며 `setRoundEyes(false)`로 직각으로 되돌릴 수 있습니다. 전체 표시 또는 잘라서 채우기, 확대·축소, 오프셋, 원형 잘라내기를 설정할 수 있습니다. 브라우저 출력은 실제 배선, 드라이버, 주사율, 성능 테스트를 대신하지 못합니다.
 
 ## 시뮬레이터에서 맞추고 바로 보드로
 
@@ -187,14 +188,16 @@ pio device monitor -b 115200
 
 그 밖에 `idle`, `bored`, `input`, `affirm`, `surprise`, `random`, 그리고 0.2에서 추가된 `observe`, `think`, `ponder`, `bow`, `shake`, `wink`, `smug`, `bounce`, `smug-bounce`, `dizzy`가 있습니다. 0.5의 옛 이름(`send`, `warning`, `blocked`, `error` 등)은 1.0까지 쓸 수 있으며, 대응표는 영어 설명을 보세요.
 
+0.2.3에서 추가: `fly-left`, `fly-right`, `fly-up`, `fly-down`, `sneeze`, `puppy-eyes`, `doze`, `beat`. 웹 버전 0.10의 새 표정과 같습니다.
+
 ## 내 장치에 넣기
 
-라이브러리는 `embedded/lib/BoopFace`에 있습니다. Arduino에서는 이 디렉터리를 내 `libraries` 폴더에 복사하거나, [임베디드 릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.2)에서 `BoopFace-Embedded-0.2.2.zip`을 내려받아 "스케치 → 라이브러리 포함하기 → .ZIP 라이브러리 추가"로 설치합니다. Arduino 라이브러리 관리자에서 **BoopFace Embedded**를 검색해 설치할 수도 있습니다. 다른 C++11 환경에서는 라이브러리의 `src` 디렉터리 전체를 컴파일하면 됩니다.
+라이브러리는 `embedded/lib/BoopFace`에 있습니다. Arduino에서는 이 디렉터리를 내 `libraries` 폴더에 복사하거나, [임베디드 릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3)에서 `BoopFace-Embedded-0.2.3.zip`을 내려받아 "스케치 → 라이브러리 포함하기 → .ZIP 라이브러리 추가"로 설치합니다. Arduino 라이브러리 관리자에서 **BoopFace Embedded**를 검색해 설치할 수도 있습니다. 다른 C++11 환경에서는 라이브러리의 `src` 디렉터리 전체를 컴파일하면 됩니다.
 
 [PlatformIO](https://registry.platformio.org/libraries/cxlab/BoopFace)에 `cxlab/BoopFace`가 등록되어 있습니다. `platformio.ini`의 환경에 추가하세요:
 
 ```ini
-lib_deps = cxlab/BoopFace@^0.2.2
+lib_deps = cxlab/BoopFace@^0.2.3
 ```
 
 라이브러리에는 Arduino IDE 예제가 두 개 있으며 "파일 → 예제 → BoopFace Embedded"에 있습니다. **SerialEyes**는 시리얼 모니터에 문자로 눈을 그려 화면이 필요 없고, **OledSSD1306**은 0.96인치 128×64 I²C OLED에서 동작합니다(먼저 Adafruit SSD1306 라이브러리 설치). 두 예제 모두 시리얼 모니터에 동작 이름을 입력하면 재생합니다. CI에서 ESP32와 RP2040용으로 빌드합니다.
