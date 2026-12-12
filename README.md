@@ -8,7 +8,7 @@
 
 [English](https://github.com/CX-ArtLab/boopface/blob/main/README.md) | [简体中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-CN.md) | [Español](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.es.md) | [Русский](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ru.md) | [Français](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.fr.md) | [Português](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.pt.md) | [Deutsch](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.de.md) | [日本語](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ja.md) | [한국어](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ko.md) | [繁體中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-TW.md)
 
-![Version](https://img.shields.io/badge/version-v0.10.0-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
+![Version](https://img.shields.io/badge/version-v0.10.1-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
 
 ![Vanilla JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000) ![Web Component](https://img.shields.io/badge/Web-Native%20Component-5A67D8?style=flat-square) ![SVG](https://img.shields.io/badge/Rendering-SVG-FFB13B?style=flat-square&logo=svg&logoColor=000) ![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-2EA44F?style=flat-square) ![Embedded](https://img.shields.io/badge/Embedded-ESP32%20%7C%20STM32%20%7C%20Pico-E7352C?style=flat-square&logo=espressif&logoColor=white)
 
@@ -86,7 +86,7 @@ https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 - Interactive: the eyes follow the pointer; dragging, squeezing, pressing, pulling the antenna and petting all get a reaction
 - Flat or 3D, 22 head shapes, and 268 skins to switch at any time
 - Events from AI streams drive the expressions directly (AG-UI, OpenAI, Anthropic, Vercel AI SDK), voice conversations included
-- Lightweight: the lite build is about 98 KB
+- Lightweight: the lite build is about 66 KB
 - BoopFace Embedded: the same expressions run on board screens (ESP32, STM32, Raspberry Pi Pico)
 
 <p align="center">
@@ -120,11 +120,11 @@ Without npm: download `boopface-x.y.z.zip` from the [latest release](https://git
 
 | Build | Size |
 | --- | --- |
-| Lite `import 'boopface/lite'`, no skins | about 98 KB |
-| Full, page uses no skin | about 114 KB |
-| Full, with skins | about 209 KB (skin code loads the first time a skin is used) |
+| Lite `import 'boopface/lite'`, no skins | about 66 KB |
+| Full, page uses no skin | about 81 KB |
+| Full, with skins | about 161 KB (skin code loads the first time a skin is used) |
 
-Switching to 3D downloads about 24 KB more; using a head shape, about 12 KB more.
+Switching to 3D downloads about 14 KB more; using a head shape, about 9 KB more.
 
 <p align="center">
   <img src="assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -441,7 +441,7 @@ Experimental: every configuration builds in CI, but not all have been checked on
 
 - **Upgrading from Agent Robot Avatar**: renamed in 0.8, same usage. Run `npm uninstall agent-robot-avatar && npm install boopface`; the old `<agent-robot-avatar>` tag keeps working until 1.0.
 - **Compatibility**: modern browsers with ES Modules, Custom Elements and Web Animations; automated tests cover Chromium, Firefox and WebKit.
-- **Version**: **Web v0.10.0**, Embedded v0.2.3 (experimental). Until 1.0 the API changes carefully.
+- **Version**: **Web v0.10.1**, Embedded v0.2.3 (experimental). Until 1.0 the API changes carefully.
 - **Showcase**: [community projects](SHOWCASE.md), [submit yours](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml).
 - **Contributing**: issues and pull requests are welcome; please read [`CONTRIBUTING.md`](CONTRIBUTING.md) first.
 

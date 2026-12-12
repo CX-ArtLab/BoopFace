@@ -7,6 +7,13 @@ import test from 'node:test';
 import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(import.meta.dirname, '..');
+// After scripts/minify.mjs the checks on how the code is written read the
+// original source kept in the file's source map.
+async function readSource(file) {
+  const code = await readFile(path.join(root, file), 'utf8');
+  if (!code.includes('//# sourceMappingURL=')) return code;
+  return JSON.parse(await readFile(path.join(root, `${file}.map`), 'utf8')).sourcesContent[0];
+}
 const npmCli = process.env.npm_execpath;
 
 function run(command, args, options = {}) {
@@ -59,7 +66,7 @@ test('package contains the complete runtime and excludes the demo', async () => 
   }
 
   for (const file of required.filter(file => file.endsWith('.js'))) {
-    const source = await readFile(path.join(root, file), 'utf8');
+    const source = await readSource(file);
     assert.doesNotMatch(source, /from\s+['"][^'"]+\?v=/, `Cache query remains in ${file}`);
     assert.doesNotMatch(source, /BoopFaceDemo/, `Demo global remains in ${file}`);
   }
@@ -73,11 +80,11 @@ test('package contains the complete runtime and excludes the demo', async () => 
     'src/boopface-love.js',
     'src/boopface-random.js',
   ]) {
-    const source = await readFile(path.join(root, file), 'utf8');
+    const source = await readSource(file);
     assert.doesNotMatch(source, /proto\.(play|reset|_draw)\s*=/, `Legacy method wrapper remains in ${file}`);
   }
 
-  const extensionHost = await readFile(path.join(root, 'src/boopface-extension-host.js'), 'utf8');
+  const extensionHost = await readSource('src/boopface-extension-host.js');
   assert.match(extensionHost, /proto\.play\s*=/, 'Extension host must own play routing');
   assert.match(extensionHost, /proto\.reset\s*=/, 'Extension host must own reset routing');
   assert.match(extensionHost, /proto\._draw\s*=/, 'Extension host must own frame drawing');

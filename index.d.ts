@@ -281,7 +281,7 @@ export declare class BoopFace extends HTMLElement {
   /**
    * Swaps the head's outline; eyes, 3D body and antenna follow, and every
    * expression, skin and interaction keeps working. The shape code (about
-   * 12 KB gzipped) downloads the first time a shape other than `original` is
+   * 9 KB gzipped) downloads the first time a shape other than `original` is
    * used, in the full and the lite build. Same as the `head-shape` attribute.
    * Throws for an unknown name.
    */

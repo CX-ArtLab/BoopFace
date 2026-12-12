@@ -8,7 +8,7 @@
 
 [English](https://github.com/CX-ArtLab/boopface/blob/main/README.md) | [简体中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-CN.md) | [Español](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.es.md) | [Русский](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ru.md) | [Français](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.fr.md) | [Português](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.pt.md) | [Deutsch](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.de.md) | [日本語](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ja.md) | [한국어](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ko.md) | [繁體中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-TW.md)
 
-![Version](https://img.shields.io/badge/version-v0.10.0-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
+![Version](https://img.shields.io/badge/version-v0.10.1-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
 
 ![Vanilla JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000) ![Web Component](https://img.shields.io/badge/Web-Native%20Component-5A67D8?style=flat-square) ![SVG](https://img.shields.io/badge/Rendering-SVG-FFB13B?style=flat-square&logo=svg&logoColor=000) ![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-2EA44F?style=flat-square) ![Embedded](https://img.shields.io/badge/Embedded-ESP32%20%7C%20STM32%20%7C%20Pico-E7352C?style=flat-square&logo=espressif&logoColor=white)
 
@@ -86,7 +86,7 @@ https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 - インタラクティブ：目がポインターを追い、ドラッグ、つぶす、押す、アンテナを引く、なでるのすべてに反応
 - 平面と立体の 2 スタイル、22 種類の頭の形、268 種類のスキンをいつでも着せ替え
 - AI ストリームのイベントがそのまま表情を動かす（AG-UI、OpenAI、Anthropic、Vercel AI SDK）。音声会話にも対応
-- 軽量：ライト版は約 98 KB
+- 軽量：ライト版は約 66 KB
 - BoopFace Embedded 組み込み版：同じ表情が開発ボードの画面でも動く（ESP32、STM32、Raspberry Pi Pico）
 
 <p align="center">
@@ -120,11 +120,11 @@ npm を使わない場合：[最新リリース](https://github.com/CX-ArtLab/bo
 
 | ビルド | サイズ |
 | --- | --- |
-| ライト版 `import 'boopface/lite'`、スキンなし | 約 98 KB |
-| フル版、ページでスキン未使用 | 約 114 KB |
-| フル版、スキン使用 | 約 209 KB（スキンのコードは初めて使うときに読み込み） |
+| ライト版 `import 'boopface/lite'`、スキンなし | 約 66 KB |
+| フル版、ページでスキン未使用 | 約 81 KB |
+| フル版、スキン使用 | 約 161 KB（スキンのコードは初めて使うときに読み込み） |
 
-立体に切り替えるとさらに約 24 KB、頭の形を使うとさらに約 12 KB を読み込みます。
+立体に切り替えるとさらに約 14 KB、頭の形を使うとさらに約 9 KB を読み込みます。
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -441,7 +441,7 @@ void loop()  { if (eyes.update(millis())) { /* eyes.data() を画面に送る */
 
 - **Agent Robot Avatar からのアップグレード**：0.8 で改名、使い方は同じです。`npm uninstall agent-robot-avatar && npm install boopface` だけで済み、旧タグ `<agent-robot-avatar>` は 1.0 まで使えます。
 - **互換性**：ES Modules、Custom Elements、Web Animations に対応したモダンブラウザ。自動テストは Chromium、Firefox、WebKit で実行しています。
-- **バージョン**：**Web 版 v0.10.0**、組み込み版 v0.2.3（実験版）。1.0 までは API を慎重に進化させます。
+- **バージョン**：**Web 版 v0.10.1**、組み込み版 v0.2.3（実験版）。1.0 までは API を慎重に進化させます。
 - **作品紹介**：[コミュニティの作品](../SHOWCASE.md)、[作品を投稿する](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml)。
 - **コントリビュート**：Issue と Pull Request を歓迎します。まず [`CONTRIBUTING.md`](../CONTRIBUTING.md) をお読みください。
 

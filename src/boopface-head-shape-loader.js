@@ -1,6 +1,6 @@
 // Head shapes in both builds, loaded on first use. setHeadShape() and the
 // head-shape attribute are here from the start; the outlines and the code that
-// fits the eyes, the 3D body and the antenna to them (about 12 KB gzipped)
+// fits the eyes, the 3D body and the antenna to them (about 9 KB gzipped)
 // download the first time a face asks for a shape other than the original.
 import BoopFace from './boopface-extension-host.js';
 
