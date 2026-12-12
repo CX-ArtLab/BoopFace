@@ -18,7 +18,7 @@ Sirve como cara y respuesta de estado de asistentes y agentes de IA: asistentes 
 
 Un Web Component nativo hecho con SVG y JavaScript puro, sin dependencias en tiempo de ejecución, con licencia MIT. Se puede mostrar plano o cambiar a una cabeza en 3D que gira de verdad; 22 formas de cabeza y 268 skins.
 
-https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
+https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 
 <p align="center">
   <a href="#inicio-rápido">Inicio rápido</a> · <a href="#expresiones">Expresiones</a> · <a href="#ajustes">Ajustes</a> · <a href="#cabeza-3d-y-ojos">Cabeza 3D y ojos</a> · <a href="#formas-de-cabeza">Formas de cabeza</a> · <a href="#skins">Skins</a> · <a href="#conectar-ia">Conectar IA</a> · <a href="#conversaciones-de-voz">Conversaciones de voz</a> · <a href="#react-y-vue">React y Vue</a> · <a href="#boopface-embedded">Embedded</a>

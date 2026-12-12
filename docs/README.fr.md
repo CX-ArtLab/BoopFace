@@ -18,7 +18,7 @@ Il sert de visage et de retour d’état aux assistants et agents IA : assistant
 
 Un Web Component natif en SVG et JavaScript pur, sans dépendance à l’exécution, sous licence MIT. Il s’affiche à plat ou passe à une tête en 3D qui tourne vraiment ; 22 formes de tête et 268 skins.
 
-https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
+https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 
 <p align="center">
   <a href="#démarrage-rapide">Démarrage rapide</a> · <a href="#expressions">Expressions</a> · <a href="#réglages">Réglages</a> · <a href="#tête-3d-et-yeux">Tête 3D et yeux</a> · <a href="#formes-de-tête">Formes de tête</a> · <a href="#skins">Skins</a> · <a href="#connecter-une-ia">Connecter une IA</a> · <a href="#conversations-vocales">Conversations vocales</a> · <a href="#react-et-vue">React et Vue</a> · <a href="#boopface-embedded">Embedded</a>

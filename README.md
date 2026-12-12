@@ -18,7 +18,7 @@ It works as the face and status feedback of AI assistants and agents: chat assis
 
 A native Web Component built with SVG and vanilla JavaScript, zero runtime dependencies, MIT licensed. Show it flat, or switch to a 3D head that really turns; 22 head shapes and 268 skins.
 
-https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
+https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 
 <p align="center">
   <a href="#quick-start">Quick start</a> · <a href="#expressions">Expressions</a> · <a href="#settings">Settings</a> · <a href="#3d-head-and-eyes">3D head and eyes</a> · <a href="#head-shapes">Head shapes</a> · <a href="#skins">Skins</a> · <a href="#connect-ai">Connect AI</a> · <a href="#voice-conversations">Voice conversations</a> · <a href="#react-and-vue">React and Vue</a> · <a href="#boopface-embedded">Embedded</a>

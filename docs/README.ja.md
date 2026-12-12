@@ -18,7 +18,7 @@ AI アシスタントやエージェントの顔とステータス表示に使�
 
 SVG と素の JavaScript で作られたネイティブ Web Component。ランタイム依存ゼロ、MIT ライセンス。平面表示のほか、本当に向きを変える立体の頭にも切り替えられます。頭の形は 22 種類、スキンは 268 種類。
 
-https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
+https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 
 <p align="center">
   <a href="#クイックスタート">クイックスタート</a> · <a href="#表情">表情</a> · <a href="#設定">設定</a> · <a href="#立体表示と目">立体表示と目</a> · <a href="#頭の形">頭の形</a> · <a href="#スキン">スキン</a> · <a href="#ai-と接続">AI と接続</a> · <a href="#音声会話">音声会話</a> · <a href="#react-と-vue">React と Vue</a> · <a href="#boopface-embedded">組み込み版</a>
