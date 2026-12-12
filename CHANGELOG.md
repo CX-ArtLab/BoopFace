@@ -4,6 +4,12 @@ All notable user-facing changes to BoopFace (called Agent Robot Avatar before 0.
 
 The project follows Semantic Versioning for public releases. Internal development build numbers are not part of the public version history.
 
+## [0.10.1] - 2026-12-12
+
+### Changed
+- **About a third smaller to download.** The published files are now shrunk one by one: spaces, line breaks and comments are gone, and names used only inside a function are shorter. Nothing else changes: the same files with the same names and imports, the same exports, methods, properties and attributes, and the same on-demand loading of skins, head shapes and expressions. Transfer size with gzip: lite build about 66 KB (was about 100 KB), full build without skins about 81 KB, with every skin about 161 KB; 3D adds about 14 KB, a head shape about 9 KB.
+- Each file ships with a source map that holds the original source, so browser developer tools show the readable code. The readable source stays on GitHub.
+
 ## [0.10.0] - 2026-12-11
 
 ### Added

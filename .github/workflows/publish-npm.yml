@@ -78,8 +78,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Source checks, then shrink the files in this checkout and run the
+      # browser suite on exactly what gets published.
       - name: Run full validation suite
-        run: npm test
+        run: |
+          # Tags before 0.10.1 have no test:ci (and ship unshrunk files).
+          if node -e "process.exit(require('./package.json').scripts['test:ci'] ? 0 : 1)"; then npm run test:ci; else npm test; fi
 
       - name: Validate npm publish tag
         env:

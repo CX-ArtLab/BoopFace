@@ -8,7 +8,7 @@
 
 [English](https://github.com/CX-ArtLab/boopface/blob/main/README.md) | [简体中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-CN.md) | [Español](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.es.md) | [Русский](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ru.md) | [Français](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.fr.md) | [Português](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.pt.md) | [Deutsch](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.de.md) | [日本語](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ja.md) | [한국어](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ko.md) | [繁體中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-TW.md)
 
-![Version](https://img.shields.io/badge/version-v0.10.0-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
+![Version](https://img.shields.io/badge/version-v0.10.1-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
 
 ![Vanilla JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000) ![Web Component](https://img.shields.io/badge/Web-Native%20Component-5A67D8?style=flat-square) ![SVG](https://img.shields.io/badge/Rendering-SVG-FFB13B?style=flat-square&logo=svg&logoColor=000) ![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-2EA44F?style=flat-square) ![Embedded](https://img.shields.io/badge/Embedded-ESP32%20%7C%20STM32%20%7C%20Pico-E7352C?style=flat-square&logo=espressif&logoColor=white)
 
@@ -86,7 +86,7 @@ La 0.9 a apporté la tête 3D, le kit de conversation vocale et les caresses. To
 - Interactif : les yeux suivent le pointeur ; glisser, écraser, appuyer, tirer l’antenne et caresser déclenchent une réaction
 - À plat ou en 3D, 22 formes de tête et 268 skins à changer quand vous voulez
 - Les événements des flux IA pilotent directement les expressions (AG-UI, OpenAI, Anthropic, Vercel AI SDK), conversations vocales comprises
-- Léger : la version lite fait environ 98 Ko
+- Léger : la version lite fait environ 66 Ko
 - BoopFace Embedded : les mêmes expressions sur les écrans de cartes (ESP32, STM32, Raspberry Pi Pico)
 
 <p align="center">
@@ -120,11 +120,11 @@ Sans npm : téléchargez `boopface-x.y.z.zip` depuis la [dernière version](http
 
 | Version | Taille |
 | --- | --- |
-| Lite `import 'boopface/lite'`, sans skins | environ 98 Ko |
-| Complète, la page n’utilise pas de skin | environ 114 Ko |
-| Complète, avec skins | environ 209 Ko (le code des skins se charge à la première utilisation) |
+| Lite `import 'boopface/lite'`, sans skins | environ 66 Ko |
+| Complète, la page n’utilise pas de skin | environ 81 Ko |
+| Complète, avec skins | environ 161 Ko (le code des skins se charge à la première utilisation) |
 
-Passer en 3D télécharge environ 24 Ko de plus ; utiliser une forme de tête, environ 12 Ko de plus.
+Passer en 3D télécharge environ 14 Ko de plus ; utiliser une forme de tête, environ 9 Ko de plus.
 
 <p align="center">
   <img src="../assets/readme/divider.svg" width="100%" height="1" alt="">
@@ -441,7 +441,7 @@ Expérimental : toutes les configurations compilent en CI, mais toutes n’ont p
 
 - **Mise à niveau depuis Agent Robot Avatar** : renommé en 0.8, même utilisation. Lancez `npm uninstall agent-robot-avatar && npm install boopface` ; l’ancienne balise `<agent-robot-avatar>` fonctionne jusqu’à la 1.0.
 - **Compatibilité** : navigateurs modernes avec ES Modules, Custom Elements et Web Animations ; les tests automatiques couvrent Chromium, Firefox et WebKit.
-- **Version** : **Web v0.10.0**, Embedded v0.2.3 (expérimental). Jusqu’à la 1.0, l’API évolue avec prudence.
+- **Version** : **Web v0.10.1**, Embedded v0.2.3 (expérimental). Jusqu’à la 1.0, l’API évolue avec prudence.
 - **Vitrine** : [projets de la communauté](../SHOWCASE.md), [proposez le vôtre](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml).
 - **Contribuer** : issues et pull requests sont bienvenues ; lisez d’abord [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 

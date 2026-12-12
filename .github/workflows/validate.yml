@@ -25,5 +25,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Source checks first, then the browser suite on the shrunk files that npm ships.
       - name: Run validation suite
-        run: npm test
+        run: npm run test:ci
