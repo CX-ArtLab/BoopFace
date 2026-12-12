@@ -18,7 +18,7 @@ AI 어시스턴트와 에이전트의 얼굴이자 상태 표시로 쓸 수 있�
 
 SVG와 순수 JavaScript로 만든 네이티브 Web Component로, 런타임 의존성이 없고 MIT 라이선스입니다. 평면으로 보여 주거나, 실제로 고개를 돌리는 입체 머리로 바꿀 수 있습니다. 머리 모양 22가지, 스킨 268가지.
 
-https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
+https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 
 <p align="center">
   <a href="#빠른-시작">빠른 시작</a> · <a href="#표정">표정</a> · <a href="#설정">설정</a> · <a href="#입체-머리와-눈">입체 머리와 눈</a> · <a href="#머리-모양">머리 모양</a> · <a href="#스킨">스킨</a> · <a href="#ai-연결">AI 연결</a> · <a href="#음성-대화">음성 대화</a> · <a href="#react와-vue">React와 Vue</a> · <a href="#boopface-embedded">임베디드 버전</a>

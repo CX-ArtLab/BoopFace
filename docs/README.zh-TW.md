@@ -18,7 +18,7 @@ BoopFace 是一個輕量、富有表現力的機器人頭像元件，適用於 A
 
 原生 Web Component，SVG + 原生 JavaScript，執行時零依賴，MIT 開源。可以平面顯示，也可以切換成會真正轉動的立體頭像；22 種頭部外觀形態、268 款皮膚。
 
-https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
+https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 
 <p align="center">
   <a href="#快速開始">快速開始</a> · <a href="#表情">表情</a> · <a href="#設定">設定</a> · <a href="#立體頭像與眼睛">立體頭像與眼睛</a> · <a href="#頭部形態">頭部形態</a> · <a href="#皮膚">皮膚</a> · <a href="#接入-ai">接入 AI</a> · <a href="#語音對話">語音對話</a> · <a href="#react-和-vue">React 和 Vue</a> · <a href="#boopface-embedded">嵌入式裝置版</a>

@@ -18,7 +18,7 @@ Sie dient als Gesicht und Statusanzeige für KI-Assistenten und Agenten: Chat-As
 
 Eine native Web Component aus SVG und reinem JavaScript, ohne Laufzeitabhängigkeiten, MIT-lizenziert. Flach anzeigen oder auf einen 3D-Kopf umschalten, der sich wirklich dreht; 22 Kopfformen und 268 Skins.
 
-https://github.com/user-attachments/assets/533940e6-38e8-45e3-a276-606e1e7bba51
+https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 
 <p align="center">
   <a href="#schnellstart">Schnellstart</a> · <a href="#ausdrücke">Ausdrücke</a> · <a href="#einstellungen">Einstellungen</a> · <a href="#3d-kopf-und-augen">3D-Kopf und Augen</a> · <a href="#kopfformen">Kopfformen</a> · <a href="#skins">Skins</a> · <a href="#ki-anbinden">KI anbinden</a> · <a href="#sprachgespräche">Sprachgespräche</a> · <a href="#react-und-vue">React und Vue</a> · <a href="#boopface-embedded">Embedded</a>
