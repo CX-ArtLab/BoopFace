@@ -1,6 +1,6 @@
 {
   "name": "boopface",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "BoopFace (formerly Agent Robot Avatar): a lightweight, expressive robot avatar Web Component for AI bots, agents and interactive apps.",
   "type": "module",
   "main": "./boopface.js",
@@ -19,6 +19,11 @@
       "types": "./lite.d.ts",
       "import": "./boopface-lite.js",
       "default": "./boopface-lite.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "import": "./react.js",
+      "default": "./react.js"
     }
   },
   "sideEffects": true,
@@ -26,8 +31,8 @@
     "dev": "node scripts/serve.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "check": "node scripts/check-source.mjs",
-    "test": "npm run check && npm run test:types && npm run test:release && npm run test:package && npm run test:waiting && npm run test:browser && npm run test:pages",
-    "test:ci": "npm run check && npm run test:types && npm run test:release && npm run test:package && npm run test:waiting && npm run test:pages && npm run shrink && npm run test:package && npm run test:browser",
+    "test": "npm run check && npm run test:types && npm run test:release && npm run test:package && npm run test:waiting && npm run test:react && npm run test:browser && npm run test:pages",
+    "test:ci": "npm run check && npm run test:types && npm run test:release && npm run test:package && npm run test:waiting && npm run test:react && npm run test:pages && npm run shrink && npm run test:package && npm run test:browser",
     "shrink": "node scripts/minify.mjs --in-place && node scripts/minify.mjs --verify",
     "release:check": "npm test && npm publish --dry-run --ignore-scripts --tag latest",
     "prepublishOnly": "node scripts/check-publish-tag.mjs && node scripts/minify.mjs --verify",
@@ -36,7 +41,8 @@
     "test:package": "node --test tests/package.test.mjs",
     "test:waiting": "node --test tests/waiting-wave.test.mjs",
     "test:browser": "playwright test",
-    "test:pages": "node --test tests/pages-public.test.mjs"
+    "test:pages": "node --test tests/pages-public.test.mjs",
+    "test:react": "node --test tests/react-ssr.test.mjs"
   },
   "files": [
     "boopface.js",
@@ -45,6 +51,9 @@
     "boopface-lite.js.map",
     "index.d.ts",
     "lite.d.ts",
+    "react.js",
+    "react.js.map",
+    "react.d.ts",
     "src/",
     "README.md",
     "CHANGELOG.md",
@@ -83,9 +92,20 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@playwright/test": "1.62.1",
+    "@types/react": "19.3.3",
     "esbuild": "0.28.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "typescript": "7.0.2"
   }
 }
