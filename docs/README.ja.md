@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 <h3 align="center">BoopFace Embedded 組み込み版シミュレーター</h3>
 
 <p align="center">
-  <a href="https://boopface.com/hardware/?lang=ja"><b>組み込み版シミュレーターを開く</b></a>（32 種類のボード画面プリセット）
+  <a href="https://boopface.com/hardware/?lang=ja"><b>組み込み版シミュレーターを開く</b></a>（58 種類のボード画面プリセット）
 </p>
 
 <p align="center">
@@ -411,11 +411,11 @@ vue({ template: { compilerOptions: { isCustomElement: tag => tag === 'boop-face'
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded 組み込み版：ESP32、STM32、Raspberry Pi Pico のボード画面で動く同じ目の表情">
 </p>
 
-同じ目の表情が、ロボットや開発ボードの画面で動きます。小さな C++11 エンジンで 41 の表情。ファームウェアのサンプルは ESP32、ESP32-S3、STM32、Raspberry Pi Pico の 28 種類のボードと画面の組み合わせに対応（丸型・角型 TFT、横長画面、AMOLED、モノクロ OLED）。
+同じ目の表情が、ロボットや開発ボードの画面で動きます。小さな C++11 エンジンで 41 の表情。ファームウェアのサンプルは ESP32、ESP32-S3、ESP32-C3、STM32、Raspberry Pi Pico の 62 種類のボードと画面の組み合わせに対応（丸型・角型 TFT、横長画面、AMOLED、モノクロ OLED）。
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio：ボード画面上の目、表情ボタン、画面リスト" width="100%">
 
-1. **プレビュー**：[オンラインシミュレーター](https://boopface.com/hardware/?lang=ja)は同じエンジンで 32 種類の画面を再現するので、ボードがなくても確認できます。
+1. **プレビュー**：[オンラインシミュレーター](https://boopface.com/hardware/?lang=ja)は同じエンジンで 58 種類の画面を再現するので、ボードがなくても確認できます。
 2. **書き出し**：レイアウト、色、フレームレートを調整し、「ファームウェア」タブで「ファイルを保存」を押して、`eyes_settings.h` を完全なプロジェクトの `embedded/examples/arduino/`（`main.cpp` の隣）に置いてビルドします。Arduino ライブラリの ZIP にはこれらのファイルは入っていません。[手順](../embedded/README.ja.md#シミュレーターで調整してそのままボードへ)をご覧ください。
 3. **インストール**：Arduino IDE では[リリースページ](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3)の `BoopFace-Embedded-0.2.3.zip` を追加、PlatformIO では `lib_deps = cxlab/BoopFace@^0.2.3` を使います。
 

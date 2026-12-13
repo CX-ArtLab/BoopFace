@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 <h3 align="center">BoopFace Embedded simulator</h3>
 
 <p align="center">
-  <a href="https://boopface.com/hardware/?lang=en"><b>Open the embedded simulator</b></a> (32 board screen presets)
+  <a href="https://boopface.com/hardware/?lang=en"><b>Open the embedded simulator</b></a> (58 board screen presets)
 </p>
 
 <p align="center">
@@ -411,11 +411,11 @@ Examples that run when opened, no build step: [`react.html`](examples/react.html
   <img src="assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: the same eye expressions on ESP32, STM32 and Raspberry Pi Pico board screens">
 </p>
 
-The same eye expressions on robot and board screens. A small C++11 engine with 41 expressions; firmware examples cover 28 ESP32, ESP32-S3, STM32 and Raspberry Pi Pico board and screen combinations (round and square TFT, bar screens, AMOLED, monochrome OLED).
+The same eye expressions on robot and board screens. A small C++11 engine with 41 expressions; firmware examples cover 62 ESP32, ESP32-S3, ESP32-C3, STM32 and Raspberry Pi Pico board and screen combinations (round and square TFT, bar screens, AMOLED, monochrome OLED).
 
 <img src="assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio: eyes on a board screen, expression buttons and the screen list" width="100%">
 
-1. **Preview**: the [online simulator](https://boopface.com/hardware/?lang=en) runs the same engine and simulates 32 screens, so you can see it without a board.
+1. **Preview**: the [online simulator](https://boopface.com/hardware/?lang=en) runs the same engine and simulates 58 screens, so you can see it without a board.
 2. **Export**: set the layout, colours and frame rate, open the **Firmware** tab and press **Download file**, then put `eyes_settings.h` in `embedded/examples/arduino/` of the full project (next to `main.cpp`) and build. The Arduino library ZIP does not contain these files; see the [Steps](embedded/README.md#from-the-preview-to-your-board).
 3. **Install**: in the Arduino IDE search for **BoopFace Embedded** in the Library Manager, or add `BoopFace-Embedded-0.2.3.zip` from the [release page](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3); in PlatformIO use `lib_deps = cxlab/BoopFace@^0.2.3`.
 

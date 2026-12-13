@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 <h3 align="center">Simulateur BoopFace Embedded</h3>
 
 <p align="center">
-  <a href="https://boopface.com/hardware/?lang=fr"><b>Ouvrir le simulateur embarqué</b></a> (32 écrans de cartes prédéfinis)
+  <a href="https://boopface.com/hardware/?lang=fr"><b>Ouvrir le simulateur embarqué</b></a> (58 écrans de cartes prédéfinis)
 </p>
 
 <p align="center">
@@ -411,11 +411,11 @@ Des exemples qui fonctionnent dès l’ouverture, sans build : [`react.html`](..
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded : les mêmes expressions des yeux sur des écrans de cartes ESP32, STM32 et Raspberry Pi Pico">
 </p>
 
-Les mêmes expressions des yeux sur les écrans de robots et de cartes. Un petit moteur C++11 avec 41 expressions ; les exemples de firmware couvrent 28 combinaisons carte-écran ESP32, ESP32-S3, STM32 et Raspberry Pi Pico (TFT rondes et carrées, écrans en barre, AMOLED, OLED monochromes).
+Les mêmes expressions des yeux sur les écrans de robots et de cartes. Un petit moteur C++11 avec 41 expressions ; les exemples de firmware couvrent 62 combinaisons carte-écran ESP32, ESP32-S3, ESP32-C3, STM32 et Raspberry Pi Pico (TFT rondes et carrées, écrans en barre, AMOLED, OLED monochromes).
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio : yeux sur l’écran d’une carte, boutons d’expressions et liste des écrans" width="100%">
 
-1. **Aperçu** : le [simulateur en ligne](https://boopface.com/hardware/?lang=fr) exécute le même moteur et simule 32 écrans, pour voir le résultat sans carte.
+1. **Aperçu** : le [simulateur en ligne](https://boopface.com/hardware/?lang=fr) exécute le même moteur et simule 58 écrans, pour voir le résultat sans carte.
 2. **Export** : réglez la mise en page, les couleurs et la fréquence d’images, ouvrez l’onglet **Firmware** et cliquez sur **Télécharger le fichier** ; placez `eyes_settings.h` dans `embedded/examples/arduino/` du projet complet (à côté de `main.cpp`) et compilez. Le ZIP de la bibliothèque Arduino ne contient pas ces fichiers ; voir les [Étapes](../embedded/README.fr.md#réglez-dans-le-simulateur-puis-passez-à-la-carte).
 3. **Installation** : dans l’Arduino IDE, ajoutez `BoopFace-Embedded-0.2.3.zip` depuis la [page de version](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3) ; dans PlatformIO, utilisez `lib_deps = cxlab/BoopFace@^0.2.3`.
 

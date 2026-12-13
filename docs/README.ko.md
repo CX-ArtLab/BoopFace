@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 <h3 align="center">BoopFace Embedded 임베디드 시뮬레이터</h3>
 
 <p align="center">
-  <a href="https://boopface.com/hardware/?lang=ko"><b>임베디드 시뮬레이터 열기</b></a> (보드 화면 프리셋 32종)
+  <a href="https://boopface.com/hardware/?lang=ko"><b>임베디드 시뮬레이터 열기</b></a> (보드 화면 프리셋 58종)
 </p>
 
 <p align="center">
@@ -411,11 +411,11 @@ vue({ template: { compilerOptions: { isCustomElement: tag => tag === 'boop-face'
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded 임베디드 버전: ESP32, STM32, Raspberry Pi Pico 보드 화면에서 동작하는 같은 눈 표정">
 </p>
 
-같은 눈 표정이 로봇과 개발 보드 화면에서 동작합니다. 작은 C++11 엔진에 표정 41개. 펌웨어 예제는 ESP32, ESP32-S3, STM32, Raspberry Pi Pico의 보드와 화면 조합 28가지를 지원합니다(원형/사각 TFT, 가로로 긴 화면, AMOLED, 흑백 OLED).
+같은 눈 표정이 로봇과 개발 보드 화면에서 동작합니다. 작은 C++11 엔진에 표정 41개. 펌웨어 예제는 ESP32, ESP32-S3, ESP32-C3, STM32, Raspberry Pi Pico의 보드와 화면 조합 62가지를 지원합니다(원형/사각 TFT, 가로로 긴 화면, AMOLED, 흑백 OLED).
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio: 보드 화면 위의 눈, 표정 버튼, 화면 목록" width="100%">
 
-1. **미리 보기**: [온라인 시뮬레이터](https://boopface.com/hardware/?lang=ko)가 같은 엔진으로 화면 32가지를 재현하므로 보드 없이도 볼 수 있습니다.
+1. **미리 보기**: [온라인 시뮬레이터](https://boopface.com/hardware/?lang=ko)가 같은 엔진으로 화면 58가지를 재현하므로 보드 없이도 볼 수 있습니다.
 2. **내보내기**: 레이아웃, 색상, 프레임 레이트를 맞추고 "펌웨어" 탭에서 "파일 다운로드"를 누른 뒤, `eyes_settings.h`를 전체 프로젝트의 `embedded/examples/arduino/`(`main.cpp` 옆)에 두고 빌드합니다. Arduino 라이브러리 ZIP에는 이 파일들이 없습니다. [절차](../embedded/README.ko.md#시뮬레이터에서-맞추고-바로-보드로)를 보세요.
 3. **설치**: Arduino IDE에서는 [릴리스 페이지](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3)의 `BoopFace-Embedded-0.2.3.zip`을 추가하고, PlatformIO에서는 `lib_deps = cxlab/BoopFace@^0.2.3`을 씁니다.
 

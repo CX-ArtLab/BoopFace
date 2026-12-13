@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 <h3 align="center">BoopFace Embedded Simulator</h3>
 
 <p align="center">
-  <a href="https://boopface.com/hardware/?lang=de"><b>Embedded-Simulator öffnen</b></a> (32 Board-Bildschirm-Vorlagen)
+  <a href="https://boopface.com/hardware/?lang=de"><b>Embedded-Simulator öffnen</b></a> (58 Board-Bildschirm-Vorlagen)
 </p>
 
 <p align="center">
@@ -411,11 +411,11 @@ Beispiele, die beim Öffnen laufen, ohne Build: [`react.html`](../examples/react
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: dieselben Augenausdrücke auf Board-Bildschirmen mit ESP32, STM32 und Raspberry Pi Pico">
 </p>
 
-Dieselben Augenausdrücke auf Roboter- und Board-Bildschirmen. Eine kleine C++11-Engine mit 41 Ausdrücken; Firmware-Beispiele decken 28 Board-Bildschirm-Kombinationen mit ESP32, ESP32-S3, STM32 und Raspberry Pi Pico ab (runde und eckige TFTs, Leistenbildschirme, AMOLED, monochrome OLEDs).
+Dieselben Augenausdrücke auf Roboter- und Board-Bildschirmen. Eine kleine C++11-Engine mit 41 Ausdrücken; Firmware-Beispiele decken 62 Board-Bildschirm-Kombinationen mit ESP32, ESP32-S3, ESP32-C3, STM32 und Raspberry Pi Pico ab (runde und eckige TFTs, Leistenbildschirme, AMOLED, monochrome OLEDs).
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio: Augen auf einem Board-Bildschirm, Ausdrucksknöpfe und die Bildschirmliste" width="100%">
 
-1. **Vorschau**: Der [Online-Simulator](https://boopface.com/hardware/?lang=de) nutzt dieselbe Engine und simuliert 32 Bildschirme, so siehst du es auch ohne Board.
+1. **Vorschau**: Der [Online-Simulator](https://boopface.com/hardware/?lang=de) nutzt dieselbe Engine und simuliert 58 Bildschirme, so siehst du es auch ohne Board.
 2. **Export**: Layout, Farben und Bildrate einstellen, den Reiter **Firmware** öffnen und auf **Datei herunterladen** klicken; `eyes_settings.h` im vollständigen Projekt nach `embedded/examples/arduino/` legen (neben `main.cpp`) und bauen. Das ZIP der Arduino-Bibliothek enthält diese Dateien nicht; siehe die [Schritte](../embedded/README.de.md#im-simulator-einstellen-direkt-aufs-board).
 3. **Installation**: In der Arduino IDE `BoopFace-Embedded-0.2.3.zip` von der [Release-Seite](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3) hinzufügen; in PlatformIO `lib_deps = cxlab/BoopFace@^0.2.3` verwenden.
 
