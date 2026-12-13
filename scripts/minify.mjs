@@ -22,7 +22,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MARK = '//# sourceMappingURL=';
 
 async function shippedFiles() {
-  const files = ['boopface.js', 'boopface-lite.js'];
+  const files = ['boopface.js', 'boopface-lite.js', 'react.js'];
   const walk = async dir => {
     for (const entry of await readdir(path.join(root, dir), { withFileTypes: true })) {
       const rel = path.posix.join(dir, entry.name);

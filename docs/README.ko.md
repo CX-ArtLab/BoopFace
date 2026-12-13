@@ -8,7 +8,7 @@
 
 [English](https://github.com/CX-ArtLab/boopface/blob/main/README.md) | [简体中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-CN.md) | [Español](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.es.md) | [Русский](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ru.md) | [Français](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.fr.md) | [Português](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.pt.md) | [Deutsch](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.de.md) | [日本語](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ja.md) | [한국어](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.ko.md) | [繁體中文](https://github.com/CX-ArtLab/boopface/blob/main/docs/README.zh-TW.md)
 
-![Version](https://img.shields.io/badge/version-v0.10.1-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
+![Version](https://img.shields.io/badge/version-v0.10.2-111111?style=flat-square) [![License](https://img.shields.io/badge/license-MIT-0A7EA4?style=flat-square)](../LICENSE) [![CI](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/CX-ArtLab/boopface/actions/workflows/validate.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/P0E625WIOI)
 
 ![Vanilla JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000) ![Web Component](https://img.shields.io/badge/Web-Native%20Component-5A67D8?style=flat-square) ![SVG](https://img.shields.io/badge/Rendering-SVG-FFB13B?style=flat-square&logo=svg&logoColor=000) ![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-2EA44F?style=flat-square) ![Embedded](https://img.shields.io/badge/Embedded-ESP32%20%7C%20STM32%20%7C%20Pico-E7352C?style=flat-square&logo=espressif&logoColor=white)
 
@@ -377,19 +377,19 @@ agent.connectAudio({ input: microphone, output: replyAudio });
 
 ## React와 Vue
 
-표준 Web Component이므로 어떤 프레임워크에서도 그대로 쓸 수 있습니다.
+React 18과 19용 기성 컴포넌트가 있으며, Next.js 같은 서버 렌더링 앱에서도 그대로 동작합니다.
 
 ```jsx
-// React 19 (Next.js에서는 'use client' 추가)
-import { useEffect, useRef } from 'react';
-import { connectAgent } from 'boopface';
+import { useRef } from 'react';
+import { BoopFace, connectAgent } from 'boopface/react';
 
-export function Avatar({ onReady }) {
-  const ref = useRef(null);
-  useEffect(() => { onReady(connectAgent(ref.current)); }, []);
-  return <boop-face ref={ref} size="140" />;
+export function Avatar() {
+  const agent = useRef(null);
+  return <BoopFace size={140} skin="301" onReady={avatar => { agent.current = connectAgent(avatar); }} />;
 }
 ```
+
+설정은 카멜 케이스 props(`eyeColor`, `headShape`, `autoSleep` …), 이벤트는 `onFaceState`와 `onActionState`이고, `ref`는 모든 메서드를 가진 `<boop-face>` 요소 그 자체입니다. 라이트 빌드를 쓰려면 앱 시작 부분에 `import 'boopface/lite'`를 한 번 추가하세요.
 
 Vue 3에서는 `vite.config.js`에서 커스텀 요소를 선언합니다:
 
@@ -441,7 +441,7 @@ void loop()  { if (eyes.update(millis())) { /* eyes.data()를 화면으로 보�
 
 - **Agent Robot Avatar에서 업그레이드**: 0.8에서 이름이 바뀌었고 사용법은 같습니다. `npm uninstall agent-robot-avatar && npm install boopface`면 되고, 예전 태그 `<agent-robot-avatar>`는 1.0까지 쓸 수 있습니다.
 - **호환성**: ES Modules, Custom Elements, Web Animations를 지원하는 최신 브라우저. 자동 테스트는 Chromium, Firefox, WebKit에서 실행합니다.
-- **버전**: **웹 버전 v0.10.1**, 임베디드 버전 v0.2.3(실험 버전). 1.0까지 API는 신중하게 발전시킵니다.
+- **버전**: **웹 버전 v0.10.2**, 임베디드 버전 v0.2.3(실험 버전). 1.0까지 API는 신중하게 발전시킵니다.
 - **작품 소개**: [커뮤니티 작품](../SHOWCASE.md), [작품 제출하기](https://github.com/CX-ArtLab/BoopFace/issues/new?template=showcase-submission.yml).
 - **기여하기**: Issue와 Pull Request를 환영합니다. 먼저 [`CONTRIBUTING.md`](../CONTRIBUTING.md)를 읽어 주세요.
 

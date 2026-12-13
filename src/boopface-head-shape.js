@@ -159,7 +159,7 @@ proto.setHeadShape = function(name = 'original', opts = {}) {
   }
   const repaint = () => {
     // A skin painted for the old outline is painted again.
-    if (this._lastShapeD !== undefined && this._lastShapeD !== this._baseHeadPathD) { const skin = this.getAttribute('skin'); if (skin) { this.setSkin(null); this.setSkin(skin); } }
+    if (this._lastShapeD !== undefined && this._lastShapeD !== this._baseHeadPathD) { const skin = this._skinName !== undefined ? this.getSkin() : this.getAttribute('skin'); if (skin) { this.setSkin(null); this.setSkin(skin); } }
     this._lastShapeD = this._baseHeadPathD;
     if (name === 'fire') leaning.add(this); else leaning.delete(this);
     applyEyeStyle(this, EYE_FOR[name] || 'normal');

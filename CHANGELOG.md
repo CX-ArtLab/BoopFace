@@ -4,6 +4,11 @@ All notable user-facing changes to BoopFace (called Agent Robot Avatar before 0.
 
 The project follows Semantic Versioning for public releases. Internal development build numbers are not part of the public version history.
 
+## [0.10.2] - 2026-12-13
+
+### Added
+- React component: `import { BoopFace } from 'boopface/react'`, for React 18 and 19, server rendering included.
+
 ## [0.10.1] - 2026-12-12
 
 ### Changed

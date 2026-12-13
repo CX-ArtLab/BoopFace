@@ -16,17 +16,16 @@
   <div id="root"></div>
 
   <!--
-    React 19 renders <boop-face> like any HTML tag. This page loads React from a CDN
-    so it runs without a build step; in a Vite or Next.js app, import from 'react'
-    and 'boopface' instead and write the same component in JSX:
+    This page loads React from a CDN so it runs without a build step, and writes
+    the <boop-face> tag directly. In a Vite or Next.js app, use the ready-made
+    component instead (React 18 and 19, server rendering included):
+
+      import { BoopFace, connectAgent } from 'boopface/react';
 
       function Avatar() {
-        const ref = useRef(null);
-        useEffect(() => { agentRef.current = connectAgent(ref.current); }, []);
-        return <boop-face ref={ref} size="140" />;
+        const agent = useRef(null);
+        return <BoopFace size={140} onReady={avatar => { agent.current = connectAgent(avatar); }} />;
       }
-
-    In Next.js, put the component in a file marked 'use client'.
   -->
   <script type="module">
     import { createElement as h, useEffect, useRef, useState } from 'https://esm.sh/react@19';
