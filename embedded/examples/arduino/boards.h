@@ -6,9 +6,10 @@
 //   OFFSET_Y       rows above the framebuffer on the panel (Adafruit SPI panels)
 //   displayBegin() power, bus and panel initialization; false on failure
 //   displayPresent(eyes) sends the 1-bit mask (MSB first, rows padded to bytes)
-// Pin numbers come from each manufacturer's documentation, or for a few boards
-// from the Arduino_GFX and ESPHome board lists (see README); none of these
-// boards has been tested on real hardware yet.
+// Pin numbers come from each manufacturer's documentation and example code, or
+// for a few boards from the Arduino_GFX, ESPHome and xiaozhi-esp32 board
+// lists (see README); none of these boards has been tested on real hardware
+// yet.
 //
 // Only the block for your board is compiled. To keep just that one, delete
 // the other blocks here and their [env:...] sections in platformio.ini; the
@@ -42,22 +43,94 @@ constexpr uint16_t INK = rgb565(EYES_INK_RGB), BACKGROUND = rgb565(EYES_BACKGROU
 #ifndef EYES_TURN
 #define EYES_TURN 0
 #endif
-#define EYES_W(w, h) (((EYES_TURN) & 1) ? (h) : (w))
-#define EYES_H(w, h) (((EYES_TURN) & 1) ? (w) : (h))
-#define EYES_ROT(r) (((r) + (EYES_TURN)) & 3)
+// EYES_MOUNT_TURN is the same for boards whose screen is fitted turned (set in
+// platformio.ini or by the board picked in the hardware preview).
+#ifndef EYES_MOUNT_TURN
+#define EYES_MOUNT_TURN 0
+#endif
+#define EYES_ALL_TURNS ((EYES_TURN) + (EYES_MOUNT_TURN))
+#define EYES_W(w, h) ((EYES_ALL_TURNS & 1) ? (h) : (w))
+#define EYES_H(w, h) ((EYES_ALL_TURNS & 1) ? (w) : (h))
+#define EYES_ROT(r) (((r) + EYES_ALL_TURNS) & 3)
 // The 240 x 240 reference module draws a 240 x 160 strip unless this is 1.
 #ifndef EYES_FULL_PANEL
 #define EYES_FULL_PANEL 0
 #endif
 
+// Pins of a separate display module. The defaults are the reference wiring:
+// SPI modules on an ESP32-S3-DevKitC, I2C OLEDs on an ESP32 DevKit. A board
+// picked in the hardware preview, or your own wiring, sets them in
+// eyes_settings.h; -1 means not connected.
+#ifndef EYES_PIN_SCK
+#define EYES_PIN_SCK 12
+#endif
+#ifndef EYES_PIN_MOSI
+#define EYES_PIN_MOSI 11
+#endif
+#ifndef EYES_PIN_CS
+#define EYES_PIN_CS 10
+#endif
+#ifndef EYES_PIN_DC
+#define EYES_PIN_DC 9
+#endif
+#ifndef EYES_PIN_RST
+#define EYES_PIN_RST 8
+#endif
+#ifndef EYES_PIN_BL
+#define EYES_PIN_BL -1 // backlight on 3V3
+#endif
+#ifndef EYES_BL_ON
+#define EYES_BL_ON HIGH // LOW for a backlight that lights when its pin is low
+#endif
+#ifndef EYES_PIN_SDA
+#define EYES_PIN_SDA 21
+#endif
+#ifndef EYES_PIN_SCL
+#define EYES_PIN_SCL 22
+#endif
+#ifndef EYES_I2C_ADDRESS
+#define EYES_I2C_ADDRESS 0x3C
+#endif
+inline void backlightOn(int pin, int level = EYES_BL_ON) {
+  if (pin < 0) return;
+  pinMode(pin, OUTPUT);
+  digitalWrite(pin, level);
+}
+
+// Custom hardware (custom-* builds): eyes_settings.h names the driver, and
+// with it which block below is compiled.
+#define EYES_DRIVER_ST7789 1
+#define EYES_DRIVER_ST7735 2
+#define EYES_DRIVER_GC9A01 3
+#define EYES_DRIVER_ILI9341 4
+#define EYES_DRIVER_ST7796 5
+#define EYES_DRIVER_ILI9488 6
+#define EYES_DRIVER_SSD1306 7
+#define EYES_DRIVER_SH1106 8
+#if defined(EYES_BOARD_CUSTOM)
+#ifndef EYES_CUSTOM_DRIVER
+#define EYES_CUSTOM_DRIVER EYES_DRIVER_ST7789
+#endif
+#if EYES_CUSTOM_DRIVER == EYES_DRIVER_SH1106
+#define EYES_BOARD_SH1106
+#elif EYES_CUSTOM_DRIVER != EYES_DRIVER_SSD1306
+#define EYES_BOARD_CUSTOM_TFT
+#endif
+#endif
+
 #if defined(EYES_TFT) || defined(EYES_BOARD_GC9A01) || defined(EYES_BOARD_WAVESHARE_ROUND_128) || \
     defined(EYES_BOARD_CYD) || defined(EYES_BOARD_T_DISPLAY) || defined(EYES_BOARD_ST7789) || \
-    defined(EYES_BOARD_ST7735) || defined(EYES_BOARD_XIAO_ROUND)
+    defined(EYES_BOARD_ST7735) || defined(EYES_BOARD_XIAO_ROUND) || defined(EYES_BOARD_ILI9341) || \
+    defined(EYES_BOARD_LCKFB_SZP) || defined(EYES_BOARD_ATK_DNESP32S3) || defined(EYES_BOARD_PICO_LCD) || \
+    defined(EYES_BOARD_RP2040_ROUND)
 #define EYES_ADAFRUIT_SPITFT
 #include <SPI.h>
 #endif
 #if defined(EYES_BOARD_T_DISPLAY_S3) || defined(EYES_BOARD_ILI9488) || defined(EYES_BOARD_S3_BOX_3) || \
-    defined(EYES_BOARD_AMOLED_175) || defined(EYES_BOARD_T_RGB) || defined(EYES_BOARD_GUITION_4848)
+    defined(EYES_BOARD_AMOLED_175) || defined(EYES_BOARD_T_RGB) || defined(EYES_BOARD_GUITION_4848) || \
+    defined(EYES_BOARD_ST7796) || defined(EYES_BOARD_SUNTON_3248) || defined(EYES_BOARD_JC3636) || \
+    defined(EYES_BOARD_WAVESHARE_185) || defined(EYES_BOARD_AXS15231B) || defined(EYES_BOARD_T_AMOLED_191) || \
+    defined(EYES_BOARD_T_QT) || defined(EYES_BOARD_CUSTOM_TFT)
 #define EYES_ARDUINO_GFX
 #include <Arduino_GFX_Library.h>
 #endif
@@ -67,7 +140,7 @@ constexpr uint16_t INK = rgb565(EYES_INK_RGB), BACKGROUND = rgb565(EYES_BACKGROU
 // Original reference: ST7789 240 x 240 module, 240 x 160 eyes centred.
 #include <Adafruit_ST7789.h>
 #if defined(EYES_ESP32_S3)
-constexpr int TFT_CS = 10, TFT_DC = 9, TFT_RST = 8;
+constexpr int TFT_CS = EYES_PIN_CS, TFT_DC = EYES_PIN_DC, TFT_RST = EYES_PIN_RST;
 #elif defined(EYES_STM32_NUCLEO)
 // NUCLEO-F411RE Arduino header: CS D10 (PB6), DC D9 (PC7), RST D8 (PA9).
 constexpr int TFT_CS = D10, TFT_DC = D9, TFT_RST = D8;
@@ -79,7 +152,8 @@ constexpr uint16_t WIDTH = 240, HEIGHT = EYES_FULL_PANEL ? 240 : 160, OFFSET_Y =
 constexpr bool ROUND = false;
 bool displayBegin() {
 #if defined(EYES_ESP32_S3)
-  SPI.begin(12, -1, 11, TFT_CS); // SCK, MISO (unused), MOSI, CS
+  backlightOn(EYES_PIN_BL);
+  SPI.begin(EYES_PIN_SCK, -1, EYES_PIN_MOSI, TFT_CS); // SCK, MISO (unused), MOSI, CS
 #else
   // Pico: SCK GP18, MOSI GP19. NUCLEO: SCK D13 (PA5), MOSI D11 (PA7).
   SPI.begin();
@@ -94,23 +168,30 @@ bool displayBegin() {
 // ---------------------------------------------------------------------------
 #elif defined(EYES_BOARD_ST7789)
 // Generic ST7789 module on an ESP32-S3-DevKitC, same wiring as the original
-// reference. EYES_PANEL_W / EYES_PANEL_H give the framebuffer; a landscape
-// build also gives the panel's native portrait size and EYES_ROTATION=1.
+// reference, and boards with an ST7789 on plain SPI whose pins are set in
+// platformio.ini. EYES_PANEL_W / EYES_PANEL_H give the framebuffer; a turned
+// build also gives the panel's native size and EYES_ROTATION.
 #include <Adafruit_ST7789.h>
 #if !defined(EYES_ROTATION)
 #define EYES_ROTATION 0
 #define EYES_NATIVE_W EYES_PANEL_W
 #define EYES_NATIVE_H EYES_PANEL_H
 #endif
-constexpr int TFT_CS = 10, TFT_DC = 9, TFT_RST = 8;
-Adafruit_ST7789 display(&SPI, TFT_CS, TFT_DC, TFT_RST);
+#ifndef EYES_SPI_MODE
+#define EYES_SPI_MODE SPI_MODE0 // SPI_MODE3 when the panel has no CS pin
+#endif
+#ifndef EYES_SPI_HZ
+#define EYES_SPI_HZ 40000000
+#endif
+Adafruit_ST7789 display(&SPI, EYES_PIN_CS, EYES_PIN_DC, EYES_PIN_RST);
 constexpr uint16_t WIDTH = EYES_W(EYES_PANEL_W, EYES_PANEL_H), HEIGHT = EYES_H(EYES_PANEL_W, EYES_PANEL_H), OFFSET_Y = 0;
 constexpr bool ROUND = false;
 bool displayBegin() {
-  SPI.begin(12, -1, 11, TFT_CS);
-  display.init(EYES_NATIVE_W, EYES_NATIVE_H);
+  backlightOn(EYES_PIN_BL);
+  SPI.begin(EYES_PIN_SCK, -1, EYES_PIN_MOSI, EYES_PIN_CS);
+  display.init(EYES_NATIVE_W, EYES_NATIVE_H, EYES_SPI_MODE);
   display.setRotation(EYES_ROT(EYES_ROTATION));
-  display.setSPISpeed(40000000);
+  display.setSPISpeed(EYES_SPI_HZ);
   display.fillScreen(BACKGROUND);
   return true;
 }
@@ -124,12 +205,12 @@ bool displayBegin() {
 #if !defined(EYES_ROTATION)
 #define EYES_ROTATION 0
 #endif
-constexpr int TFT_CS = 10, TFT_DC = 9, TFT_RST = 8;
-Adafruit_ST7735 display(&SPI, TFT_CS, TFT_DC, TFT_RST);
+Adafruit_ST7735 display(&SPI, EYES_PIN_CS, EYES_PIN_DC, EYES_PIN_RST);
 constexpr uint16_t WIDTH = EYES_W(EYES_PANEL_W, EYES_PANEL_H), HEIGHT = EYES_H(EYES_PANEL_W, EYES_PANEL_H), OFFSET_Y = 0;
 constexpr bool ROUND = false;
 bool displayBegin() {
-  SPI.begin(12, -1, 11, TFT_CS);
+  backlightOn(EYES_PIN_BL);
+  SPI.begin(EYES_PIN_SCK, -1, EYES_PIN_MOSI, EYES_PIN_CS);
   display.initR(EYES_ST7735_TAB);
   display.setRotation(EYES_ROT(EYES_ROTATION));
   display.setSPISpeed(27000000);
@@ -156,16 +237,20 @@ bool displayBegin() {
 
 // ---------------------------------------------------------------------------
 #elif defined(EYES_BOARD_GC9A01)
-// Generic GC9A01 1.28" round module on an ESP32-S3-DevKitC.
+// Generic GC9A01 1.28" round module on an ESP32-S3-DevKitC, and boards with a
+// GC9A01 on plain SPI whose pins are set in platformio.ini.
 #include <Adafruit_GC9A01A.h>
-constexpr int TFT_CS = 10, TFT_DC = 9, TFT_RST = 8;
-Adafruit_GC9A01A display(&SPI, TFT_DC, TFT_CS, TFT_RST);
+#ifndef EYES_ROTATION
+#define EYES_ROTATION 0
+#endif
+Adafruit_GC9A01A display(&SPI, EYES_PIN_DC, EYES_PIN_CS, EYES_PIN_RST);
 constexpr uint16_t WIDTH = EYES_W(240, 240), HEIGHT = EYES_H(240, 240), OFFSET_Y = 0;
 constexpr bool ROUND = true;
 bool displayBegin() {
-  SPI.begin(12, -1, 11, TFT_CS);
+  backlightOn(EYES_PIN_BL);
+  SPI.begin(EYES_PIN_SCK, -1, EYES_PIN_MOSI, EYES_PIN_CS);
   display.begin(40000000);
-  display.setRotation(EYES_ROT(0));
+  display.setRotation(EYES_ROT(EYES_ROTATION));
   display.fillScreen(BACKGROUND);
   return true;
 }
@@ -245,11 +330,12 @@ bool displayBegin() {
 #elif defined(EYES_BOARD_ILI9488)
 // Generic 3.5" ILI9488 480 x 320 SPI module on an ESP32-S3-DevKitC (same
 // wiring as the ST7789 modules). Over SPI the ILI9488 takes 18-bit colour.
-Arduino_DataBus* bus = new Arduino_ESP32SPI(9 /* DC */, 10 /* CS */, 12 /* SCK */, 11 /* MOSI */, GFX_NOT_DEFINED /* MISO */);
-Arduino_GFX* display = new Arduino_ILI9488_18bit(bus, 8 /* RST */, EYES_ROT(1) /* landscape */, false /* IPS */);
+Arduino_DataBus* bus = new Arduino_ESP32SPI(EYES_PIN_DC, EYES_PIN_CS, EYES_PIN_SCK, EYES_PIN_MOSI, GFX_NOT_DEFINED /* MISO */);
+Arduino_GFX* display = new Arduino_ILI9488_18bit(bus, EYES_PIN_RST, EYES_ROT(1) /* landscape */, false /* IPS */);
 constexpr uint16_t WIDTH = EYES_W(480, 320), HEIGHT = EYES_H(480, 320), OFFSET_Y = 0;
 constexpr bool ROUND = false;
 bool displayBegin() {
+  backlightOn(EYES_PIN_BL);
   if (!display->begin()) return false;
   display->fillScreen(BACKGROUND);
   return true;
@@ -338,6 +424,357 @@ bool displayBegin() {
 }
 
 // ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_ILI9341)
+// Generic ILI9341 2.4" / 2.8" 240 x 320 SPI module on an ESP32-S3-DevKitC,
+// same wiring as the ST7789 modules, used landscape.
+#include <Adafruit_ILI9341.h>
+Adafruit_ILI9341 display(&SPI, EYES_PIN_DC, EYES_PIN_CS, EYES_PIN_RST);
+constexpr uint16_t WIDTH = EYES_W(320, 240), HEIGHT = EYES_H(320, 240), OFFSET_Y = 0;
+constexpr bool ROUND = false;
+bool displayBegin() {
+  backlightOn(EYES_PIN_BL);
+  SPI.begin(EYES_PIN_SCK, -1, EYES_PIN_MOSI, EYES_PIN_CS);
+  display.begin(40000000);
+  display.setRotation(EYES_ROT(1)); // landscape, 320 x 240
+  display.fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_LCKFB_SZP)
+// 立创·实战派 ESP32-S3 (LCSC szpi-esp32s3): ST7789 2.0" 320 x 240 IPS on SPI
+// (SCK 41, MOSI 40, DC 39). The panel's CS is pin 0 of a PCA9557 I/O
+// expander (I2C SDA 1, SCL 2, address 0x19), so it is held low and the bus
+// runs in SPI mode 2 as in the LCKFB examples. Backlight GPIO 42, lit when low.
+#include <Adafruit_ST7789.h>
+#include <Wire.h>
+Adafruit_ST7789 display(&SPI, -1 /* CS on the expander */, 39 /* DC */, -1 /* RST */);
+constexpr uint16_t WIDTH = EYES_W(320, 240), HEIGHT = EYES_H(320, 240), OFFSET_Y = 0;
+constexpr bool ROUND = false;
+bool displayBegin() {
+  Wire.begin(1, 2);
+  Wire.beginTransmission(0x19); Wire.write(0x01); Wire.write(0x00); // outputs low: LCD CS on, amplifier off
+  if (Wire.endTransmission() != 0) return false;
+  Wire.beginTransmission(0x19); Wire.write(0x03); Wire.write(0xF8); // pins 0-2 are outputs
+  if (Wire.endTransmission() != 0) return false;
+  backlightOn(42, LOW);
+  SPI.begin(41, -1, 40, -1);
+  display.init(240, 320, SPI_MODE2);
+  display.setRotation(EYES_ROT(3)); // landscape, as the LCKFB and xiaozhi firmware
+  display.setSPISpeed(40000000);
+  display.fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_ATK_DNESP32S3)
+// ALIENTEK (正点原子) DNESP32S3 with its SPI LCD: ST7789 320 x 240 on SPI
+// (SCK 12, MOSI 11, DC 40, CS 21). The backlight is pin 8 of an XL9555 I/O
+// expander (I2C SDA 41, SCL 42, address 0x20). Setup from the xiaozhi-esp32
+// board file for this board.
+#include <Adafruit_ST7789.h>
+#include <Wire.h>
+Adafruit_ST7789 display(&SPI, 21 /* CS */, 40 /* DC */, -1 /* RST */);
+constexpr uint16_t WIDTH = EYES_W(320, 240), HEIGHT = EYES_H(320, 240), OFFSET_Y = 0;
+constexpr bool ROUND = false;
+bool xl9555Write(uint8_t reg, uint8_t value) {
+  Wire.beginTransmission(0x20); Wire.write(reg); Wire.write(value);
+  return Wire.endTransmission() == 0;
+}
+bool displayBegin() {
+  Wire.begin(41, 42);
+  // Directions as in the vendor setup; then backlight (P1.0) on, speaker (P0.2) off.
+  if (!xl9555Write(0x06, 0x03) || !xl9555Write(0x07, 0xF0)) return false;
+  xl9555Write(0x02, 0xFB);
+  xl9555Write(0x03, 0xFF);
+  SPI.begin(12, -1, 11, 21);
+  display.init(240, 320);
+  display.setRotation(EYES_ROT(3)); // landscape, as the xiaozhi firmware
+  display.setSPISpeed(40000000);
+  display.fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_PICO_LCD)
+// Waveshare Pico-LCD-1.3 (240 x 240) or Pico-LCD-1.14 (240 x 135, used
+// landscape) plugged onto a Raspberry Pi Pico: ST7789 on SPI1 (CLK GP10,
+// DIN GP11, CS GP9, DC GP8, RST GP12, backlight GP13).
+#include <Adafruit_ST7789.h>
+arduino::MbedSPI lcdSpi(NC, p11 /* DIN */, p10 /* CLK */);
+Adafruit_ST7789 display(&lcdSpi, 9 /* CS */, 8 /* DC */, 12 /* RST */);
+constexpr uint16_t WIDTH = EYES_W(EYES_PANEL_W, EYES_PANEL_H), HEIGHT = EYES_H(EYES_PANEL_W, EYES_PANEL_H), OFFSET_Y = 0;
+constexpr bool ROUND = false;
+bool displayBegin() {
+  backlightOn(13);
+  display.init(EYES_PANEL_W == EYES_PANEL_H ? 240 : 135, 240);
+  display.setRotation(EYES_ROT(3)); // as Waveshare's horizontal scan
+  display.setSPISpeed(40000000);
+  display.fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_RP2040_ROUND)
+// Waveshare RP2040-LCD-1.28: GC9A01 round on SPI1 (SCK GP10, MOSI GP11,
+// CS GP9, DC GP8, RST GP12, backlight GP25). Pins from Arduino_GFX's
+// WAVESHARE_RP2040_LCD_1_28 device and the Waveshare wiki.
+#include <Adafruit_GC9A01A.h>
+arduino::MbedSPI lcdSpi(NC, p11 /* MOSI */, p10 /* SCK */);
+Adafruit_GC9A01A display(&lcdSpi, 8 /* DC */, 9 /* CS */, 12 /* RST */);
+constexpr uint16_t WIDTH = EYES_W(240, 240), HEIGHT = EYES_H(240, 240), OFFSET_Y = 0;
+constexpr bool ROUND = true;
+bool displayBegin() {
+  backlightOn(25);
+  display.begin(40000000);
+  display.setRotation(EYES_ROT(0));
+  display.fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_ST7796)
+// Generic ST7796S 3.5" / 4.0" 320 x 480 SPI module on an ESP32-S3-DevKitC,
+// same wiring as the ST7789 modules, used landscape.
+Arduino_DataBus* bus = new Arduino_ESP32SPI(EYES_PIN_DC, EYES_PIN_CS, EYES_PIN_SCK, EYES_PIN_MOSI, GFX_NOT_DEFINED /* MISO */);
+Arduino_GFX* display = new Arduino_ST7796(bus, EYES_PIN_RST, EYES_ROT(1) /* landscape */, false /* IPS */);
+constexpr uint16_t WIDTH = EYES_W(480, 320), HEIGHT = EYES_H(480, 320), OFFSET_Y = 0;
+constexpr bool ROUND = false;
+bool displayBegin() {
+  backlightOn(EYES_PIN_BL);
+  if (!display->begin(40000000)) return false;
+  display->fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_SUNTON_3248)
+// Sunton ESP32-3248S035 3.5" (classic ESP32): ST7796 320 x 480 on VSPI,
+// used landscape. Configuration from Arduino_GFX's ESP32_3248S035 device.
+Arduino_DataBus* bus = new Arduino_ESP32SPI(2 /* DC */, 15 /* CS */, 14 /* SCK */, 13 /* MOSI */, 12 /* MISO */, VSPI);
+Arduino_GFX* display = new Arduino_ST7796(bus, GFX_NOT_DEFINED /* RST */, EYES_ROT(1) /* landscape */);
+constexpr uint16_t WIDTH = EYES_W(480, 320), HEIGHT = EYES_H(480, 320), OFFSET_Y = 0;
+constexpr bool ROUND = false;
+bool displayBegin() {
+  if (!display->begin()) return false;
+  backlightOn(27);
+  display->fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_JC3636)
+// Guition JC3636W518 1.8" round: ST77916 360 x 360 on quad SPI. Configuration
+// from Arduino_GFX's JC3636W518 device.
+Arduino_DataBus* bus = new Arduino_ESP32QSPI(10 /* CS */, 9 /* SCK */, 11 /* D0 */, 12 /* D1 */, 13 /* D2 */, 14 /* D3 */);
+Arduino_GFX* display = new Arduino_ST77916(bus, 47 /* RST */, EYES_ROT(0), true /* IPS */, 360, 360);
+constexpr uint16_t WIDTH = EYES_W(360, 360), HEIGHT = EYES_H(360, 360), OFFSET_Y = 0;
+constexpr bool ROUND = true;
+bool displayBegin() {
+  if (!display->begin()) return false;
+  backlightOn(15);
+  display->fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_WAVESHARE_185)
+// Waveshare ESP32-S3-Touch-LCD-1.85: ST77916 360 x 360 round on quad SPI
+// (CS 21, SCK 40, D0-D3 46/45/42/41), reset through EXIO1/EXIO2 of a TCA9554
+// expander (I2C SDA 11, SCL 10), backlight GPIO 5. Waveshare ships two panel
+// versions with different start-up sequences; like Waveshare's and the
+// xiaozhi firmware, the panel's ID register picks the sequence.
+#include <Wire.h>
+#include <driver/spi_master.h>
+#include "panels/waveshare_st77916.h"
+class WaveshareSt77916 : public Arduino_ST77916 {
+public:
+  using Arduino_ST77916::Arduino_ST77916;
+  bool newPanel = false;
+protected:
+  void tftInit() override {
+    _bus->beginWrite();
+    _bus->writeC8D8(0x36, 0x00); // as esp_lcd_st77916 before the vendor sequence
+    _bus->writeC8D8(0x3A, 0x55); // 16-bit colour
+    _bus->endWrite();
+    if (newPanel) _bus->batchOperation(waveshareSt77916New, sizeof(waveshareSt77916New));
+    else _bus->batchOperation(waveshareSt77916Default, sizeof(waveshareSt77916Default));
+  }
+};
+Arduino_DataBus* bus = new Arduino_ESP32QSPI(21 /* CS */, 40 /* SCK */, 46 /* D0 */, 45 /* D1 */, 42 /* D2 */, 41 /* D3 */);
+WaveshareSt77916* panel = new WaveshareSt77916(bus, GFX_NOT_DEFINED /* RST on the expander */, EYES_ROT(0), true /* IPS */, 360, 360);
+Arduino_GFX* display = panel;
+constexpr uint16_t WIDTH = EYES_W(360, 360), HEIGHT = EYES_H(360, 360), OFFSET_Y = 0;
+constexpr bool ROUND = true;
+bool tca9554Write(uint8_t reg, uint8_t value) {
+  Wire.beginTransmission(0x20); Wire.write(reg); Wire.write(value);
+  return Wire.endTransmission() == 0;
+}
+// Read register 0x04 (display ID) in single-line SPI, as Waveshare's code does
+// with opcode 0x0B, before Arduino_GFX takes over the bus.
+bool panelIsNewVersion() {
+  spi_bus_config_t buscfg = {};
+  buscfg.mosi_io_num = 46; buscfg.miso_io_num = 45; buscfg.sclk_io_num = 40;
+  buscfg.quadwp_io_num = 42; buscfg.quadhd_io_num = 41; buscfg.max_transfer_sz = 64;
+  if (spi_bus_initialize(SPI2_HOST, &buscfg, SPI_DMA_DISABLED) != ESP_OK) return false;
+  spi_device_interface_config_t devcfg = {};
+  devcfg.command_bits = 8; devcfg.address_bits = 24; devcfg.mode = 0;
+  devcfg.clock_speed_hz = 10000000; devcfg.spics_io_num = 21; devcfg.queue_size = 1;
+  devcfg.flags = SPI_DEVICE_HALFDUPLEX;
+  spi_device_handle_t device;
+  uint8_t id[4] = {0, 0, 0, 0};
+  if (spi_bus_add_device(SPI2_HOST, &devcfg, &device) == ESP_OK) {
+    spi_transaction_t t = {};
+    t.cmd = 0x0B; t.addr = 0x04 << 8; t.rxlength = 32; t.rx_buffer = id;
+    spi_device_polling_transmit(device, &t);
+    spi_bus_remove_device(device);
+  }
+  spi_bus_free(SPI2_HOST);
+  return id[0] == 0x00 && id[1] == 0x02 && id[2] == 0x7F && id[3] == 0x7F;
+}
+bool displayBegin() {
+  pinMode(7, OUTPUT); digitalWrite(7, HIGH); // keep the board powered on battery
+  Wire.begin(11, 10);
+  if (!tca9554Write(0x03, 0xFC)) return false; // EXIO1, EXIO2 (LCD and touch reset) as outputs
+  tca9554Write(0x01, 0xFF); delay(10);
+  tca9554Write(0x01, 0xFC); delay(10);
+  tca9554Write(0x01, 0xFF); delay(50);
+  panel->newPanel = panelIsNewVersion();
+  if (!display->begin()) return false;
+  backlightOn(5);
+  display->fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_AXS15231B)
+// AXS15231B on quad SPI: Guition JC3248W535 3.5" 320 x 480 or LilyGO
+// T-Display-S3-Long 180 x 640, both used landscape. The panel takes whole
+// frames, so the picture goes through a canvas in PSRAM. Configurations from
+// Arduino_GFX's JC3248W535 and LILYGO_T_Display_S3_LONG devices.
+#if defined(EYES_JC3248W535)
+constexpr int16_t NATIVE_W = 320, NATIVE_H = 480;
+constexpr int AXS_BL = 1;
+Arduino_DataBus* bus = new Arduino_ESP32QSPI(45 /* CS */, 47 /* SCK */, 21 /* D0 */, 48 /* D1 */, 40 /* D2 */, 39 /* D3 */);
+Arduino_GFX* panel = new Arduino_AXS15231B(bus, GFX_NOT_DEFINED /* RST */, 0, false /* IPS */, NATIVE_W, NATIVE_H);
+#else
+// 640 px is wider than the eyes go (512), so they are drawn at half size and
+// every pixel is sent as 2 x 2.
+#define EYES_PIXEL_SCALE 2
+constexpr int16_t NATIVE_W = 180, NATIVE_H = 640;
+constexpr int AXS_BL = 1;
+Arduino_DataBus* bus = new Arduino_ESP32QSPI(12 /* CS */, 17 /* SCK */, 13 /* D0 */, 18 /* D1 */, 21 /* D2 */, 14 /* D3 */);
+Arduino_GFX* panel = new Arduino_AXS15231B(bus, 47 /* RST */, 0, false /* IPS */, NATIVE_W, NATIVE_H);
+#endif
+#ifndef EYES_PIXEL_SCALE
+#define EYES_PIXEL_SCALE 1
+#endif
+Arduino_Canvas* display = new Arduino_Canvas(NATIVE_W, NATIVE_H, panel, 0, 0, 0);
+constexpr uint16_t WIDTH = EYES_W(NATIVE_H, NATIVE_W) / EYES_PIXEL_SCALE, HEIGHT = EYES_H(NATIVE_H, NATIVE_W) / EYES_PIXEL_SCALE, OFFSET_Y = 0;
+constexpr bool ROUND = false;
+bool displayBegin() {
+  if (!display->begin()) return false;
+  display->setRotation(EYES_ROT(1)); // landscape
+  backlightOn(AXS_BL);
+  display->fillScreen(BACKGROUND);
+  display->flush();
+  return true;
+}
+#define EYES_CANVAS
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_T_AMOLED_191)
+// LilyGO T-Display-S3 AMOLED 1.91": RM67162 240 x 536 on quad SPI, used
+// landscape. Configuration from Arduino_GFX's LILYGO_T_Display_S3_AMOLED device.
+// 536 px is wider than the eyes go (512): they are drawn at half size and
+// every pixel is sent as 2 x 2.
+#define EYES_PIXEL_SCALE 2
+Arduino_DataBus* bus = new Arduino_ESP32QSPI(6 /* CS */, 47 /* SCK */, 18 /* D0 */, 7 /* D1 */, 48 /* D2 */, 5 /* D3 */);
+Arduino_GFX* display = new Arduino_RM67162(bus, 17 /* RST */, EYES_ROT(1) /* landscape */);
+constexpr uint16_t WIDTH = EYES_W(536, 240) / 2, HEIGHT = EYES_H(536, 240) / 2, OFFSET_Y = 0;
+constexpr bool ROUND = false;
+bool displayBegin() {
+  if (!display->begin()) return false;
+  display->fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_T_QT)
+// LilyGO T-QT Pro: GC9107 0.85" 128 x 128 on SPI, backlight GPIO 10 lit when
+// low. Configuration from Arduino_GFX's LILYGO_T_QT device.
+Arduino_DataBus* bus = new Arduino_ESP32SPI(6 /* DC */, 5 /* CS */, 3 /* SCK */, 2 /* MOSI */, GFX_NOT_DEFINED /* MISO */);
+Arduino_GFX* display = new Arduino_GC9107(bus, 1 /* RST */, EYES_ROT(0), true /* IPS */);
+constexpr uint16_t WIDTH = EYES_W(128, 128), HEIGHT = EYES_H(128, 128), OFFSET_Y = 0;
+constexpr bool ROUND = false;
+bool displayBegin() {
+  backlightOn(10, LOW);
+  if (!display->begin()) return false;
+  display->fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+#elif defined(EYES_BOARD_CUSTOM_TFT)
+// Your own colour screen, set up in the hardware preview's "custom hardware"
+// form: driver, size, rotation and pins come from eyes_settings.h. Without
+// that file this builds the reference ST7789 240 x 240 wiring.
+#ifndef EYES_PANEL_W
+#define EYES_PANEL_W 240 // panel size in its own (portrait) orientation
+#endif
+#ifndef EYES_PANEL_H
+#define EYES_PANEL_H 240
+#endif
+#ifndef EYES_ROTATION
+#define EYES_ROTATION 0 // 1 or 3 for landscape
+#endif
+#ifndef EYES_COL_OFFSET
+#define EYES_COL_OFFSET 0
+#endif
+#ifndef EYES_ROW_OFFSET
+#define EYES_ROW_OFFSET 0
+#endif
+#ifndef EYES_PANEL_IPS
+#define EYES_PANEL_IPS 1 // 0 if the colours come out inverted
+#endif
+#ifndef EYES_SPI_HZ
+#define EYES_SPI_HZ 40000000
+#endif
+Arduino_DataBus* bus = new Arduino_ESP32SPI(EYES_PIN_DC, EYES_PIN_CS, EYES_PIN_SCK, EYES_PIN_MOSI, GFX_NOT_DEFINED /* MISO */);
+#if EYES_CUSTOM_DRIVER == EYES_DRIVER_ST7789
+Arduino_GFX* display = new Arduino_ST7789(bus, EYES_PIN_RST, EYES_ROT(EYES_ROTATION), EYES_PANEL_IPS, EYES_PANEL_W, EYES_PANEL_H,
+    EYES_COL_OFFSET, EYES_ROW_OFFSET, EYES_COL_OFFSET, EYES_ROW_OFFSET);
+#elif EYES_CUSTOM_DRIVER == EYES_DRIVER_ST7735
+Arduino_GFX* display = new Arduino_ST7735(bus, EYES_PIN_RST, EYES_ROT(EYES_ROTATION), EYES_PANEL_IPS, EYES_PANEL_W, EYES_PANEL_H,
+    EYES_COL_OFFSET, EYES_ROW_OFFSET, EYES_COL_OFFSET, EYES_ROW_OFFSET);
+#elif EYES_CUSTOM_DRIVER == EYES_DRIVER_GC9A01
+Arduino_GFX* display = new Arduino_GC9A01(bus, EYES_PIN_RST, EYES_ROT(EYES_ROTATION), EYES_PANEL_IPS, EYES_PANEL_W, EYES_PANEL_H,
+    EYES_COL_OFFSET, EYES_ROW_OFFSET, EYES_COL_OFFSET, EYES_ROW_OFFSET);
+#elif EYES_CUSTOM_DRIVER == EYES_DRIVER_ILI9341
+Arduino_GFX* display = new Arduino_ILI9341(bus, EYES_PIN_RST, EYES_ROT(EYES_ROTATION), EYES_PANEL_IPS);
+#elif EYES_CUSTOM_DRIVER == EYES_DRIVER_ST7796
+Arduino_GFX* display = new Arduino_ST7796(bus, EYES_PIN_RST, EYES_ROT(EYES_ROTATION), EYES_PANEL_IPS, EYES_PANEL_W, EYES_PANEL_H,
+    EYES_COL_OFFSET, EYES_ROW_OFFSET, EYES_COL_OFFSET, EYES_ROW_OFFSET);
+#elif EYES_CUSTOM_DRIVER == EYES_DRIVER_ILI9488
+Arduino_GFX* display = new Arduino_ILI9488_18bit(bus, EYES_PIN_RST, EYES_ROT(EYES_ROTATION), EYES_PANEL_IPS);
+#else
+#error "EYES_CUSTOM_DRIVER: use EYES_DRIVER_ST7789, _ST7735, _GC9A01, _ILI9341, _ST7796 or _ILI9488"
+#endif
+constexpr bool TURNED = ((EYES_ROTATION) + EYES_ALL_TURNS) & 1;
+constexpr uint16_t WIDTH = TURNED ? EYES_PANEL_H : EYES_PANEL_W, HEIGHT = TURNED ? EYES_PANEL_W : EYES_PANEL_H, OFFSET_Y = 0;
+#if defined(EYES_PANEL_ROUND)
+constexpr bool ROUND = true;
+#else
+constexpr bool ROUND = false;
+#endif
+bool displayBegin() {
+  backlightOn(EYES_PIN_BL);
+  if (!display->begin(EYES_SPI_HZ)) return false;
+  display->fillScreen(BACKGROUND);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
 #elif defined(EYES_BOARD_M5)
 // M5Stack boards through M5Unified, which knows each board's pins. The build
 // flag gives the framebuffer size; the display is turned to match it.
@@ -369,8 +806,12 @@ Adafruit_SH1106G display(128, 64, &Wire, -1);
 constexpr uint16_t WIDTH = EYES_W(128, 64), HEIGHT = EYES_H(128, 64), OFFSET_Y = 0;
 constexpr bool ROUND = false;
 bool displayBegin() {
-  Wire.begin(21, 22);
-  if (!display.begin(0x3C, true)) return false;
+#if defined(ARDUINO_ARCH_MBED)
+  Wire.begin(); // Pico: SDA GP4, SCL GP5
+#else
+  Wire.begin(EYES_PIN_SDA, EYES_PIN_SCL);
+#endif
+  if (!display.begin(EYES_I2C_ADDRESS, true)) return false;
   display.setRotation(EYES_ROT(0));
   Wire.setClock(400000);
   return true;
@@ -383,7 +824,8 @@ void displayPresent(const boopface::Eyes& eyes) {
 
 // ---------------------------------------------------------------------------
 #else
-// SSD1306 OLED on I2C (ESP32 pins 21/22; Black Pill PB7 SDA, PB6 SCL). EYES_PANEL_H selects the
+// SSD1306 OLED on I2C (ESP32 pins 21/22 unless set otherwise; Black Pill PB7
+// SDA, PB6 SCL; Pico GP4 SDA, GP5 SCL). EYES_PANEL_H selects the
 // 0.96" 128 x 64 (default, original reference) or the 0.91" 128 x 32 panel.
 #include <Wire.h>
 #include <Adafruit_SSD1306.h>
@@ -397,10 +839,12 @@ bool displayBegin() {
 #if defined(EYES_STM32_BLACKPILL)
   Wire.setSDA(PB7); Wire.setSCL(PB6); // Black Pill I2C1
   Wire.begin();
+#elif defined(ARDUINO_ARCH_MBED)
+  Wire.begin(); // Pico: SDA GP4, SCL GP5
 #else
-  Wire.begin(21, 22);
+  Wire.begin(EYES_PIN_SDA, EYES_PIN_SCL);
 #endif
-  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) return false;
+  if (!display.begin(SSD1306_SWITCHCAPVCC, EYES_I2C_ADDRESS)) return false;
   display.setRotation(EYES_ROT(0));
   Wire.setClock(400000);
   return true;
@@ -413,25 +857,35 @@ void displayPresent(const boopface::Eyes& eyes) {
 #endif
 
 #if defined(EYES_ARDUINO_GFX)
-// Stream RGB565 rows through Arduino_GFX, one at a time. The CO5300 only takes
-// windows that start on an even row and span an even number of them.
-#if defined(EYES_BOARD_AMOLED_175)
+// Stream RGB565 rows through Arduino_GFX, one at a time (into the canvas, then
+// out in one go, on panels that take whole frames). The CO5300 and RM67162
+// only take windows that start on an even row and span an even number of them.
+// EYES_PIXEL_SCALE 2 sends every framebuffer pixel as 2 x 2 panel pixels.
+#if defined(EYES_BOARD_AMOLED_175) || defined(EYES_BOARD_T_AMOLED_191)
 constexpr uint16_t ROW_STEP = 2;
 #else
 constexpr uint16_t ROW_STEP = 1;
 #endif
-uint16_t rowPixels[WIDTH * ROW_STEP];
+#ifndef EYES_PIXEL_SCALE
+#define EYES_PIXEL_SCALE 1
+#endif
+constexpr uint16_t PANEL_W = WIDTH * EYES_PIXEL_SCALE, PANEL_H = HEIGHT * EYES_PIXEL_SCALE;
+uint16_t rowPixels[PANEL_W * ROW_STEP];
 void displayPresent(const boopface::Eyes& eyes) {
-  for (uint16_t y = 0; y < HEIGHT; y += ROW_STEP) {
+  for (uint16_t y = 0; y < PANEL_H; y += ROW_STEP) {
     for (uint16_t row = 0; row < ROW_STEP; ++row) {
-      const uint8_t* source = eyes.data() + (y + row) * eyes.stride();
-      uint16_t* target = rowPixels + row * WIDTH;
-      for (uint16_t x = 0; x < WIDTH; ++x) {
-        target[x] = source[x >> 3] & (0x80u >> (x & 7)) ? INK : BACKGROUND;
+      const uint8_t* source = eyes.data() + ((y + row) / EYES_PIXEL_SCALE) * eyes.stride();
+      uint16_t* target = rowPixels + row * PANEL_W;
+      for (uint16_t x = 0; x < PANEL_W; ++x) {
+        const uint16_t sx = x / EYES_PIXEL_SCALE;
+        target[x] = source[sx >> 3] & (0x80u >> (sx & 7)) ? INK : BACKGROUND;
       }
     }
-    display->draw16bitRGBBitmap(0, y, rowPixels, WIDTH, ROW_STEP);
+    display->draw16bitRGBBitmap(0, y, rowPixels, PANEL_W, ROW_STEP);
   }
+#if defined(EYES_CANVAS)
+  display->flush();
+#endif
 }
 #endif
 

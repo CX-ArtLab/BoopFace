@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 <h3 align="center">Симулятор BoopFace Embedded</h3>
 
 <p align="center">
-  <a href="https://boopface.com/hardware/?lang=ru"><b>Открыть симулятор для плат</b></a> (32 готовых экрана плат)
+  <a href="https://boopface.com/hardware/?lang=ru"><b>Открыть симулятор для плат</b></a> (58 готовых экранов плат)
 </p>
 
 <p align="center">
@@ -411,11 +411,11 @@ vue({ template: { compilerOptions: { isCustomElement: tag => tag === 'boop-face'
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: те же выражения глаз на экранах плат ESP32, STM32 и Raspberry Pi Pico">
 </p>
 
-Те же выражения глаз на экранах роботов и плат. Небольшой движок на C++11 с 41 выражениями; примеры прошивок охватывают 28 сочетаний плат и экранов на ESP32, ESP32-S3, STM32 и Raspberry Pi Pico (круглые и квадратные TFT, вытянутые экраны, AMOLED, монохромные OLED).
+Те же выражения глаз на экранах роботов и плат. Небольшой движок на C++11 с 41 выражениями; примеры прошивок охватывают 62 сочетания плат и экранов на ESP32, ESP32-S3, ESP32-C3, STM32 и Raspberry Pi Pico (круглые и квадратные TFT, вытянутые экраны, AMOLED, монохромные OLED).
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio: глаза на экране платы, кнопки выражений и список экранов" width="100%">
 
-1. **Предпросмотр**: [онлайн-симулятор](https://boopface.com/hardware/?lang=ru) запускает тот же движок и имитирует 32 экрана, так что всё видно и без платы.
+1. **Предпросмотр**: [онлайн-симулятор](https://boopface.com/hardware/?lang=ru) запускает тот же движок и имитирует 58 экранов, так что всё видно и без платы.
 2. **Экспорт**: настройте раскладку, цвета и частоту кадров, откройте вкладку **Прошивка** и нажмите **Скачать файл**; положите `eyes_settings.h` в `embedded/examples/arduino/` полного проекта (рядом с `main.cpp`) и соберите. В ZIP библиотеки Arduino этих файлов нет; см. [Шаги](../embedded/README.ru.md#настройте-в-симуляторе-и-сразу-на-плату).
 3. **Установка**: в Arduino IDE добавьте `BoopFace-Embedded-0.2.3.zip` со [страницы релиза](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3); в PlatformIO используйте `lib_deps = cxlab/BoopFace@^0.2.3`.
 

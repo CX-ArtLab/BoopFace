@@ -28,8 +28,14 @@ jobs:
           esp32-s3-st7789-240x280, esp32-s3-st7789-240x320, cyd-ili9341, t-display-st7789, t-display-s3,
           m5-dial, m5-atoms3, m5-cores3, m5-stickc-plus2, esp32-ssd1306-128x32, esp32-sh1106,
           esp32-s3-st7789-240x135, esp32-s3-st7789-320x240, esp32-s3-st7735-128x160, esp32-s3-st7735-160x80,
-          esp32-s3-ili9488, xiao-round-display, esp32-s3-box-3, waveshare-amoled-175, t-rgb-21, guition-4848s040,
-          nucleo-f411re-st7789, blackpill-f411-ssd1306]
+          esp32-s3-ili9488, xiao-round-display, esp32-s3-box-3, waveshare-amoled-175, t-rgb-21,
+          guition-4848s040, nucleo-f411re-st7789, blackpill-f411-ssd1306, esp32-s3-ili9341, esp32-s3-st7796,
+          lckfb-szp-s3, lckfb-szp-c3, atk-dnesp32s3, waveshare-s3-lcd-169, waveshare-s3-lcd-2,
+          waveshare-s3-lcd-147, waveshare-s3-lcd-185, jc3636w518, jc3248w535, t-display-s3-long,
+          t-display-s3-amoled, t-qt-pro, sunton-3248s035, m5-core2, m5-basic, m5-cardputer, pico-lcd-13,
+          pico-lcd-114, rp2040-lcd-128, pico-ssd1306, esp32-c3-ssd1306, xiao-s3-ssd1306, xiaozhi-bread-oled,
+          xiaozhi-bread-oled-128x32, esp-sparkbot, otto-robot, otto-robot-camera, electron-bot,
+          xingzhi-cube-154, custom-esp32s3, custom-esp32, custom-esp32c3]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -47,6 +53,29 @@ jobs:
             embedded/.pio/build/${{ matrix.environment }}/firmware.bin
             embedded/.pio/build/${{ matrix.environment }}/firmware.uf2
           if-no-files-found: error
+
+  # Custom hardware and boards whose pins come from the hardware preview's
+  # settings file: each case writes an eyes_settings.h and compiles with it.
+  settings-cases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [custom-s3-st7789, custom-s3-st7735, custom-s3-gc9a01, custom-s3-ili9341,
+          custom-s3-st7796, custom-s3-ili9488, custom-s3-ssd1306, custom-s3-sh1106,
+          custom-esp32-st7789, custom-esp32-ssd1306, custom-c3-gc9a01, custom-c3-sh1106,
+          xiaozhi-st7789, xiaozhi-st7789-strip, xiaozhi-gc9a01, xiaozhi-ili9341,
+          xiaozhi-esp32-oled, xiaozhi-esp32-sh1106]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PlatformIO
+        run: python -m pip install platformio==6.1.19
+      - name: Compile with the case's settings file (not a physical hardware test)
+        run: bash embedded/tools/build-with-settings.sh ${{ matrix.case }}
 
   library-examples:
     runs-on: ubuntu-latest

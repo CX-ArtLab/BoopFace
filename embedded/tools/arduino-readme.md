@@ -14,9 +14,9 @@
   <img src="https://raw.githubusercontent.com/CX-ArtLab/boopface/main/assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded: the same eye expressions on ESP32, STM32 and Raspberry Pi Pico board screens">
 </p>
 
-**Expressive robot eyes for small screens.** 41 expressions with smooth transitions, on ESP32, ESP32-S3, STM32 and Raspberry Pi Pico. Round and square TFT, bar screens, AMOLED and monochrome OLED. MIT licensed.
+**Expressive robot eyes for small screens.** 41 expressions with smooth transitions, on ESP32, ESP32-S3, ESP32-C3, STM32 and Raspberry Pi Pico (RP2040). Round and square TFT, bar screens, AMOLED and monochrome OLED. MIT licensed.
 
-**See it before you wire anything: [online simulator](https://boopface.com/hardware/).** It runs this exact engine in your browser on 32 screens, no board needed.
+**See it before you wire anything: [online simulator](https://boopface.com/hardware/).** It runs this exact engine in your browser on 58 screens, no board needed.
 
 <img src="https://raw.githubusercontent.com/CX-ArtLab/boopface/main/assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio: eyes on a board screen, expression buttons and the screen list" width="100%">
 
@@ -71,7 +71,7 @@ The eyes blink and look around on their own. `eyes.lookAt(x, y)` turns them towa
 
 ## Status
 
-Experimental. All 28 board and screen configurations build in CI, but not every one has been checked on real hardware. If you run it on your board, a [hardware report](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml) helps a lot, even a one-line "works".
+Experimental. All 62 board and screen configurations build in CI, but not every one has been checked on real hardware. If you run it on your board, a [hardware report](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml) helps a lot, even a one-line "works".
 
 Full guide, wiring and the firmware project for simulator settings: [Embedded docs](https://github.com/CX-ArtLab/boopface/tree/main/embedded).
 

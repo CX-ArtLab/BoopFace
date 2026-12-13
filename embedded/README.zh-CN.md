@@ -8,9 +8,9 @@
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded：同一套眼睛表情，跑在 ESP32、STM32 和树莓派 Pico 的各种屏幕上">
 </p>
 
-**给小屏幕用的、会做表情的机器人眼睛。** 41 种表情，切换平滑；闲着时自己眨眼、东张西望。支持 ESP32、ESP32-S3、STM32 和树莓派 Pico，圆屏、方屏、长条屏、AMOLED 和单色 OLED 都能用。MIT 开源，可免费商用。
+**给小屏幕用的、会做表情的机器人眼睛。** 41 种表情，切换平滑；闲着时自己眨眼、东张西望。支持 ESP32、ESP32-S3、ESP32-C3、STM32 和树莓派 Pico（RP2040），圆屏、方屏、长条屏、AMOLED 和单色 OLED 都能用。MIT 开源，可免费商用。
 
-**接线之前先看效果：[在线模拟器](https://boopface.com/hardware/?lang=zh-CN)。** 浏览器里跑的就是这份 C++ 引擎，32 种屏幕随便换，不需要开发板。
+**接线之前先看效果：[在线模拟器](https://boopface.com/hardware/?lang=zh-CN)。** 浏览器里跑的就是这份 C++ 引擎，58 种屏幕随便换，不需要开发板。
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="嵌入式设备模拟器：开发板屏幕上的眼睛、表情按钮和屏幕列表" width="100%">
 
@@ -65,41 +65,91 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 
 ## 现在的状态
 
-实验版。28 种开发板和屏幕的组合都在自动检查里编译通过，但还没有全部在实物上测过。如果你在自己的板子上跑过，哪怕只说一句「能用」，也欢迎提交[实机验证报告](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml)。
+实验版。62 个开发板和屏幕的构建配置都在自动检查里编译通过，但还没有一块在实物上测过。如果你在自己的板子上跑过，哪怕只说一句「能用」，也欢迎提交[实机验证报告](https://github.com/CX-ArtLab/boopface/issues/new?template=hardware_report.yml)。
 
 这个版本只画眼睛：表情、眨眼、东张西望、注视、等待和睡眠唤醒。网页版的头部、天线、拖动、挤压和鼠标跟随不包含在内。模拟器支持十种语言，导出的设置注释跟随所选语言。
 
 ## 支持的开发板和屏幕
 
-表情核心是独立的 C++11 库，不依赖 ESP32、Arduino、浏览器或具体屏幕驱动，内部不分配堆内存。ESP32 和树莓派 Pico 是首批参考接入，其他控制器可编写自己的显示适配。
+表情核心是独立的 C++11 库，不依赖 ESP32、Arduino、浏览器或具体屏幕驱动，内部不分配堆内存。下面每一行是 `platformio.ini` 里的一个构建环境，共 62 个，都在 CI 里编译通过。「状态」一栏区分**编译通过**和**实机验证**：目前全部是编译通过，还没有一块在实物上验证过；收到实机验证报告后会改成「实机验证 ✓」。
 
-| 构建环境 | 开发板 | 屏幕 |
+**通用屏幕模块，自己接线**（ESP32-S3-DevKitC-1，接线见[接线](#接线)）
+
+| 构建环境 | 屏幕 | 状态 |
 | --- | --- | --- |
-| `esp32-s3-st7789` | ESP32-S3-DevKitC-1 | ST7789，240×240，SPI |
-| `pico-st7789` | Raspberry Pi Pico / RP2040 | ST7789，240×240，SPI |
-| `esp32-ssd1306` | ESP32 Dev Module | SSD1306，128×64，I²C，地址 `0x3C` |
-| `esp32-ssd1306-128x32` | ESP32 Dev Module | SSD1306，128×32，I²C，地址 `0x3C` |
-| `esp32-sh1106` | ESP32 Dev Module | SH1106，128×64，I²C，地址 `0x3C` |
-| `esp32-s3-gc9a01` | ESP32-S3-DevKitC-1 | GC9A01 圆屏，240×240，SPI（接线同 `esp32-s3-st7789`） |
-| `esp32-s3-st7789-240x280` | ESP32-S3-DevKitC-1 | ST7789 1.69″，240×280，SPI（接线同上） |
-| `esp32-s3-st7789-240x320` | ESP32-S3-DevKitC-1 | ST7789 2.0″，240×320，SPI（接线同上） |
-| `waveshare-s3-round-128` | 微雪 ESP32-S3-Touch-LCD-1.28 | 板载 GC9A01 圆屏，无需接线 |
-| `cyd-ili9341` | ESP32-2432S028（CYD 黄板） | 板载 ILI9341，无需接线 |
-| `t-display-st7789` | LilyGO T-Display | 板载 ST7789 1.14″，横屏 |
-| `t-display-s3` | LilyGO T-Display-S3 | 板载 ST7789 1.9″，8 位并口，横屏 |
-| `m5-dial` / `m5-atoms3` / `m5-cores3` / `m5-stickc-plus2` | M5Stack 对应型号 | 板载屏幕，由 M5Unified 自动识别 |
-| `esp32-s3-st7789-240x135` / `-320x240` | ESP32-S3-DevKitC-1 | ST7789 1.14″ / 2.0″ 横屏（接线同上） |
-| `esp32-s3-st7735-128x160` / `-160x80` | ESP32-S3-DevKitC-1 | ST7735 1.8″ / 0.96″（接线同上） |
-| `esp32-s3-ili9488` | ESP32-S3-DevKitC-1 | ILI9488 3.5″，480×320（接线同上） |
-| `xiao-round-display` | Seeed XIAO ESP32S3 + 圆形扩展屏 | 插上即可，无需接线 |
-| `esp32-s3-box-3` | 乐鑫 ESP32-S3-BOX-3 | 板载屏幕 |
-| `waveshare-amoled-175` | 微雪 ESP32-S3-Touch-AMOLED-1.75 | 板载 AMOLED 圆屏 |
-| `t-rgb-21` | LilyGO T-RGB 2.1″ | 板载 RGB 圆屏 |
-| `guition-4848s040` | Guition ESP32-4848S040（86 面板） | 板载 RGB 方屏 |
-| `nucleo-f411re-st7789` | ST 官方 NUCLEO-F411RE（STM32F411） | ST7789，240×240，SPI，接在 Arduino 排针上 |
-| `blackpill-f411-ssd1306` | WeAct Black Pill STM32F411CE | SSD1306，128×64，I²C，地址 `0x3C` |
+| `esp32-s3-st7789` | ST7789 1.3″ / 1.54″，240×240 | 编译通过 |
+| `esp32-s3-st7789-240x280` / `-240x320` | ST7789V2 1.69″ 240×280 / ST7789 2.0″ 240×320 | 编译通过 |
+| `esp32-s3-st7789-240x135` / `-320x240` | ST7789 1.14″ / 2.0″ 横屏 | 编译通过 |
+| `esp32-s3-st7735-128x160` / `-160x80` | ST7735 1.8″ / 0.96″ | 编译通过 |
+| `esp32-s3-gc9a01` | GC9A01 1.28″ 圆屏，240×240 | 编译通过 |
+| `esp32-s3-ili9341` | ILI9341 2.4″ / 2.8″，320×240 横屏 | 编译通过 |
+| `esp32-s3-st7796` | ST7796S 3.5″ / 4.0″，480×320 横屏 | 编译通过 |
+| `esp32-s3-ili9488` | ILI9488 3.5″，480×320 | 编译通过 |
+| `esp32-ssd1306` / `-128x32` | SSD1306 0.96″ 128×64 / 0.91″ 128×32，I²C，ESP32 Dev Module | 编译通过 |
+| `esp32-sh1106` | SH1106 1.3″ 128×64，I²C，ESP32 Dev Module | 编译通过 |
+| `esp32-c3-ssd1306` | SSD1306 0.96″，ESP32-C3 SuperMini（SDA GPIO8，SCL GPIO9） | 编译通过 |
+| `xiao-s3-ssd1306` | Seeed XIAO ESP32S3 + 扩展板上的 0.96″ OLED | 编译通过 |
 
-每个配置的屏幕驱动在 `examples/arduino/boards.h` 中各占一小段，主程序共用。引脚依据厂商资料；T-RGB、86 面板和 BOX-3 采用 Arduino_GFX 自带的板型配置，AMOLED 的引脚来自 ESPHome 设备库。实机上需要留意：ST7735 有多种版本（画面错位时可改用 `INITR_GREENTAB`）；AMOLED 可能需要微调列偏移；T-RGB 不同批次的初始化序列不同。眼睛是黑底白色，屏幕的红蓝顺序不影响显示。所有配置都在 CI 中编译通过，尚未实机验证；如果你在实物上运行过，欢迎提交"实机验证报告"Issue，模拟器里会标记为"社区已实机验证"。
+**小智 AI 与国产 AI 开发板**
+
+| 构建环境 | 开发板 | 状态 |
+| --- | --- | --- |
+| `lckfb-szp-s3` | 立创·实战派 ESP32-S3（板载 2.0″ ST7789，320×240） | 编译通过 |
+| `lckfb-szp-c3` | 立创·实战派 ESP32-C3（同款 2.0″ 屏） | 编译通过 |
+| `atk-dnesp32s3` | 正点原子 DNESP32S3 + 2.4″ SPI 屏（ATK-MD0240） | 编译通过 |
+| `xiaozhi-bread-oled` / `-128x32` | 小智 AI 面包板版（ESP32-S3 + SSD1306，SDA GPIO41，SCL GPIO42） | 编译通过 |
+| `xingzhi-cube-154` | 星智 Cube 1.54″ | 编译通过 |
+| 与模块共用构建 | 小智 AI 面包板版接 ST7789 / GC9A01 / ILI9341 彩屏：用对应模块的构建，引脚写在模拟器导出的配置文件里 | 编译通过 |
+
+**带屏开发板与套件**（屏幕在板上，不用接线）
+
+| 构建环境 | 开发板 | 状态 |
+| --- | --- | --- |
+| `waveshare-s3-round-128` | 微雪 ESP32-S3-Touch-LCD-1.28（GC9A01 圆屏） | 编译通过 |
+| `waveshare-s3-lcd-185` | 微雪 ESP32-S3-Touch-LCD-1.85（ST77916 360×360 圆屏） | 编译通过 |
+| `waveshare-s3-lcd-169` | 微雪 ESP32-S3-Touch-LCD-1.69（ST7789V2 240×280） | 编译通过 |
+| `waveshare-s3-lcd-2` | 微雪 ESP32-S3-Touch-LCD-2（ST7789T3，320×240 横屏） | 编译通过 |
+| `waveshare-s3-lcd-147` | 微雪 ESP32-S3-LCD-1.47（ST7789 172×320，横屏） | 编译通过 |
+| `waveshare-amoled-175` | 微雪 ESP32-S3-Touch-AMOLED-1.75（CO5300 圆屏） | 编译通过 |
+| `jc3636w518` | Guition JC3636W518（ST77916 1.8″ 360×360 圆屏） | 编译通过 |
+| `jc3248w535` | Guition JC3248W535（AXS15231B 3.5″ 320×480） | 编译通过 |
+| `guition-4848s040` | Guition ESP32-4848S040（86 面板，ST7701S 480×480） | 编译通过 |
+| `cyd-ili9341` | ESP32-2432S028（CYD 黄板，ILI9341 2.8″） | 编译通过 |
+| `sunton-3248s035` | ESP32-3248S035（3.5″ 黄板，ST7796） | 编译通过 |
+| `t-display-st7789` / `t-display-s3` | LilyGO T-Display / T-Display-S3 | 编译通过 |
+| `t-display-s3-long` | LilyGO T-Display-S3-Long（AXS15231B 180×640）* | 编译通过 |
+| `t-display-s3-amoled` | LilyGO T-Display-S3 AMOLED（RM67162 240×536）* | 编译通过 |
+| `t-qt-pro` | LilyGO T-QT Pro（GC9107 0.85″） | 编译通过 |
+| `t-rgb-21` | LilyGO T-RGB 2.1″（ST7701S 480×480 圆屏） | 编译通过 |
+| `xiao-round-display` | Seeed XIAO ESP32S3 + 圆形扩展屏 | 编译通过 |
+| `esp32-s3-box-3` | 乐鑫 ESP32-S3-BOX-3 | 编译通过 |
+| `m5-dial` / `m5-atoms3` / `m5-cores3` / `m5-stickc-plus2` | M5Stack Dial / AtomS3 / CoreS3 / StickC Plus2 | 编译通过 |
+| `m5-core2` / `m5-basic` / `m5-cardputer` | M5Stack Core2 / Core Basic、Gray、Fire / Cardputer | 编译通过 |
+
+\* 这两块屏宽过 512 像素（眼睛引擎的上限），眼睛按一半分辨率绘制，每个点放大 2 倍显示，模拟器里看到的就是这个效果。
+
+**桌面机器人**
+
+| 构建环境 | 机器人 | 状态 |
+| --- | --- | --- |
+| `esp-sparkbot` | 乐鑫 ESP-SparkBot（ST7789 240×240） | 编译通过 |
+| `otto-robot` / `otto-robot-camera` | Otto 机器人小智版，标准版 / 摄像头版 | 编译通过 |
+| `electron-bot` | ElectronBot 小智版（GC9A01 圆屏） | 编译通过 |
+
+**树莓派 Pico / RP2040 和 STM32**
+
+| 构建环境 | 开发板 | 状态 |
+| --- | --- | --- |
+| `pico-st7789` | Raspberry Pi Pico + ST7789 240×240 模块 | 编译通过 |
+| `pico-lcd-13` / `pico-lcd-114` | Pico + 微雪 Pico-LCD-1.3 / Pico-LCD-1.14（直接插在 Pico 上） | 编译通过 |
+| `pico-ssd1306` | Pico + SSD1306 0.96″（SDA GP4，SCL GP5） | 编译通过 |
+| `rp2040-lcd-128` | 微雪 RP2040-LCD-1.28（GC9A01 圆屏） | 编译通过 |
+| `nucleo-f411re-st7789` | ST NUCLEO-F411RE + ST7789 240×240，接在 Arduino 排针上 | 编译通过 |
+| `blackpill-f411-ssd1306` | WeAct Black Pill STM32F411CE + SSD1306 | 编译通过 |
+
+**自定义硬件**：`custom-esp32s3`、`custom-esp32`、`custom-esp32c3`。没收录的屏幕，只要驱动芯片是 ST7789、ST7735、GC9A01、ILI9341、ST7796、ILI9488（SPI）或 SSD1306、SH1106（I²C），就可以在模拟器「固件 → 开发板与接线」里选主控、驱动和引脚，导出配置文件后用这三个构建编译。驱动代码在 CI 里逐个编译通过；你填的引脚和参数要在实物上试过才算数。
+
+每个配置的屏幕驱动在 `examples/arduino/boards.h` 中各占一小段，主程序共用。引脚依据厂商资料和例程：微雪、立创、LilyGO 的官方例程，Arduino_GFX 自带的板型配置（T-RGB、86 面板、BOX-3、JC3636W518、JC3248W535、T-Display-S3-Long / AMOLED、T-QT Pro、ESP32-3248S035），ESPHome 设备库（AMOLED 1.75），以及开源小智 AI 固件 xiaozhi-esp32 的板型文件（立创实战派、正点原子、小智面包板、星智 Cube、Otto、ElectronBot、ESP-SparkBot）。微雪 1.85 寸圆屏有两种面板批次，固件和微雪例程一样先读面板 ID 再选初始化序列。实机上需要留意：ST7735 有多种版本（画面错位时可改用 `INITR_GREENTAB`）；AMOLED 可能需要微调列偏移；T-RGB 不同批次的初始化序列不同。眼睛是黑底白色，屏幕的红蓝顺序不影响显示。如果你在实物上运行过，欢迎提交"实机验证报告"Issue，模拟器里会标记为"社区已实机验证"。
 
 **本版尚未进行实机测试。编译通过和电脑端测试，不代表已经确认屏幕接线、实际帧率或设备上的显示效果。** Web 与嵌入式版本共用表情名称和设计，但采用不同绘制器；嵌入式版每 20 毫秒采样原版几何参数并插值，保留原有眼部动作和时间过程；不绘制头部、天线及头部轮廓裁切，低分辨率边缘会有像素化差异。
 
@@ -107,15 +157,15 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 
 用浏览器打开[在线模拟器](https://boopface.com/hardware/?lang=zh-CN)，不需要开发板、Python、Node.js 或编译工具。
 
-它将**同一份嵌入式 C++ 源码编译成 WebAssembly**，不是原 Web Demo 或另一套 JavaScript 动画。支持 41 种动作（0.1 的 18 种，加上 0.2 跟随网页版 0.9 新增的鞠躬、观察、思考、眨眼、得意、眩晕、弹跳等 13 种，以及语音套件的聆听和说话，还有 0.2.3 新增的飞、喷嚏、律动等 8 种）、自动轮播、暂停/逐帧、注视方向，以及 32 种屏幕预设（圆屏、方屏、长条屏、开发套件和 OLED 五组）和宽高 16–512 的自定义分辨率。眼睛默认是圆角，`setRoundEyes(false)` 恢复直角。可设置完整显示或裁切铺满、缩放、偏移与圆形裁切。命名预设使用对应参考模组的 SVG 外框，保留 PCB、玻璃、安装孔与排线的不同结构；横屏、竖屏整板旋转，自定义分辨率使用通用外框。打开「注视跟随」后，鼠标可模拟接近的物体；感应范围、只看移动物体、跟随速度和离开后的停留时间在库接口里设置，真正的摄像头或传感器接入由宿主程序提供。暂停只冻结时间，仍可切换动作；慢速播放可用于检查过渡。浏览器输出不能代替真机接线、驱动、刷新率和性能测试。
+它将**同一份嵌入式 C++ 源码编译成 WebAssembly**，不是原 Web Demo 或另一套 JavaScript 动画。支持 41 种动作（0.1 的 18 种，加上 0.2 跟随网页版 0.9 新增的鞠躬、观察、思考、眨眼、得意、眩晕、弹跳等 13 种，以及语音套件的聆听和说话，还有 0.2.3 新增的飞、喷嚏、律动等 8 种）、自动轮播、暂停/逐帧、注视方向，以及 58 种屏幕预设（圆屏、方屏、长条屏、开发套件和 OLED 五组）和宽高 16–512 的自定义分辨率。眼睛默认是圆角，`setRoundEyes(false)` 恢复直角。可设置完整显示或裁切铺满、缩放、偏移与圆形裁切。命名预设使用对应参考模组的 SVG 外框，保留 PCB、玻璃、安装孔与排线的不同结构；横屏、竖屏整板旋转，自定义分辨率使用通用外框。打开「注视跟随」后，鼠标可模拟接近的物体；感应范围、只看移动物体、跟随速度和离开后的停留时间在库接口里设置，真正的摄像头或传感器接入由宿主程序提供。暂停只冻结时间，仍可切换动作；慢速播放可用于检查过渡。浏览器输出不能代替真机接线、驱动、刷新率和性能测试。
 
 ## 在模拟器里调好，直接用到板子上
 
 在模拟器里把眼睛调到满意，不用改代码，就能按同样的设置编译固件。这条路线需要**完整的项目文件夹**（里面有 `embedded/` 目录）：在 [GitHub 页面](https://github.com/CX-ArtLab/boopface) 点 *Code → Download ZIP*，或用 `git clone`。Arduino 库的 ZIP 里只有 `.ino` 示例，没有这些文件。
 
-1. 打开模拟器，选你的屏幕。右边「固件」标签里的「型号与接线」有对应的开发板和接线表。
+1. 打开模拟器，选你的屏幕。右边「固件」标签里的「开发板与接线」可以选开发板，下面是对应的接线表。屏幕没收录时，选「自定义」，在这里填驱动和引脚。
 2. 调整布局、颜色、帧率、眨眼和过渡；屏幕是转着装的，就按「旋转 90°」。
-3. 回到「固件」标签的 `eyes_settings.h` 页，点「下载文件」（或点「复制」，自己存成 `eyes_settings.h`）。
+3. 回到「固件」标签的 `eyes_settings.h` 页，点「下载配置文件」（或点「复制」，自己存成 `eyes_settings.h`）。
 4. 把文件放进项目文件夹的 `embedded/examples/arduino/`，和 `main.cpp` 放在一起。
 5. 安装 [PlatformIO](https://docs.platformio.org/en/latest/core/installation/index.html)，在项目最上层（能看到 `embedded` 文件夹的那一层）打开终端，执行页面上的「编译命令」，例如 `pio run -d embedded -e esp32-s3-st7789 -t upload`。
 
@@ -128,6 +178,8 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 | `EYES_INK_RGB`、`EYES_BACKGROUND_RGB` | 眼睛和底色，或选的配色（只用于彩色屏） |
 | `EYES_TURN` | 屏幕旋转 90°；如果眼睛上下颠倒，把 `3` 改成 `1` |
 | `EYES_FULL_PANEL` | 1.3 寸方形参考屏用整块屏，而不是中间 240×160 |
+| `EYES_PIN_SCK`、`EYES_PIN_SDA` 等 `EYES_PIN_*` | 选的开发板（如小智面包板）或自定义硬件的引脚 |
+| `EYES_CUSTOM_DRIVER`、`EYES_PANEL_W`、`EYES_PANEL_H`、`EYES_ROTATION` | 自定义硬件的驱动、屏幕尺寸和方向 |
 
 没有这个文件时固件用默认设置；这个文件不会被提交到 git。注视跟随需要板子接摄像头或距离传感器，所以不在导出内容里：库里的 `GazeTracker`（`lib/BoopFace/src/BoopFaceGaze.h`）接收传感器给出的目标位置。
 
@@ -146,6 +198,8 @@ void onTaskDone(bool ok) { eyes.play(ok ? "success" : "failure", millis()); }
 | GND | GND | GND | GND |
 
 不连接 MISO。背光按屏幕模块说明接线，例程不控制背光引脚。
+
+小智 AI 面包板版（xiaozhi-esp32 的 bread-compact-wifi-lcd）的彩屏接法：SCK → GPIO21，MOSI → GPIO47，CS → GPIO41，DC → GPIO40，RST → GPIO45，背光 → GPIO42。在模拟器里选屏幕后，开发板选「小智面包板」，下载的配置文件里就有这组引脚；编译命令和普通模块相同。
 
 ESP32 OLED 例程使用：SDA → GPIO21，SCL → GPIO22，VCC → 兼容模块的 3.3 V，GND → GND；若模块地址不同，需要修改 `0x3C`。
 
@@ -212,7 +266,7 @@ lib_deps = cxlab/BoopFace@^0.2.3
 
 运行中可以调用 `setTiming(maxFps, autoBlink, transitionMs)` 修改帧率、自动眨眼和过渡时间，当前动作不会重新开始，取值范围与 `begin()` 相同。`stopWaiting(nowMs)` 只结束等待，不影响其他动作；新动作会直接替换上一个动作。完整接口见[英文说明](README.md#actions-and-lifecycle)。
 
-在电脑上检查核心：`bash embedded/tools/test-native.sh`（GCC/Clang 地址与未定义行为检查）。CI 另外编译全部 28 个参考配置；这只是编译，不代表实机测试。
+在电脑上检查核心：`bash embedded/tools/test-native.sh`（GCC/Clang 地址与未定义行为检查）。CI 另外编译全部 62 个参考配置；这只是编译，不代表实机测试。
 
 **同一个产品、不同平台适配：表情属于项目本身，ESP32 只是其中一个入口。**
 

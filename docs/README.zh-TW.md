@@ -57,7 +57,7 @@ https://github.com/user-attachments/assets/dd9f7de4-da39-46db-9d36-009aafd7eb8c
 <h3 align="center">BoopFace Embedded 嵌入式裝置模擬器</h3>
 
 <p align="center">
-  <a href="https://boopface.com/hardware/?lang=zh-TW"><b>開啟嵌入式裝置模擬器</b></a>（32 種開發板螢幕預設）
+  <a href="https://boopface.com/hardware/?lang=zh-TW"><b>開啟嵌入式裝置模擬器</b></a>（58 種開發板螢幕預設）
 </p>
 
 <p align="center">
@@ -410,11 +410,11 @@ vue({ template: { compilerOptions: { isCustomElement: tag => tag === 'boop-face'
   <img src="../assets/readme/boopface-embedded.jpg" alt="BoopFace Embedded 嵌入式裝置版：同樣的眼部表情執行在 ESP32、STM32 和樹莓派 Pico 開發板螢幕上">
 </p>
 
-同樣的眼睛表情，跑在機器人和開發板的螢幕上。小巧的 C++11 引擎，41 個表情，韌體示例覆蓋 28 種 ESP32、ESP32-S3、STM32、樹莓派 Pico 開發板與螢幕組合（圓形/方形 TFT、長條屏、AMOLED、單色 OLED）。
+同樣的眼睛表情，跑在機器人和開發板的螢幕上。小巧的 C++11 引擎，41 個表情，韌體示例覆蓋 62 種 ESP32、ESP32-S3、ESP32-C3、STM32、樹莓派 Pico 開發板與螢幕組合（圓形/方形 TFT、長條屏、AMOLED、單色 OLED）。
 
 <img src="../assets/readme/boopface-embedded-simulator.jpg" alt="BoopFace Embedded Studio：開發板螢幕上的眼睛、表情按鈕和螢幕列表" width="100%">
 
-1. **預覽**：[線上模擬器](https://boopface.com/hardware/?lang=zh-TW)執行同一套引擎，模擬 32 種螢幕，沒有板子也能看效果。
+1. **預覽**：[線上模擬器](https://boopface.com/hardware/?lang=zh-TW)執行同一套引擎，模擬 58 種螢幕，沒有板子也能看效果。
 2. **匯出**：調好佈局、顏色和幀率，在「韌體」分頁裡點「下載文件」，把 `eyes_settings.h` 放進完整專案的 `embedded/examples/arduino/`（和 `main.cpp` 在一起）再編譯。Arduino 函式庫的 ZIP 裡沒有這些檔案，見[操作步驟](../embedded/README.zh-TW.md#在模擬器裡調好直接用到板子上)。
 3. **安裝**：Arduino IDE 匯入[釋出頁](https://github.com/CX-ArtLab/boopface/releases/tag/embedded-v0.2.3)的 `BoopFace-Embedded-0.2.3.zip`；PlatformIO 用 `lib_deps = cxlab/BoopFace@^0.2.3`。
 

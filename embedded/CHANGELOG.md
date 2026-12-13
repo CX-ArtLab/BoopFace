@@ -2,6 +2,14 @@
 
 Changes to the embedded eyes library for robot and dev-board screens. It is versioned and released separately from the Web component (`embedded-v*` tags from 0.2.1, `eyes-v*` before; not published to npm).
 
+## [Unreleased]
+
+### Added
+
+- 34 more example builds, 62 in all (compiled in CI, none tested on hardware yet): LCKFB SZPI ESP32-S3 and ESP32-C3, ALIENTEK DNESP32S3 with its 2.4" LCD, Waveshare ESP32-S3-Touch-LCD-1.85 / 1.69 / 2 and ESP32-S3-LCD-1.47, Guition JC3636W518 and JC3248W535, LilyGO T-Display-S3-Long, T-Display-S3 AMOLED and T-QT Pro, ESP32-3248S035, M5Stack Core2, Core Basic and Cardputer, Waveshare Pico-LCD-1.3 / 1.14 and RP2040-LCD-1.28, the xiaozhi breadboard with an OLED, ESP-SparkBot, Otto (both versions), ElectronBot, Xingzhi Cube, generic ILI9341 and ST7796S modules, SSD1306 on ESP32-C3, XIAO ESP32S3 and Pico.
+- Custom hardware builds (`custom-esp32s3`, `custom-esp32`, `custom-esp32c3`): ST7789, ST7735, GC9A01, ILI9341, ST7796, ILI9488, SSD1306 or SH1106 with your own size and pins, set in the Embedded Studio's custom hardware form.
+- Pins of the separate-module builds are settings (`EYES_PIN_*`, `EYES_BL_ON`, `EYES_I2C_ADDRESS`), so a board picked in the Embedded Studio, such as the xiaozhi breadboard, uses the same build with its pins in `eyes_settings.h`.
+
 ## [0.2.3] - 2026-12-11
 
 ### Added
