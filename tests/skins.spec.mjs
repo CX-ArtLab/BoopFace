@@ -189,13 +189,15 @@ test('2309 closes Mirror Glass, retired 1710 still paints, and a hidden antenna 
     await frame();
     const retired = { skin: avatar.getSkin(), listed: SKIN_NAMES.includes('1710') };
     avatar.setSkin('2309');
-    await new Promise(resolve => setTimeout(resolve, 300));
     const root = avatar.shadowRoot;
-    const eyes = getComputedStyle(root.getElementById('leftBase')).fill;
     const ballShown = () => root.querySelector('g.site-ball')?.style.display ?? 'missing';
+    // The glint is drawn on a later frame; slow machines need longer.
+    const until = async test => { for (let i = 0; i < 50 && !test(); i++) await new Promise(resolve => setTimeout(resolve, 100)); };
+    await until(() => ballShown() !== 'missing');
+    const eyes = getComputedStyle(root.getElementById('leftBase')).fill;
     const withAntenna = ballShown();
     avatar.setHeadShape('cloud');
-    await new Promise(resolve => setTimeout(resolve, 300));
+    await until(() => ballShown() === 'none');
     return { retired, mirror: SKIN_SERIES.find(series => series.id === 'mirror').skins.at(-1), eyes, withAntenna, withoutAntenna: ballShown() };
   });
   expect(result).toEqual({ retired: { skin: '1710', listed: false }, mirror: '2309', eyes: 'rgb(49, 0, 66)', withAntenna: '', withoutAntenna: 'none' });
