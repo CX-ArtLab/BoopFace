@@ -243,6 +243,10 @@ function drawGlint2(svg, t, light) {
     if (below) head.parentNode.insertBefore(outer, below); else head.parentNode.append(outer);
     g._key = '';
   } else g = g.firstChild;
+  // On other head shapes Mirror Glass keeps the default head's smooth line
+  // (#skinSteadyTop, set by the skin painter) instead of every bump of the outline.
+  const href = svg.querySelector('#skinSteadyTop[d]') ? '#skinSteadyTop' : '#headShape';
+  if (g.firstChild.getAttribute('href') !== href) g.firstChild.setAttribute('href', href);
   const f = t.glint2Follow, dx = light[0] * f, dy = light[1] * f;
   const key = Object.keys(GLINT_DEFAULTS).filter(k => k.startsWith('glint2')).map(k => t[k]).join() + dx.toFixed(2) + dy.toFixed(2);
   if (g._key === key) return;
@@ -289,6 +293,9 @@ function drawBall(svg, t, light) {
     dot.after(g);
     g._key = '';
   }
+  // A hidden ball (antenna="false", or a head shape without an antenna) hides its reflection too.
+  const shown = dot.style.display === 'none' ? 'none' : '';
+  if (g.style.display !== shown) g.style.display = shown;
   const cx = +dot.getAttribute('cx'), cy = +dot.getAttribute('cy'), r = +dot.getAttribute('r') || 1;
   const v = n => t['ballRefl' + n];
   const key = [cx, cy, r, ...Object.keys(BALL_DEFAULTS).map(k => t[k]), light[0].toFixed(3), light[1].toFixed(3)].join();

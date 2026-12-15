@@ -176,6 +176,82 @@ test('every skin has a permanent series number and belongs to one series', async
   for (const id of catalog.retired) expect(catalog.names).not.toContain(id);
 });
 
+test('2309 closes Mirror Glass, retired 1710 still paints, and a hidden antenna hides the ball glint', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/examples/basic.html');
+  const result = await page.evaluate(async () => {
+    const { SKIN_NAMES, SKIN_SERIES, loadSkins } = await import('/boopface.js');
+    await loadSkins();
+    const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const avatar = document.querySelector('#avatar');
+    avatar.setSkin('1710');
+    await frame();
+    const retired = { skin: avatar.getSkin(), listed: SKIN_NAMES.includes('1710') };
+    avatar.setSkin('2309');
+    const root = avatar.shadowRoot;
+    const ballShown = () => root.querySelector('g.site-ball')?.style.display ?? 'missing';
+    // The glint is drawn on a later frame; slow machines need longer.
+    const until = async test => { for (let i = 0; i < 50 && !test(); i++) await new Promise(resolve => setTimeout(resolve, 100)); };
+    await until(() => ballShown() !== 'missing');
+    const eyes = getComputedStyle(root.getElementById('leftBase')).fill;
+    const withAntenna = ballShown();
+    avatar.setHeadShape('cloud');
+    await until(() => ballShown() === 'none');
+    return { retired, mirror: SKIN_SERIES.find(series => series.id === 'mirror').skins.at(-1), eyes, withAntenna, withoutAntenna: ballShown() };
+  });
+  expect(result).toEqual({ retired: { skin: '1710', listed: false }, mirror: '2309', eyes: 'rgb(49, 0, 66)', withAntenna: '', withoutAntenna: 'none' });
+  expect(errors).toEqual([]);
+});
+
+test('Mirror Glass keeps the default head\'s smooth top gloss on the cat, fire and pillow heads', async ({ page }) => {
+  await page.goto('/examples/basic.html');
+  const result = await page.evaluate(async () => {
+    const { loadSkins } = await import('/boopface.js');
+    await loadSkins();
+    const avatar = document.querySelector('#avatar');
+    // Shape code downloads the first time: wait until the outline has settled.
+    const wait = async () => {
+      let last = '';
+      for (let i = 0; i < 60; i++) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+        const now = avatar.shadowRoot.getElementById('headShape').getAttribute('d') + lines().join();
+        if (now === last && i > 5) return;
+        last = now;
+      }
+    };
+    const lines = () => {
+      const root = avatar.shadowRoot;
+      return [root.querySelector('[fill="url(#skin-sheen-top)"]')?.getAttribute('href'), root.querySelector('g.site-glint2 use')?.getAttribute('href')];
+    };
+    avatar.setSkin('2307');
+    await wait();
+    const original = lines();
+    avatar.setHeadShape('cat');
+    await wait();
+    const cat = lines();
+    avatar.setHeadShape('cloud');
+    await wait();
+    const cloud = lines();
+    avatar.setHeadShape('cat');
+    await wait();
+    avatar.setSkin('301');
+    await wait();
+    const otherSkin = avatar.shadowRoot.querySelector('[fill="url(#skin-sheen-top)"]')?.getAttribute('href');
+    avatar.setSkin('2307');
+    avatar.setHeadShape('original');
+    await wait();
+    return { original, cat, cloud, otherSkin, back: lines() };
+  });
+  expect(result).toEqual({
+    original: ['#headShape', '#headShape'],
+    cat: ['#skinSteadyTop', '#skinSteadyTop'],
+    cloud: ['#headShape', '#headShape'],
+    otherSkin: '#headShape',
+    back: ['#headShape', '#headShape'],
+  });
+});
+
 test('every skin renders through all expressions without errors', async ({ page }) => {
   test.setTimeout(120000);
   const errors = [];

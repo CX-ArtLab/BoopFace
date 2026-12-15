@@ -54,6 +54,8 @@ export async function captureSkin(skin, roundness = 50, { color = null, eyeColor
       left.parentElement.insertBefore(wrap, left); wrap.append(left, right);
     }
     if (shape.antennaDy) el._shapeAntennaDy = shape.antennaDy;
+    // Which shape it is: Mirror Glass draws its top gloss differently off the default head.
+    if (shape.name) el._shapeName = shape.name;
     // eye styles (cat pupils, slanted alien eyes) on the hidden copy too
     shape.decorate?.(el);
     if (skin) el.setAttribute('skin', skin);

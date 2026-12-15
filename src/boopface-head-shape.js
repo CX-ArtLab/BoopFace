@@ -161,6 +161,7 @@ proto.setHeadShape = function(name = 'original', opts = {}) {
     // A skin painted for the old outline is painted again.
     if (this._lastShapeD !== undefined && this._lastShapeD !== this._baseHeadPathD) { const skin = this._skinName !== undefined ? this.getSkin() : this.getAttribute('skin'); if (skin) { this.setSkin(null); this.setSkin(skin); } }
     this._lastShapeD = this._baseHeadPathD;
+    this._skinShapeChanged?.();
     if (name === 'fire') leaning.add(this); else leaning.delete(this);
     applyEyeStyle(this, EYE_FOR[name] || 'normal');
     this._resumeFrames?.();
@@ -196,7 +197,7 @@ proto.setHeadShape = function(name = 'original', opts = {}) {
   this._shapeAntennaDy = name === 'original' ? 0 : (7.2 + .94 * top - 23.4) - 12;
   // 3D: body profile, and the outline + eyes for the hidden skin painter.
   this.dataset.slab = String(L.slab || 2);
-  this._shapeCapture = { points: pts, eyeTransform: eyeT || null, decorate: el => { applyEyeStyle(el, EYE_FOR[name] || 'normal'); el._eyeStyleMix = 0; drawEyeStyle(el); } }; // the 3D copy is taken with plain eyes (its merged-eye plate is a still copy)
+  this._shapeCapture = { name, points: pts, eyeTransform: eyeT || null, decorate: el => { applyEyeStyle(el, EYE_FOR[name] || 'normal'); el._eyeStyleMix = 0; drawEyeStyle(el); } }; // the 3D copy is taken with plain eyes (its merged-eye plate is a still copy)
   // The 3D head rebuilds when this number changes.
   this._headRoundness = 1000 + hashText(name + JSON.stringify(opts) + this._baseHeadPathD) % 100000;
   repaint();

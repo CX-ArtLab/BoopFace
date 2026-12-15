@@ -20,12 +20,12 @@ export const SKIN_SERIES = [
   {"number": 14, "id": "fabric", "zh": "织物与皮革", "en": "Fabric and leather", "skins": ["1401", "1402", "1403", "1404", "1405", "1406", "1407", "1408", "1409", "1411", "1412"]},
   {"number": 15, "id": "food", "zh": "甜点与水果", "en": "Sweets and fruit", "skins": ["1504", "1513", "1505", "1514", "1503", "1508", "1515", "1507", "1516", "1517", "1518", "1519", "1506", "1520", "1521", "1522", "1523", "1524", "1525", "1526", "1501", "1502", "1509", "1510", "1511", "1512"]},
   {"number": 16, "id": "nature", "zh": "自然", "en": "Nature", "skins": ["1601", "1602", "1603", "1604", "1605", "1606", "1607", "1608", "1609", "1610", "1611", "1612"]},
-  {"number": 17, "id": "pattern", "zh": "图案与科技", "en": "Patterns and tech", "skins": ["1701", "1702", "1703", "1704", "1705", "1706", "1707", "1708", "1709", "1710", "1711", "1712", "1713", "1714", "1715", "1716", "1717"]},
+  {"number": 17, "id": "pattern", "zh": "图案与科技", "en": "Patterns and tech", "skins": ["1701", "1702", "1703", "1704", "1705", "1706", "1707", "1708", "1709", "1711", "1712", "1713", "1714", "1715", "1716", "1717"]},
   {"number": 18, "id": "crystal", "zh": "亮片玻璃", "en": "Glitter Glass", "skins": ["1801", "1802", "1803", "1804", "1805", "1806", "1807", "1808", "1809", "1810"]},
   {"number": 19, "id": "terminal", "zh": "电子硬件", "en": "Hardware", "skins": ["1901", "1902", "1903", "1904", "1905", "1906", "1907", "1908", "1909", "1910", "1911", "1912", "1913", "1914", "1915", "1916", "1917", "1918", "1919", "1920", "1921", "1922", "1923", "1924"]},
   {"number": 21, "id": "pets", "zh": "动物", "en": "Animals", "skins": ["2101", "2102", "2103", "2104", "2105", "2106", "2107", "2108", "2109", "2110", "2111", "2112", "2113", "2114"]},
   {"number": 22, "id": "smoky", "zh": "烟晶玻璃", "en": "Smoky Glass", "skins": ["2201", "2202", "2203", "2204", "2205", "2206", "2207"]},
-  {"number": 23, "id": "mirror", "zh": "镜光玻璃", "en": "Mirror Glass", "skins": ["2301", "2302", "2303", "2304", "2305", "2306", "2307", "2308"]},
+  {"number": 23, "id": "mirror", "zh": "镜光玻璃", "en": "Mirror Glass", "skins": ["2301", "2302", "2303", "2304", "2305", "2306", "2307", "2308", "2309"]},
 ];
 
 // "eyeColor": false marks a skin whose eyes are part of its design (raised,
@@ -34,9 +34,10 @@ export const SKIN_SERIES = [
 // has plain eyes in one colour that eye-color may repaint.
 
 // Numbers that were once published and must not be used again.
-export const RETIRED_SKINS = ['1410'];
-// 1410 亚麻布袋 was taken out of the list on 2026-12-11. It was published in 0.9,
-// so its entry stays below: code that already asks for it still gets it.
+export const RETIRED_SKINS = ['1410', '1710'];
+// 1410 亚麻布袋 was taken out of the list on 2026-12-11, 1710 彩色人字纹 on
+// 2026-12-15. Both were published, so their entries stay below: code that
+// already asks for them still gets them.
 
 export const SKIN_CATALOG = {
   '101': {"series":"glaze","zh":"曜石黑","en":"Glaze · Black","base":["#39434f","#39434f","#101923","#090d14"],"material":"blackglaze","eyeColor":false},
@@ -308,4 +309,5 @@ export const SKIN_CATALOG = {
   '2306': {"series":"mirror","zh":"镜光紫","en":"Mirror Glass · Purple","base":["#a855f7","#9333ea","#7e22ce","#581c87"],"native":"mirror-glass-purple","eyeColor":false},
   '2307': {"series":"mirror","zh":"镜光红","en":"Mirror Glass · Red","base":["#ff2e2e","#ff0000","#c70000","#730000"],"native":"mirror-glass-red","eyeColor":false},
   '2308': {"series":"mirror","zh":"镜光薄荷","en":"Mirror Glass · Mint","base":["#2ecda5","#00c291","#009771","#005741"],"native":"mirror-glass-mint","eyeColor":false},
+  '2309': {"series":"mirror","zh":"霓光糖果","en":"Mirror Glass · Candy Gloss","base":["#ffdc86","#fb4084","#a031e4","#4e9eff"],"native":"mirror-glass-candy"},
 };
