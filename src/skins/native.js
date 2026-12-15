@@ -5,6 +5,7 @@ import BoopFace from '../boopface-extension-host.js';
 import { patternMarkup, flakeNodes, lightFlakes } from '../boopface-skin-patterns.js';
 import { maskEyelids } from './eyelids.js';
 import './fruit-pet-patterns.js';
+import { applyPigment } from './candy-gloss.js';
 import { FRUIT_PET_LOOKS } from './fruit-pet-looks.js';
 import './hardware-patterns.js';
 import { HARDWARE_LOOKS } from './hardware-looks.js';
@@ -412,6 +413,8 @@ function build(instance) {
     side,
     moving,
     top: svg('use', { href: '#headShape', transform: inset(.9), fill: 'url(#skin-sheen-top)' }, moving),
+    // The default head's outline, for a top gloss that keeps its shape on every head shape (look.steadyTop).
+    steadyTop: svg('path', { id: 'skinSteadyTop' }, root.querySelector('defs')),
     bottom: svg('use', { href: '#headShape', transform: inset(.93), fill: 'url(#skin-sheen-bottom)' }, moving),
   };
 
@@ -644,7 +647,8 @@ function paintSkin(skin, name) {
         }
         // The eyes sit under the acrylic: a soft coloured shadow falls to the
         // lower left, and their lower edge picks up a tint of the colour.
-        skin.parts.eyeGlass = gradient(skin.defs, 'linearGradient', 'skin-eye-glass', { x1: '1', y1: '0', x2: '0', y2: '1' },
+        // A look with flat eyes (look.flatEye) has neither.
+        if (!look.flatEye) skin.parts.eyeGlass = gradient(skin.defs, 'linearGradient', 'skin-eye-glass', { x1: '1', y1: '0', x2: '0', y2: '1' },
           look.wet
             ? [[0, '#ffffff'], [.3, mixHex('#ffffff', look.base[1], .1)], [.75, mixHex('#ffffff', look.base[1], .32)], [1, mixHex('#ffffff', look.base[1], .5)]]
             : look.faithful
@@ -652,7 +656,7 @@ function paintSkin(skin, name) {
             : [[0, '#ffffff'], [.38, '#ffffff'], [.72, mixHex('#ffffff', look.base[1], .25)], [1, mixHex('#ffffff', look.base[1], .6)]]);
         skin.defs.insertAdjacentHTML('beforeend', `<filter id="skin-soft-edge" filterUnits="userSpaceOnUse" x="-20" y="-20" width="280" height="280"><feGaussianBlur stdDeviation="${look.wet ? 6 : look.faithful ? tune.edgeBlur : look.bright ? 1.1 : 2.6}"/></filter>`);
         skin.defs.insertAdjacentHTML('beforeend', '<filter id="skin-soft-top" filterUnits="userSpaceOnUse" x="-20" y="-20" width="280" height="280"><feGaussianBlur stdDeviation="4"/></filter>');
-        skin.defs.insertAdjacentHTML('beforeend', `<filter id="skin-eye-sink" filterUnits="userSpaceOnUse" x="-90" y="-90" width="180" height="180"><feOffset id="skin-eye-sink-offset" in="SourceAlpha" dx="-6" dy="8" result="o"/><feGaussianBlur in="o" stdDeviation="${look.faithful ? tune.shadowBlur : look.wet ? 3 : 6}" result="b"/><feFlood flood-color="${look.faithful ? mixHex(look.base[2], look.base[3], tune.shadowDarkness) : look.base[3]}" flood-opacity="${look.faithful ? tune.shadowOpacity : look.wet ? .45 : .8}"/><feComposite in2="b" operator="in" result="s"/><feGaussianBlur in="SourceGraphic" stdDeviation="${look.faithful ? tune.eyeSoftness : 0}" result="g"/><feMerge><feMergeNode in="s"/><feMergeNode in="g"/></feMerge></filter>`);
+        if (!look.flatEye) skin.defs.insertAdjacentHTML('beforeend', `<filter id="skin-eye-sink" filterUnits="userSpaceOnUse" x="-90" y="-90" width="180" height="180"><feOffset id="skin-eye-sink-offset" in="SourceAlpha" dx="-6" dy="8" result="o"/><feGaussianBlur in="o" stdDeviation="${look.faithful ? tune.shadowBlur : look.wet ? 3 : 6}" result="b"/><feFlood flood-color="${look.faithful ? mixHex(look.base[2], look.base[3], tune.shadowDarkness) : look.base[3]}" flood-opacity="${look.faithful ? tune.shadowOpacity : look.wet ? .45 : .8}"/><feComposite in2="b" operator="in" result="s"/><feGaussianBlur in="SourceGraphic" stdDeviation="${look.faithful ? tune.eyeSoftness : 0}" result="g"/><feMerge><feMergeNode in="s"/><feMergeNode in="g"/></feMerge></filter>`);
         skin.parts.eyeSink = skin.defs.querySelector('#skin-eye-sink-offset');
       }
       gradient(skin.defs, 'linearGradient', 'skin-sheen-line', { x1: '0', y1: '0', x2: '0', y2: '1' },
@@ -702,12 +706,14 @@ function paintSkin(skin, name) {
   skin.nodes = {};
   skin.offsets = {};
   if (look.bakePattern) bakePattern(skin, name);
+  // Eye paint: the look's own, or plain flat eyes in one colour (look.flatEye).
+  const eyes = look.flatEye ? { eye: look.flatEye } : look;
   // On busy patterns a thin ring keeps the eyes readable.
-  const ring = look.ring ? `stroke:${look.ring};stroke-width:3px;` : '';
+  const ring = eyes.ring ? `stroke:${eyes.ring};stroke-width:3px;` : '';
   // The sink shadow goes on each eye's group: WebKit clips a filter set on the
   // eye shape itself to a rectangle.
   for (const group of skin.eyeGroups) {
-    if (look.acrylic) group.setAttribute('filter', 'url(#skin-eye-sink)');
+    if (eyes.acrylic) group.setAttribute('filter', 'url(#skin-eye-sink)');
     else group.removeAttribute('filter');
   }
   skin.tunedBase = false;
@@ -718,15 +724,77 @@ function paintSkin(skin, name) {
   skin.eyeHighlight = null;
   for (const layer of skin.eyeHighlights) layer.style.display = 'none';
   skin.eyePaint = {
-    gradient: look.acrylic, color: look.eye, opacity: look.wet ? .8 : 1,
-    outline: look.ring ? { color: look.ring, width: 3, opacity: 1 } : look.wet ? { color: '#ffffff', width: 1.6, opacity: .95 } : null,
+    gradient: eyes.acrylic, color: eyes.eye, opacity: eyes.wet ? .8 : 1,
+    outline: eyes.ring ? { color: eyes.ring, width: 3, opacity: 1 } : eyes.wet ? { color: '#ffffff', width: 1.6, opacity: .95 } : null,
   };
   skin.style.textContent = `
-    #leftBase,#rightBase,#leftInputBase,#rightInputBase{fill:${look.acrylic ? 'url(#skin-eye-glass)' : look.eye};${ring}${look.wet ? 'fill-opacity:.8;stroke:rgba(255,255,255,.95);stroke-width:1.6px;' : ''}}
+    #leftBase,#rightBase,#leftInputBase,#rightInputBase{fill:${eyes.acrylic ? 'url(#skin-eye-glass)' : eyes.eye};${ring}${eyes.wet ? 'fill-opacity:.8;stroke:rgba(255,255,255,.95);stroke-width:1.6px;' : ''}}
     #antennaDot{fill:url(#skin-antenna);${look.plain ? '' : `stroke:${look.rim};stroke-width:.7px`}}`;
   if (look.faithful) applyAcrylicTuning(skin, look);
+  steadyTop(skin, look);
+  if (look.pigment) applyPigment(skin, look.pigment, gradient);
   if (look.crt) paintCrt(skin, look);
 }
+
+// Mirror Glass (2026-12-15): on the cat, fire and pillow heads the gloss across
+// the top keeps the default head's smooth arc instead of following every bump of
+// the outline (ears, flame, waves). On the cat and fire heads the arc is fitted
+// inside the head: shrunk toward the bottom until its upper half clears the
+// outline, so the head never cuts it. Other shapes keep the gloss along their
+// own outline.
+// The reflection layer's top glint (face-reflection.js) uses the same outline.
+const STEADY_TOP_SHAPES = new Set(['cat', 'fire', 'pillow']);
+// The pillow's top already lies above the default arc, so it needs no fitting.
+const FITTED_TOP_SHAPES = new Set(['cat', 'fire']);
+const fittedTops = new Map();
+
+function insideOutline(points, x, y) {
+  let inside = false;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+    const a = points[i], b = points[j];
+    if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+  }
+  return inside;
+}
+
+// The default outline scaled about its bottom centre (sx, sy) as large as it
+// can be while its upper half stays 3 units inside the head.
+function fitTop(defaults, head) {
+  const ys = defaults.map(q => q.y), top = Math.min(...ys), bottom = Math.max(...ys), mid = (top + bottom) / 2;
+  const upper = defaults.filter(q => q.y < mid);
+  const place = (q, sx, sy) => ({ x: 120 + (q.x - 120) * sx, y: bottom - (bottom - q.y) * sy });
+  const fits = (sx, sy) => upper.every(q => { const p = place(q, sx, sy); return insideOutline(head, p.x, p.y - 3) && insideOutline(head, p.x + Math.sign(p.x - 120) * 3, p.y); });
+  let best = null;
+  for (let sx = 1; sx >= .7; sx -= .02) {
+    let lo = .5, hi = 1;
+    if (!fits(sx, lo)) continue;
+    if (fits(sx, hi)) lo = hi;
+    else for (let k = 0; k < 12; k++) { const m = (lo + hi) / 2; if (fits(sx, m)) lo = m; else hi = m; }
+    if (!best || sx * lo > best.sx * best.sy) best = { sx, sy: lo };
+    if (lo === 1) break;
+  }
+  const { sx, sy } = best || { sx: 1, sy: 1 };
+  return defaults.map(q => place(q, sx, sy));
+}
+
+function steadyTop(skin, look) {
+  const face = skin.instance, defaults = face._headRoundnessDefaultPoints, head = face._baseHeadPoints, path = skin.sheenParts.steadyTop;
+  const steady = look.steadyTop && defaults?.length && head?.length && STEADY_TOP_SHAPES.has(face._shapeName);
+  if (steady) {
+    const key = face._pointsToPath(head);
+    if (!FITTED_TOP_SHAPES.has(face._shapeName)) path.setAttribute('d', face._pointsToPath(defaults));
+    else {
+      if (!fittedTops.has(key)) fittedTops.set(key, face._pointsToPath(fitTop(defaults, head)));
+      path.setAttribute('d', fittedTops.get(key));
+    }
+  } else path.removeAttribute('d');
+  skin.sheenParts.top.setAttribute('href', steady ? '#skinSteadyTop' : '#headShape');
+}
+// A new head shape does not always repaint the skin, so the shape code calls this.
+BoopFace.prototype._skinShapeChanged = function() {
+  const skin = this._nativeSkin;
+  if (skin?.name && SKINS[skin.name]) steadyTop(skin, SKINS[skin.name]);
+};
 
 // Light-driven attributes are written only when they change. A tuned skin can
 // shift any of them by a fixed amount (skin.offsets), which then moves with the
@@ -1101,4 +1169,4 @@ export { SKINS as NATIVE_SKINS };
 // Series 22 / 23 (homepage glass, 0.10): built on the acrylic look the
 // homepage face always used (501, gleam-blue), each with its tuned look.
 import { HOME_GLASS } from './home-glass.js';
-for (const [name, g] of Object.entries(HOME_GLASS)) SKINS[name] = { ...SKINS['gleam-blue'], base: g.colors, antenna: [g.colors[0], g.colors[1], g.colors[3]], fixedTune: g.tune };
+for (const [name, g] of Object.entries(HOME_GLASS)) SKINS[name] = { ...SKINS['gleam-blue'], base: g.colors, antenna: [g.colors[0], g.colors[1], g.colors[3]], fixedTune: g.tune, flatEye: g.flatEye, pigment: g.pigment, steadyTop: name.startsWith('mirror-glass-') };

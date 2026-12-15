@@ -4,6 +4,11 @@ All notable user-facing changes to BoopFace (called Agent Robot Avatar before 0.
 
 The project follows Semantic Versioning for public releases. Internal development build numbers are not part of the public version history.
 
+## [0.10.3] - 2026-12-15
+
+### Added
+- New skin 2309 Candy Gloss in Mirror Glass.
+
 ## [0.10.2] - 2026-12-13
 
 ### Added
