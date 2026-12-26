@@ -383,11 +383,11 @@ test('resized while an expression moves the body, the 3D head keeps filling the 
     a.play('love');
     await new Promise(done => setTimeout(done, 900));
     const out = [];
-    // The size changes every 40 ms, so the sharp rebuild (150 ms of rest) never comes in between.
-    for (let size = 84; size <= 200; size += 4) {
+    // Measured right after the first frame at each size, also after big jumps. The size keeps
+    // changing, so the sharp rebuild (150 ms of rest) never comes in between.
+    for (const size of [84, 90, 100, 120, 150, 200, 60, 180, 90, 94, 98, 102, 130, 70, 160, 80, 110, 114, 118, 200]) {
       a.setAttribute('size', String(size));
-      await new Promise(done => setTimeout(done, 40));
-      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
+      await new Promise(done => requestAnimationFrame(() => setTimeout(done)));
       const face = a.getBoundingClientRect(), head = a.shadowRoot.querySelector('.view-3d').getBoundingClientRect();
       out.push([head.width / face.width, (head.x + head.width / 2 - face.x - face.width / 2) / face.width, (head.y + head.height / 2 - face.y - face.height / 2) / face.height]);
     }
