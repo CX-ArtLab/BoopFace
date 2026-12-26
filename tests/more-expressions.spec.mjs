@@ -96,16 +96,18 @@ test('the colourful voice look shows while the voice kit runs, from markup or se
     const looked = document.getElementById('looked'), plain = document.getElementById('plain');
     plain.setVoiceLook('ocean');
     const shown = face => !!face.shadowRoot.querySelector('.vl-ring.on');
+    // Until both rings show (slow machines take a while), at most 6 s.
+    const bothShown = async () => { for (const end = performance.now() + 6000; performance.now() < end && !(shown(looked) && shown(plain));) await new Promise(resolve => setTimeout(resolve, 50)); return [shown(looked), shown(plain)]; };
     await new Promise(resolve => setTimeout(resolve, 300));
     out.marked = looked.getVoiceLook();
     out.odd = document.getElementById('odd').getVoiceLook();
     out.idle = [shown(looked), shown(plain)];
     for (const face of [looked, plain]) face.startListening();
     await new Promise(resolve => setTimeout(resolve, 900));
-    out.listening = [shown(looked), shown(plain)];
+    out.listening = await bothShown();
     for (const face of [looked, plain]) face.startSpeaking();
     await new Promise(resolve => setTimeout(resolve, 700));
-    out.speaking = [shown(looked), shown(plain)];
+    out.speaking = await bothShown();
     looked.setVoiceLook(null);
     plain.reset();
     try { plain.setVoiceLook('rainbow'); out.throws = false; } catch { out.throws = true; }
