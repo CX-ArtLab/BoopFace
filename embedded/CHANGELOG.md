@@ -10,6 +10,10 @@ Changes to the embedded eyes library for robot and dev-board screens. It is vers
 - Custom hardware builds (`custom-esp32s3`, `custom-esp32`, `custom-esp32c3`): ST7789, ST7735, GC9A01, ILI9341, ST7796, ILI9488, SSD1306 or SH1106 with your own size and pins, set in the Embedded Studio's custom hardware form.
 - Pins of the separate-module builds are settings (`EYES_PIN_*`, `EYES_BL_ON`, `EYES_I2C_ADDRESS`), so a board picked in the Embedded Studio, such as the xiaozhi breadboard, uses the same build with its pins in `eyes_settings.h`.
 
+### Fixed
+
+- The seven M5Stack builds compile again: PlatformIO's registry no longer has M5GFX 0.2.29, so it now comes from M5Stack's GitHub.
+
 ## [0.2.3] - 2026-12-11
 
 ### Added
