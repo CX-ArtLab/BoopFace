@@ -158,3 +158,8 @@ const shownLook: BoopFaceVoiceLook | null = avatar.getVoiceLook();
 void shownLook;
 // @ts-expect-error not a palette
 avatar.setVoiceLook('rainbow');
+
+// view is writable, for frameworks that set properties.
+avatar.view = '3d';
+// @ts-expect-error not a view
+avatar.view = '4d';

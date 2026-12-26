@@ -345,3 +345,66 @@ test('idle-gaze="false" keeps the idle eyes looking straight ahead', async ({ pa
   expect(seen.a).toBeGreaterThan(1.5);
   expect(seen.b).toBeLessThan(0.5);
 });
+
+test('the flat body starts together with the expression, not before; the 3D head may get ready early', async ({ page }) => {
+  await page0(page, '<boop-face id="a" size="120" motion="full"></boop-face><boop-face id="b" size="120" motion="full" view="3d"></boop-face>');
+  await expect.poll(() => page.evaluate(() => b.dataset.view)).toBe('3d');
+  const run = (id, action) => page.evaluate(async ([id, action]) => {
+    const face = document.getElementById(id), prepare = face._prepareExpression, start = performance.now();
+    let begins = null, early = 0, after = 0;
+    face.setPointerFollow(false); face.setIdleGaze(false);
+    face._prepareExpression = function(options) { const ready = prepare.call(this, options); ready.then(ok => { if (ok) begins ??= performance.now(); }); return ready; };
+    face.play(action);
+    while (performance.now() - start < 1700) {
+      await new Promise(done => requestAnimationFrame(() => setTimeout(done)));
+      const m = new DOMMatrix(getComputedStyle(face._motionHost || face.shadowRoot.querySelector('svg')).transform);
+      const moved = Math.max(Math.abs(m.f) * 2, Math.abs(1 - m.d) * 100); // units of the 240 drawing, or % of the height
+      if (begins === null) early = Math.max(early, moved); else after = Math.max(after, moved);
+    }
+    delete face._prepareExpression;
+    face.reset();
+    await new Promise(done => setTimeout(done, 700));
+    return { began: begins !== null, early, after };
+  }, [id, action]);
+  for (const action of ['success', 'inspect', 'failure']) {
+    const { began, early, after } = await run('a', action);
+    expect(began, action).toBe(true);
+    expect(early, `${action} before it begins`).toBeLessThan(0.05);
+    expect(after, `${action} once it begins`).toBeGreaterThan(3);
+  }
+  expect((await run('b', 'success')).early).toBeGreaterThan(2);
+});
+
+test('resized while an expression moves the body, the 3D head keeps filling the avatar', async ({ page }) => {
+  await page0(page, '<boop-face id="a" size="80" motion="full" view="3d"></boop-face>');
+  await expect.poll(() => page.evaluate(() => a.dataset.view)).toBe('3d');
+  const sizes = await page.evaluate(async () => {
+    a.setPointerFollow(false);
+    a.play('love');
+    await new Promise(done => setTimeout(done, 900));
+    const out = [];
+    // The size changes every 40 ms, so the sharp rebuild (150 ms of rest) never comes in between.
+    for (let size = 84; size <= 200; size += 4) {
+      a.setAttribute('size', String(size));
+      await new Promise(done => setTimeout(done, 40));
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(done))));
+      const face = a.getBoundingClientRect(), head = a.shadowRoot.querySelector('.view-3d').getBoundingClientRect();
+      out.push([head.width / face.width, (head.x + head.width / 2 - face.x - face.width / 2) / face.width, (head.y + head.height / 2 - face.y - face.height / 2) / face.height]);
+    }
+    return out;
+  });
+  for (const [width, x, y] of sizes) {
+    expect(Math.abs(width - 1)).toBeLessThan(0.12); // love swells the head a little
+    expect(Math.abs(x)).toBeLessThan(0.05);
+    expect(Math.abs(y)).toBeLessThan(0.08);
+  }
+});
+
+test('view can be set as a property, the way Vue and React 19 do it', async ({ page }) => {
+  await page0(page, '<boop-face id="a"></boop-face><boop-face id="b" view="3d"></boop-face>');
+  await page.evaluate(() => { 'use strict'; a.view = '3d'; });
+  await expect.poll(() => page.evaluate(() => a.dataset.view)).toBe('3d');
+  expect(await page.evaluate(() => a.view)).toBe('3d');
+  await page.evaluate(() => { b.view = '2d'; a.view = undefined; });
+  await expect.poll(() => page.evaluate(() => [a.dataset.view || '', b.dataset.view || '', b.getAttribute('view')])).toEqual(['', '', '2d']);
+});

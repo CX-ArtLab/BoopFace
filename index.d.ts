@@ -302,7 +302,7 @@ export declare class BoopFace extends HTMLElement {
    * for real. Same as the `view` attribute.
    */
   setView(view?: '2d' | '3d'): this;
-  readonly view: '2d' | '3d';
+  view: '2d' | '3d';
   /**
    * Eye colour, over a skin's own too (not on skins whose `eyeColor` is
    * false). `'transparent'` cuts the eyes out of the head on every skin, so

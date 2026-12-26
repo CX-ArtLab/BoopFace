@@ -4,6 +4,13 @@ All notable user-facing changes to BoopFace (called Agent Robot Avatar before 0.
 
 The project follows Semantic Versioning for public releases. Internal development build numbers are not part of the public version history.
 
+## Unreleased
+
+### Fixed
+- Flat avatars no longer dip before an expression: the body now moves together with it.
+- 3D avatars stay in place when they are resized during an expression.
+- `view` can be set as a property, so `view="3d"` works in Vue and React 19 templates.
+
 ## [0.10.3] - 2026-12-15
 
 ### Added
