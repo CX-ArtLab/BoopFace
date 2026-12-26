@@ -120,12 +120,22 @@ function heartScale(b) {
 }
 
 function createRedo({ flat, brains, hosts }) {
-  let cur = null; // { name, def, start, idleSince }
+  let cur = null; // { name, def, start, idleSince, prep }
   const IN = 220, OUT = 380;
   // Is the official action still going on this face?
   const busy = f => !!(f._voiceFx || f._expressionLock || f._state !== 'idle' || f._sleeping || f._boredRoutine || f._waitingFx || f._inspectFx || f._loveFx || f._randomFx || f._failureFx || f._warningFx || f._systemErrorShake || f._headMotion?.getAnimations?.().some(a => a.playState === 'running' || a.playState === 'pending'));
   const sample = now => {
     if (!cur) return null;
+    // The flat face fakes a nod by sliding and squashing: while the face is
+    // still getting ready (easing back to rest, the short pause) that reads as
+    // the head shrinking for no reason. So in 2D the body starts together with
+    // the expression. In 3D the early turn reads as getting ready: it stays.
+    if (flat._view3d) cur.prep = null;
+    else if (cur.prep) {
+      if (cur.prep.stopped) { cur = null; return null; }
+      if (!cur.prep.over) return { w: 0, m: {} };
+      cur.prep = null; cur.start = now;
+    }
     const ms = now - cur.start, b = brains()[0] || flat;
     // Weight: in at the start, out after the action (or the fixed length) ends.
     let w;
@@ -213,7 +223,7 @@ function createRedo({ flat, brains, hosts }) {
       const { yaw, pitch } = out;
       let x = out.x, y = out.y, sx = (1 + out.s) * (1 + out.sq), sy = (1 + out.s) / (1 + out.sq);
       if (isFlat) { x += yaw * .22; y += -pitch * .22; sx *= 1 - Math.abs(yaw) * .0035; sy *= 1 - Math.abs(pitch) * .0035; }
-      const k = (flat.clientWidth || flat.getBoundingClientRect().width) / 240 || 1; // 240 units → px (layout size, unaffected by this transform)
+      const k = (el.offsetWidth || flat.clientWidth || flat.getBoundingClientRect().width) / 240 || 1; // 240 units → px (layout size, unaffected by this transform)
       el.style.transformOrigin = '50% 55%';
       el.style.transform = `translate(${(x * k).toFixed(2)}px,${(y * k).toFixed(2)}px) rotate(${out.roll.toFixed(2)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
     }
@@ -227,7 +237,7 @@ function createRedo({ flat, brains, hosts }) {
     // Head motion only, for an action started elsewhere (the voice row's
     // thinking styles): a REDO entry or one of THINK_MOTION. hold() keeps it
     // going while something the brains do not show as busy still runs.
-    follow(name, hold) { const def = REDO[name] || THINK_MOTION[name]; if (def) { cur = { name, def, start: performance.now(), idleSince: null, st: {}, hold }; wake(); } },
+    follow(name, hold) { const def = REDO[name] || THINK_MOTION[name]; if (def) { cur = { name, def, start: performance.now(), idleSince: null, st: {}, hold, prep: preparing.get(flat) }; wake(); } },
     // Still running, or the head still settling on its spring.
     get active() { return !!(cur || out); },
     // The 3D turn for the 3D faces, blended over the pointer pose.
@@ -237,6 +247,17 @@ function createRedo({ flat, brains, hosts }) {
     },
   };
 }
+
+// Getting ready for an expression: { over } once it begins, { stopped } when
+// another action came first.
+const preparing = new WeakMap();
+const basePrepare = BoopFace.prototype._prepareExpression;
+BoopFace.prototype._prepareExpression = function(options) {
+  const prep = { over: false, stopped: false }, ready = basePrepare.call(this, options);
+  preparing.set(this, prep);
+  ready.then(begins => { prep[begins ? 'over' : 'stopped'] = true; });
+  return ready;
+};
 
 // One per avatar. The flat face moves its whole drawing (the svg); the 3D view
 // hands its own container in as face._motionHost.
@@ -264,15 +285,18 @@ const RENAMED = { warning: 'wary', send: 'affirm', error: 'refuse', waiting: 'wa
 
 registerAvatarExtension({
   name: 'body-motion',
+  beforePlay() { preparing.delete(this); },
   afterPlay(raw) {
     const action = RENAMED[raw] || raw;
-    if (REDONE.has(action) && !still(this)) playerOf(this).follow(action);
+    // idle is nothing but a small nod, which the flat face can only show as a squash.
+    if (REDONE.has(action) && !still(this) && (action !== 'idle' || this._view3d)) playerOf(this).follow(action);
     else players.get(this)?.stop();
   },
   reset() { players.get(this)?.stop(); },
 });
 const baseStartWaiting = BoopFace.prototype.startWaiting;
 BoopFace.prototype.startWaiting = function(options = {}) {
+  preparing.delete(this);
   const result = baseStartWaiting.call(this, options);
   const v = options?.variant;
   const name = !v || v === 'spin' || v === 'default' ? 'waiting-spin' : `waiting-${v}`;

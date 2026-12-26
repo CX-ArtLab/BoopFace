@@ -58,6 +58,23 @@ function headOf(b) {
   return hm.multiply(new DOMMatrix([Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), f.x, f.y])).toString();
 }
 
+// Resized (a size slider being dragged): the head built for the old size is
+// scaled to the new one at once, so it follows the drag and stays centred;
+// the sharp rebuild comes once the size rests. In properties of its own:
+// `transform` belongs to the body motion, which turns around 50% 55%, so the
+// stretch is moved to grow from the corner.
+function fitHead(face, v) {
+  if (!v.avatar) return;
+  const width = face.getBoundingClientRect().width, fit = v.size && width ? width / v.size : 1;
+  const scale = Math.abs(fit - 1) > .001 ? fit.toFixed(4) : '';
+  if (v.fit === scale && v.fitHost === v.host) return;
+  v.fit = scale; v.fitHost = v.host;
+  const style = v.host.style;
+  style.scale = scale;
+  style.translate = scale ? `${((scale - 1) * 50).toFixed(3)}% ${((scale - 1) * 55).toFixed(3)}%` : '';
+  style.transformOrigin = '50% 55%';
+}
+
 function view3d(face) {
   let v = face._view3dState;
   if (v) return v;
@@ -69,6 +86,8 @@ function view3d(face) {
   style.textContent = ':host{position:relative}.view-3d{position:absolute;inset:0}:host([data-view="3d"]) svg{visibility:hidden}';
   root.append(style, host);
   v = face._view3dState = { host, avatar: null, key: '', building: null, pose: { yaw: 0, pitch: 0 }, t: performance.now() };
+  // Told before the new size is painted; the drawing loop comes a frame or two later.
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => fitHead(face, v)).observe(face);
   return v;
 }
 
@@ -126,7 +145,8 @@ BoopFace.prototype.setView = function(value = '2d') {
   this._resumeFrames?.();
   return this;
 };
-Object.defineProperty(BoopFace.prototype, 'view', { get() { return wantedView(this); }, configurable: true });
+// Writable, so frameworks that set properties instead of attributes (Vue, React 19) can turn it 3D.
+Object.defineProperty(BoopFace.prototype, 'view', { get() { return wantedView(this); }, set(value) { this.setView(value ?? '2d'); }, configurable: true });
 
 // First paint: an avatar asked for a skin or the 3D view is first drawn as the
 // plain black flat face while the skin painter and the 3D renderer load.
@@ -189,12 +209,7 @@ registerAvatarExtension({
     if (!v.avatar) return;
     // The outline follows the roundness slider while it moves (the rebuild waits for it to rest).
     if (this._baseHeadPathD) v.avatar.setHeadPath?.(this._baseHeadPathD);
-    // Resized (a size slider being dragged): the head built for the old size is
-    // scaled to the new one at once, so it follows the drag and stays centred;
-    // the sharp rebuild comes once the size rests.
-    const width = this.getBoundingClientRect().width, fit = v.size && width ? width / v.size : 1;
-    const scale = Math.abs(fit - 1) > .001 ? `scale(${fit.toFixed(4)})` : '';
-    if (v.host.style.transform !== scale) { v.host.style.transformOrigin = '0 0'; v.host.style.transform = scale; }
+    fitHead(this, v);
     // Head turn: follows where the eyes look (the avatar's own look, which
     // already follows the pointer, wanders, or keeps still for an expression).
     const dt = Math.min(50, now - v.t); v.t = now;
